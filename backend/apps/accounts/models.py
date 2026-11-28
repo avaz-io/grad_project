@@ -23,6 +23,11 @@ class User(AbstractUser):
         max_length=2, choices=InterfaceLanguage.choices, default=InterfaceLanguage.ENGLISH
     )
 
+    # Log in with e-mail instead of username. `username` still exists (Django admin uses it);
+    # the register API fills it with the e-mail address.
+    USERNAME_FIELD = "email"
+    REQUIRED_FIELDS = ["username"]  # asked for by `createsuperuser`, besides email and password
+
 
 class EducatorProfile(models.Model):
     """Public information about an educator. One profile per educator user."""
