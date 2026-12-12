@@ -12,19 +12,115 @@
   },
   "footer": {
     "about": "Level-based learning for Uzbekistan.",
-    "project": "Graduation project, New Uzbekistan University"
+    "project": "Graduation project, New Uzbekistan University",
+    "explore": "Explore",
+    "account": "Account",
+    "madeIn": "Made in Tashkent"
   },
   "home": {
-    "title": "Learn at your level",
-    "tagline": "Courses, tutors, mentors and free lectures in one place, matched to your level.",
-    "ctaCourses": "Browse courses",
-    "ctaTutors": "Find a tutor",
-    "sectionsTitle": "What you can do on Mentoria",
-    "open": "Open →",
-    "coursesText": "Self-paced video, PDF and quiz courses from educators.",
-    "tutorsText": "Find a tutor for your level, budget and schedule, and book a lesson.",
-    "mentorsText": "One-to-one advice on careers, study plans and university applications.",
-    "lecturesText": "Recorded and live lectures, open to everyone for free."
+    "hero": {
+      "intro": "Courses, tutors, mentors and free lectures in one place, matched to your level.",
+      "title": "Learn at <b>Your Level,</b> Grow with <b>Real Mentors</b>",
+      "ctaCourses": "Browse courses",
+      "ctaTutors": "Find a tutor",
+      "asideTitle": "Learn from verified tutors and mentors",
+      "carouselLabel": "Top tutors and mentors",
+      "next": "Next",
+      "tutor": "Tutor",
+      "mentor": "Mentor",
+      "location": "Tashkent, Uzbekistan",
+      "timeLabel": "Local time in Tashkent",
+      "sectionsLabel": "Sections",
+      "floatTutor": "{subject} tutor",
+      "floatLecture": "Free lecture",
+      "floatCourse": "New course"
+    },
+    "features": {
+      "corner": "What you can do",
+      "cornerRight": "4 ways to learn",
+      "title": "Everything you need to <b>learn and grow</b>",
+      "open": "Open",
+      "courses": {
+        "text": "Self-paced video, PDF and quiz courses from educators.",
+        "meta": "Self-paced"
+      },
+      "tutors": {
+        "text": "Find a tutor for your level, budget and schedule, and book a lesson.",
+        "meta": "1:1 lessons"
+      },
+      "mentors": {
+        "text": "One-to-one advice on careers, study plans and university applications.",
+        "meta": "Free or paid"
+      },
+      "lectures": {
+        "text": "Recorded and live lectures, open to everyone for free.",
+        "meta": "Always free"
+      }
+    },
+    "steps": {
+      "corner": "How it works",
+      "cornerRight": "3 steps",
+      "title": "Three steps to <b>the right teacher</b>",
+      "one": {
+        "title": "Find your level",
+        "text": "Take a short placement test. The questions adapt to your answers, and your score becomes a level: Beginner to Advanced, or A1–C2 for English."
+      },
+      "two": {
+        "title": "Get matched",
+        "text": "We suggest courses at your level and rank tutors by level, budget, schedule, language and rating."
+      },
+      "three": {
+        "title": "Learn and grow",
+        "text": "Study at your own pace, or book a lesson and join it with the Zoom link we send you."
+      }
+    },
+    "courses": {
+      "corner": "Featured courses",
+      "count": "{count} courses",
+      "title": "Start with <b>these courses</b>",
+      "all": "All courses"
+    },
+    "lectures": {
+      "corner": "Free lectures",
+      "cornerRight": "Open to everyone",
+      "title": "Free for <b>everyone</b>",
+      "intro": "Recorded lectures you can watch any time, and live lectures you can register for. No payment needed.",
+      "all": "All free lectures",
+      "liveNow": "Live now"
+    },
+    "stats": {
+      "corner": "Mentoria today",
+      "cornerRight": "From our catalogue",
+      "title": "Mentoria in <b>numbers</b>",
+      "tutors": "Tutors",
+      "mentors": "Mentors",
+      "courses": "Courses",
+      "lectures": "Free lectures"
+    },
+    "reviews": {
+      "corner": "Reviews",
+      "cornerRight": "Sample reviews",
+      "title": "What learners <b>say</b>",
+      "r1": {
+        "quote": "The placement test put me at B1, and every course it suggested felt just right. No more guessing where to start.",
+        "author": "English learner, B1"
+      },
+      "r2": {
+        "quote": "I booked a maths tutor for the evening after my classes. The Zoom link arrived by e-mail and we started on time.",
+        "author": "Year 11 student"
+      },
+      "r3": {
+        "quote": "A free session with a mentor helped me plan my university applications step by step.",
+        "author": "University applicant"
+      }
+    },
+    "cta": {
+      "corner": "Join Mentoria",
+      "title": "Start at <b>your level</b> today",
+      "text": "Create a free account to enrol in courses, book tutors and mentors, and keep track of your progress.",
+      "register": "Create a free account",
+      "lectures": "Watch a free lecture"
+    }
   },
   "common": {
     "loading": "Loading...",

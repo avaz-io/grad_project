@@ -1,5 +1,6 @@
 // One import line for all UI building blocks:
 //   import { Button, Card, Reveal } from "../components/ui";
+export { default as Avatar, initials } from "./Avatar";
 export { default as Badge } from "./Badge";
 export { default as Button, buttonClassName } from "./Button";
 export { default as Card } from "./Card";

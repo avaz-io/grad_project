@@ -1,47 +1,49 @@
-import { Link } from "react-router-dom";
+import { getCourses, getLectures, getMentors, getTutors } from "../api/client";
+import { useApi } from "../api/useApi";
+import CallToAction from "../components/home/CallToAction";
+import FeaturedCourses from "../components/home/FeaturedCourses";
+import FeatureList from "../components/home/FeatureList";
+import FreeLectures from "../components/home/FreeLectures";
+import Hero from "../components/home/Hero";
+import Reviews from "../components/home/Reviews";
+import Stats from "../components/home/Stats";
+import Steps from "../components/home/Steps";
 
-import { useLanguage } from "../context/LanguageContext";
-import styles from "./Home.module.css";
-import page from "./Page.module.css";
-
-// The four parts of Mentoria. Title and text come from the translation files.
-const SECTIONS = [
-  { to: "/courses", title: "nav.courses", text: "home.coursesText" },
-  { to: "/tutors", title: "nav.tutors", text: "home.tutorsText" },
-  { to: "/mentors", title: "nav.mentors", text: "home.mentorsText" },
-  { to: "/lectures", title: "nav.lectures", text: "home.lecturesText" },
-];
-
+// The landing page. It loads each list once and hands it to the sections
+// that need it (the hero, featured courses, free lectures and the stats all
+// share the same data). Each list loads on its own, so one failing request
+// only affects the sections that use it.
 export default function Home() {
-  const { t } = useLanguage();
+  const tutors = useApi(getTutors);
+  const mentors = useApi(getMentors);
+  const courses = useApi(() => getCourses({ subject: "", level: "" }));
+  const lectures = useApi(getLectures);
 
   return (
     <>
-      <section className={styles.hero}>
-        <h1>{t("home.title")}</h1>
-        <p>{t("home.tagline")}</p>
-        <div className={styles.actions}>
-          <Link to="/courses" className={page.button}>
-            {t("home.ctaCourses")}
-          </Link>
-          <Link to="/tutors" className={page.buttonOutline}>
-            {t("home.ctaTutors")}
-          </Link>
-        </div>
-      </section>
-
-      <section>
-        <h2>{t("home.sectionsTitle")}</h2>
-        <div className={styles.sections}>
-          {SECTIONS.map((section) => (
-            <Link key={section.to} to={section.to} className={styles.sectionCard}>
-              <h3>{t(section.title)}</h3>
-              <p>{t(section.text)}</p>
-              <span className={styles.open}>{t("home.open")}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <Hero tutors={tutors.data} mentors={mentors.data} courses={courses.data} lectures={lectures.data} />
+      <FeatureList />
+      <Steps />
+      <FeaturedCourses
+        courses={courses.data}
+        loading={courses.loading}
+        error={courses.error}
+        onRetry={courses.retry}
+      />
+      <FreeLectures
+        lectures={lectures.data}
+        loading={lectures.loading}
+        error={lectures.error}
+        onRetry={lectures.retry}
+      />
+      <Stats
+        tutors={tutors.data?.length ?? null}
+        mentors={mentors.data?.length ?? null}
+        courses={courses.data?.length ?? null}
+        lectures={lectures.data?.length ?? null}
+      />
+      <Reviews />
+      <CallToAction />
     </>
   );
 }

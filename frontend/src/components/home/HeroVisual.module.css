@@ -1,0 +1,100 @@
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+/* Warm light behind the object. */
+.glow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 122, 58, 0.55) 0%, rgba(217, 88, 26, 0.25) 40%, transparent 70%);
+  filter: blur(24px);
+}
+
+/* Soft shadow on the floor under the object. */
+.floor {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  width: 46%;
+  height: 7%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(26, 8, 2, 0.75), transparent 70%);
+  filter: blur(8px);
+}
+
+.image {
+  position: relative;
+  z-index: 1;
+  width: 88%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 40px rgba(26, 8, 2, 0.55));
+}
+
+/* ---------- Placeholder: ember orb with a tilted ring ---------- */
+.orbWrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 62%;
+  aspect-ratio: 1;
+  translate: 0 -4%;
+}
+
+/* Light comes from the top left: a bright highlight there, a dark rim at the
+   bottom right, and a faint warm bounce light on the lower edge. */
+.orb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, #fff1e4 0%, #f7a877 9%, transparent 28%),
+    radial-gradient(circle at 40% 38%, #f07a3a 0%, #d9581a 30%, #8f320b 62%, #2e1004 100%);
+  box-shadow:
+    inset -28px -36px 70px rgba(26, 8, 2, 0.65),
+    inset 10px 14px 30px rgba(255, 220, 190, 0.18),
+    0 40px 80px -30px rgba(26, 8, 2, 0.8);
+}
+
+.orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 62% 92%, rgba(247, 168, 119, 0.35), transparent 35%);
+}
+
+/* The ring: one ellipse drawn twice. The back half sits behind the orb and
+   the front half in front of it, so the ring seems to go around the orb. */
+.ring {
+  position: absolute;
+  width: 150%;
+  aspect-ratio: 1 / 0.32;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 244, 234, 0.55);
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  rotate: -16deg;
+}
+
+.ringBack {
+  clip-path: inset(0 0 50% 0);
+  border-color: rgba(255, 244, 234, 0.25);
+}
+
+.ringFront {
+  z-index: 1;
+  clip-path: inset(50% 0 0 0);
+  box-shadow: 0 6px 14px -6px rgba(26, 8, 2, 0.6);
+}

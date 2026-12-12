@@ -12,19 +12,115 @@
   },
   "footer": {
     "about": "O'zbekiston uchun darajaga asoslangan ta'lim.",
-    "project": "Bitiruv loyihasi, Yangi O'zbekiston Universiteti"
+    "project": "Bitiruv loyihasi, Yangi O'zbekiston Universiteti",
+    "explore": "Bo'limlar",
+    "account": "Hisob",
+    "madeIn": "Toshkentda yaratilgan"
   },
   "home": {
-    "title": "O'z darajangizda o'rganing",
-    "tagline": "Kurslar, tutorlar, mentorlar va bepul ma'ruzalar bir joyda, darajangizga mos.",
-    "ctaCourses": "Kurslarni ko'rish",
-    "ctaTutors": "Tutor topish",
-    "sectionsTitle": "Mentoria'da nimalar bor",
-    "open": "Ochish →",
-    "coursesText": "O'qituvchilarning video, PDF va test darslaridan iborat kurslari, o'z tempingizda.",
-    "tutorsText": "Darajangiz, byudjetingiz va jadvalingizga mos tutor toping va dars band qiling.",
-    "mentorsText": "Karyera, o'qish rejasi va universitetga hujjat topshirish bo'yicha yakkama-yakka maslahat.",
-    "lecturesText": "Yozib olingan va jonli ma'ruzalar, hamma uchun bepul."
+    "hero": {
+      "intro": "Kurslar, tutorlar, mentorlar va bepul ma'ruzalar bir joyda, darajangizga mos.",
+      "title": "<b>O'z darajangizda</b> o'rganing, <b>haqiqiy mentorlar</b> bilan o'sing",
+      "ctaCourses": "Kurslarni ko'rish",
+      "ctaTutors": "Tutor topish",
+      "asideTitle": "Tasdiqlangan tutor va mentorlardan o'rganing",
+      "carouselLabel": "Eng yaxshi tutor va mentorlar",
+      "next": "Keyingi",
+      "tutor": "Tutor",
+      "mentor": "Mentor",
+      "location": "Toshkent, O'zbekiston",
+      "timeLabel": "Toshkent vaqti",
+      "sectionsLabel": "Bo'limlar",
+      "floatTutor": "{subject} tutori",
+      "floatLecture": "Bepul ma'ruza",
+      "floatCourse": "Yangi kurs"
+    },
+    "features": {
+      "corner": "Imkoniyatlar",
+      "cornerRight": "O'rganishning 4 yo'li",
+      "title": "O'rganish va o'sish uchun <b>hamma narsa</b>",
+      "open": "Ochish",
+      "courses": {
+        "text": "O'qituvchilarning video, PDF va test darslaridan iborat kurslari, o'z tempingizda.",
+        "meta": "O'z tempingizda"
+      },
+      "tutors": {
+        "text": "Darajangiz, byudjetingiz va jadvalingizga mos tutor toping va dars band qiling.",
+        "meta": "Yakkama-yakka darslar"
+      },
+      "mentors": {
+        "text": "Karyera, o'qish rejasi va universitetga hujjat topshirish bo'yicha yakkama-yakka maslahat.",
+        "meta": "Bepul yoki pullik"
+      },
+      "lectures": {
+        "text": "Yozib olingan va jonli ma'ruzalar, hamma uchun bepul.",
+        "meta": "Doim bepul"
+      }
+    },
+    "steps": {
+      "corner": "Qanday ishlaydi",
+      "cornerRight": "3 qadam",
+      "title": "To'g'ri o'qituvchigacha <b>uch qadam</b>",
+      "one": {
+        "title": "Darajangizni aniqlang",
+        "text": "Qisqa darajani aniqlash testini topshiring. Savollar javoblaringizga moslashadi, natija esa darajaga aylanadi: boshlang'ichdan yuqorigacha, ingliz tili uchun A1–C2."
+      },
+      "two": {
+        "title": "Mos variantlarni oling",
+        "text": "Darajangizga mos kurslarni taklif qilamiz va tutorlarni daraja, byudjet, jadval, til va reyting bo'yicha saralaymiz."
+      },
+      "three": {
+        "title": "O'rganing va o'sing",
+        "text": "O'z tempingizda o'qing yoki dars band qilib, biz yuborgan Zoom havolasi orqali qo'shiling."
+      }
+    },
+    "courses": {
+      "corner": "Tanlangan kurslar",
+      "count": "{count} ta kurs",
+      "title": "<b>Shu kurslardan</b> boshlang",
+      "all": "Barcha kurslar"
+    },
+    "lectures": {
+      "corner": "Bepul ma'ruzalar",
+      "cornerRight": "Hamma uchun ochiq",
+      "title": "<b>Hamma uchun</b> bepul",
+      "intro": "Istalgan vaqtda ko'rish mumkin bo'lgan yozib olingan ma'ruzalar va ro'yxatdan o'tib qatnashish mumkin bo'lgan jonli ma'ruzalar. To'lov kerak emas.",
+      "all": "Barcha bepul ma'ruzalar",
+      "liveNow": "Hozir jonli efirda"
+    },
+    "stats": {
+      "corner": "Mentoria bugun",
+      "cornerRight": "Katalogimizdan",
+      "title": "Mentoria <b>raqamlarda</b>",
+      "tutors": "Tutorlar",
+      "mentors": "Mentorlar",
+      "courses": "Kurslar",
+      "lectures": "Bepul ma'ruzalar"
+    },
+    "reviews": {
+      "corner": "Fikrlar",
+      "cornerRight": "Namuna fikrlar",
+      "title": "O'quvchilar <b>fikri</b>",
+      "r1": {
+        "quote": "Darajani aniqlash testi meni B1 deb baholadi va taklif qilingan har bir kurs aynan mos keldi. Endi qayerdan boshlashni taxmin qilmayman.",
+        "author": "Ingliz tili o'quvchisi, B1"
+      },
+      "r2": {
+        "quote": "Darslardan keyin kechqurunga matematika tutorini band qildim. Zoom havolasi e-pochtaga keldi va o'z vaqtida boshladik.",
+        "author": "11-sinf o'quvchisi"
+      },
+      "r3": {
+        "quote": "Mentor bilan bepul suhbat universitetga hujjat topshirishni qadamma-qadam rejalashtirishga yordam berdi.",
+        "author": "Abituriyent"
+      }
+    },
+    "cta": {
+      "corner": "Mentoria'ga qo'shiling",
+      "title": "Bugunoq <b>o'z darajangizdan</b> boshlang",
+      "text": "Kurslarga yozilish, tutor va mentorlarni band qilish va natijalaringizni kuzatish uchun bepul hisob yarating.",
+      "register": "Bepul hisob yaratish",
+      "lectures": "Bepul ma'ruzani ko'rish"
+    }
   },
   "common": {
     "loading": "Yuklanmoqda...",
