@@ -1,0 +1,153 @@
+.days {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* One row per day: the day on the left, its time chips on the right. */
+.day {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.dayName {
+  margin: 0;
+  padding-top: var(--space-4); /* lines the day up with the chip text */
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A time chip. Hover: lifts and the line turns cream. Press: shrinks.
+   Selected: cream fill with dark brown text, like the EN/UZ marker. */
+.chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 9.5rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--duration-base) var(--ease-spring),
+    background-color var(--duration-fast) var(--ease-hover),
+    border-color var(--duration-fast) var(--ease-hover),
+    color var(--duration-fast) var(--ease-hover),
+    box-shadow var(--duration-base) var(--ease-hover);
+}
+
+.chip:hover {
+  border-color: var(--cream);
+  background: rgba(255, 244, 234, 0.06);
+  transform: translateY(var(--lift-sm));
+}
+
+.chip:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-instant);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--ember-800);
+  box-shadow: var(--shadow-md);
+  animation: chip-pop var(--duration-slow) var(--ease-out);
+}
+
+/* The picked chip pops: a quick squeeze, a little bounce bigger, then back.
+   It animates the separate "scale" property, so it adds to the hover lift
+   (transform) instead of replacing it. */
+@keyframes chip-pop {
+  0% {
+    scale: 0.92;
+  }
+  45% {
+    scale: 1.05;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+.time {
+  font-weight: var(--weight-medium);
+}
+
+.price {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  transition: color var(--duration-fast) var(--ease-hover);
+}
+
+/* ember-700 on cream: 10:1 */
+.chip[aria-pressed="true"] .price {
+  color: var(--ember-700);
+}
+
+/* Under the chips: what is picked, the Book button and its note. */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
+}
+
+.selection {
+  flex: 1 1 18rem;
+  margin: 0;
+}
+
+.soon {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.empty {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 640px) {
+  .day {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .dayName {
+    padding-top: 0;
+  }
+
+  /* Two chips side by side on a phone. */
+  .chips li {
+    flex: 1 1 calc(50% - var(--space-3));
+  }
+
+  .chip {
+    width: 100%;
+    min-width: 0;
+  }
+}

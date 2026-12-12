@@ -1,0 +1,85 @@
+/* Shared by CourseCard, PersonCard and LectureCard, so every list card on
+   the site has the same parts in the same places:
+   top row (badges or avatar), title, details, then a footer line. */
+
+.badges,
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.top {
+  justify-content: space-between;
+}
+
+.title {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-h3);
+  overflow-wrap: anywhere; /* a very long word never widens the card */
+}
+
+/* flex: 1 pushes the footer down, so the footers of a row line up. */
+.meta,
+.subjects {
+  flex: 1;
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* Mentor topics are typed in lower case ("career in IT, CV review"). */
+.topics::first-letter {
+  text-transform: uppercase;
+}
+
+/* Tutor subjects: "English ........ A1 – B2", one per line. */
+.subjects {
+  padding: 0;
+  list-style: none;
+}
+
+.subjects li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.subjects li + li {
+  margin-top: var(--space-1);
+}
+
+.subjects li span:first-child {
+  color: var(--color-text);
+}
+
+.rating {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+  font-size: var(--text-sm);
+}
+
+.price {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+}
+
+/* Small capitals, like the corner labels. */
+.label {
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}

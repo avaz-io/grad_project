@@ -1,0 +1,258 @@
+/* ---------- The panel: dark edges, glowing centre behind the atom ----------
+   --glow-x / --glow-y move the glow to wherever the atom is. Text only sits
+   where the panel is ember-700 or darker, so the peach headline keeps 3:1+. */
+.hero {
+  --glow-x: 74%;
+  --glow-y: 46%;
+  --screen: calc(100svh - var(--navbar-height)); /* the screen height under the navbar */
+  position: relative;
+  overflow-x: clip; /* nothing inside may widen the page */
+  background:
+    radial-gradient(ellipse 30% 44% at var(--glow-x) var(--glow-y), rgba(240, 122, 58, 0.75) 0%, rgba(217, 88, 26, 0.45) 40%, transparent 100%),
+    radial-gradient(ellipse 90% 95% at var(--glow-x) var(--glow-y), var(--ember-600) 0%, var(--ember-800) 55%, var(--ember-950) 100%);
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* Two rows: the content (takes all the free height) and the bottom row.
+   The hero is one screen tall: never shorter than 560px (very small
+   windows scroll instead of squashing), never taller than 1000px. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 1fr auto;
+  column-gap: var(--space-5);
+  max-width: 1440px;
+  min-height: clamp(560px, var(--screen), 1000px);
+  margin-inline: auto;
+  padding: var(--space-5) var(--page-gutter) 0;
+}
+
+/* ---------- Left: headline, intro, buttons (in reading order) ---------- */
+.copy {
+  grid-column: 1 / 7;
+  grid-row: 1;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--space-5);
+}
+
+/* The wrapper is a size container, so 1cqi = 1% of the column's width.
+   The headline's font size is the smallest of:
+   - 6rem (the design system's display maximum),
+   - a size that shrinks as the headline gets longer (--title-chars):
+     the longer Uzbek headline gets a smaller font,
+   - a size at which the longest word (--title-longest) still fits on one
+     line (a bold letter is about 0.64em wide, and 100 / 0.64 = 156),
+   - 11% of the screen height, so on short screens the headline, intro and
+     buttons still fit in one screen,
+   and never smaller than 2rem. Both numbers are set in Hero.tsx. */
+.titleWrap {
+  container-type: inline-size;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(
+    2rem,
+    min(
+      calc(640cqi / var(--title-chars)),
+      calc(156cqi / var(--title-longest)),
+      calc(var(--screen) * 0.11)
+    ),
+    6rem
+  );
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  color: var(--ember-200);
+  text-wrap: balance;
+  overflow-wrap: break-word; /* last resort: never cut a word off */
+}
+
+.title b {
+  color: var(--cream);
+}
+
+.intro {
+  max-width: 26rem;
+  margin: var(--space-5) 0 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-thin);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.375rem);
+  line-height: 1.35;
+  color: var(--ember-100);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+/* ---------- Right: the atom ----------
+   A size container: the atom fills the largest square that fits in it
+   (see Atom.module.css), so it shrinks with the screen instead of pushing
+   the hero taller. */
+.visual {
+  grid-column: 7 / 13;
+  grid-row: 1;
+  position: relative;
+  container-type: size;
+  min-height: 0;
+}
+
+/* ---------- Bottom row: thin divider, place and clock, section links ---------- */
+.bottom {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-4) 0 var(--space-5);
+  border-top: 1px solid var(--color-line);
+  font-size: var(--text-sm);
+}
+
+.place {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--cream);
+}
+
+.place time {
+  color: var(--color-text-muted);
+}
+
+/* "Courses · Tutors · Mentors · Free Lectures" */
+.sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sections a {
+  color: var(--cream);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-hover);
+}
+
+.sections a:hover {
+  color: var(--ember-200);
+}
+
+.dot {
+  color: var(--color-text-muted);
+}
+
+/* ---------- Entrance: the page's one memorable moment ----------
+   On load the headline's words rise in one after another (--word is set in
+   Hero.tsx), then the intro and the buttons follow, while the atom fades and
+   grows in. Only opacity and transform; "backwards" keeps each part hidden
+   until its turn. With reduced motion, index.css ends all of it at once. */
+.word {
+  display: inline-block; /* a transform needs a box */
+  animation: rise var(--duration-reveal) var(--ease-out) backwards;
+  animation-delay: calc(var(--word) * var(--stagger) + 100ms);
+}
+
+/* --title-words (Hero.tsx) = how many words the headline has, so these
+   start right as the last word lands, in either language. */
+.intro {
+  animation: rise var(--duration-reveal) var(--ease-out) backwards;
+  animation-delay: calc(var(--title-words) * var(--stagger) + 150ms);
+}
+
+.actions {
+  animation: rise var(--duration-reveal) var(--ease-out) backwards;
+  animation-delay: calc(var(--title-words) * var(--stagger) + 250ms);
+}
+
+.bottom {
+  animation: fade var(--duration-reveal) var(--ease-out) backwards 700ms;
+}
+
+/* The atom's box. Its parallax offset uses the separate "translate"
+   property (set in Hero.tsx), so it never fights this animation's transform. */
+.visual {
+  animation: atom-in var(--duration-reveal) var(--ease-out) backwards 150ms;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes atom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* ---------- Narrow screens: everything stacked ----------
+   Text on top, the atom in the middle taking the height that is left
+   (at least 180px), the bottom row last. Still one screen tall. */
+@media (max-width: 899px) {
+  .hero {
+    --glow-x: 50%;
+    --glow-y: 66%;
+  }
+
+  .grid {
+    grid-template-rows: auto minmax(180px, 1fr) auto;
+    min-height: max(560px, var(--screen));
+  }
+
+  .copy,
+  .visual,
+  .bottom {
+    grid-column: 1 / -1;
+  }
+
+  .copy {
+    grid-row: 1;
+    padding-block: var(--space-4) 0;
+  }
+
+  .visual {
+    grid-row: 2;
+    margin-block: var(--space-3);
+  }
+
+  .bottom {
+    grid-row: 3;
+  }
+}
+
+/* Phones: slightly smaller buttons, so both fit side by side. */
+@media (max-width: 640px) {
+  .intro {
+    margin-top: var(--space-4);
+  }
+
+  .actions {
+    margin-top: var(--space-5);
+  }
+
+  .actions a {
+    min-height: 3rem;
+    padding: 0 var(--space-4);
+    font-size: var(--text-base);
+  }
+
+  .bottom {
+    padding-block: var(--space-3) var(--space-4);
+  }
+}

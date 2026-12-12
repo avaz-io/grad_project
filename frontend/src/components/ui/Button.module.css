@@ -1,0 +1,146 @@
+/* Shared by all variants.
+   Hover: lifts a little.  Press: shrinks fast.  Release: springs back. */
+.button {
+  position: relative;
+  isolation: isolate; /* keeps the ::before fill behind the label */
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--duration-base) var(--ease-spring),
+    background-color var(--duration-fast) var(--ease-hover),
+    border-color var(--duration-fast) var(--ease-hover),
+    color var(--duration-fast) var(--ease-hover),
+    box-shadow var(--duration-base) var(--ease-hover);
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(var(--lift-sm));
+}
+
+.button:active:not(:disabled) {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-instant);
+  transition-timing-function: var(--ease-out);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.button[data-loading] {
+  cursor: progress;
+  opacity: 1;
+}
+
+/* ---------- Sizes ---------- */
+.sm {
+  min-height: 2.25rem;
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.md {
+  min-height: 2.875rem;
+  padding: 0 var(--space-5);
+  font-size: var(--text-base);
+}
+
+.lg {
+  min-height: 3.5rem;
+  padding: 0 var(--space-6);
+  font-size: var(--text-lg);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* ---------- Primary: cream fill, dark brown text (13:1 contrast) ---------- */
+.primary {
+  background: var(--cream);
+  color: var(--ember-800);
+  box-shadow: var(--shadow-sm);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--ember-100);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- Outline: a cream fill sweeps in from the left on hover ---------- */
+.outline {
+  background: transparent;
+  border-color: var(--color-line-strong);
+  color: var(--color-text);
+}
+
+.outline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--cream);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.outline:hover:not(:disabled) {
+  border-color: var(--cream);
+  color: var(--ember-800);
+}
+
+.outline:hover:not(:disabled)::before {
+  transform: scaleX(1);
+}
+
+/* ---------- Ghost: text only, underline grows from the left on hover ---------- */
+.ghost {
+  padding-left: var(--space-2);
+  padding-right: var(--space-2);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.ghost:hover:not(:disabled) {
+  color: var(--color-text-accent);
+}
+
+/* ---------- Loading: label fades, a ring spins in its place ---------- */
+.label {
+  transition: opacity var(--duration-fast) var(--ease-hover);
+}
+
+.button[data-loading] .label {
+  opacity: 0;
+}
+
+.spinner {
+  position: absolute;
+  width: 1.1em;
+  height: 1.1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-pill);
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

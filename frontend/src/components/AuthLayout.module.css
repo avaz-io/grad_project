@@ -1,0 +1,75 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  align-items: start;
+  gap: var(--space-7) var(--space-9);
+}
+
+/* On wide screens the headline stays in view while a long form scrolls.
+   container-type lets the headline size itself to this column (1cqi = 1%
+   of its width). */
+.intro {
+  position: sticky;
+  top: calc(var(--navbar-height) + var(--space-7));
+  container-type: inline-size;
+}
+
+/* The page-title size, but never wider than the column: 12cqi keeps a long
+   Uzbek word like "darajangizdan" on one line next to the form. */
+.title {
+  margin: 0;
+  font-size: clamp(2.25rem, 12cqi, var(--text-h1));
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-text-accent);
+  overflow-wrap: break-word; /* last resort: never let a word run out of the column */
+}
+
+.title b {
+  color: var(--cream);
+}
+
+.text {
+  max-width: 26rem;
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+}
+
+/* The form sits in a dark panel with a soft ember light in its top corner,
+   so the fields (ember-800) stand out from it. */
+.panel {
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(ellipse 90% 60% at 100% 0%, rgba(143, 50, 11, 0.55) 0%, transparent 70%),
+    var(--ember-950);
+}
+
+.footer {
+  margin: var(--space-6) 0 0;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.footer a {
+  margin-left: var(--space-1);
+  font-weight: var(--weight-medium);
+}
+
+.footer a:hover {
+  color: var(--cream);
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro {
+    position: static;
+  }
+}

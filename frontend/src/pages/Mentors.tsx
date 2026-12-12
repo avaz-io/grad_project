@@ -1,9 +1,11 @@
 import { getMentors } from "../api/client";
 import { useApi } from "../api/useApi";
-import Card from "../components/Card";
 import DataState from "../components/DataState";
+import PersonCard from "../components/PersonCard";
+import { Reveal, Section } from "../components/ui";
 import { useLanguage } from "../context/LanguageContext";
-import { formatLanguages, formatRating, formatSessionPrice } from "../utils/format";
+import { countText, formatRating, formatSessionPrice } from "../utils/format";
+import { withBold } from "../utils/richText";
 import page from "./Page.module.css";
 
 export default function Mentors() {
@@ -11,34 +13,37 @@ export default function Mentors() {
   const mentors = useApi(getMentors);
 
   return (
-    <>
-      <div className={page.header}>
-        <h1>{t("mentors.title")}</h1>
-        <p>{t("mentors.subtitle")}</p>
-      </div>
-
+    <Section
+      first
+      titleAs="h1"
+      cornerLeft={t("mentors.corner")}
+      cornerRight={mentors.data && countText(t, "mentors.count", mentors.data.length)}
+      title={withBold(t("mentors.title"))}
+      intro={t("mentors.subtitle")}
+    >
       <DataState
         loading={mentors.loading}
         error={mentors.error}
         empty={mentors.data?.length === 0}
         onRetry={mentors.retry}
       >
-        <div className={page.grid}>
-          {mentors.data?.map((mentor) => (
-            <Card
-              key={mentor.id}
-              to={`/mentors/${mentor.id}`}
-              title={mentor.name}
-              fields={[
-                { label: t("fields.topics"), value: mentor.topics },
-                { label: t("fields.languages"), value: formatLanguages(mentor.languages, t) },
-              ]}
-              footerLeft={formatSessionPrice(mentor.default_price, t)}
-              footerRight={formatRating(mentor.rating_avg, mentor.rating_count, t)}
-            />
+        <ul className={page.grid}>
+          {mentors.data?.map((mentor, index) => (
+            <li key={mentor.id}>
+              <Reveal index={index % 3} from="side" className={page.fill}>
+                <PersonCard
+                  to={`/mentors/${mentor.id}`}
+                  name={mentor.name}
+                  topics={mentor.topics}
+                  languages={mentor.languages}
+                  price={formatSessionPrice(mentor.default_price, t)}
+                  rating={formatRating(mentor.rating_avg, mentor.rating_count, t)}
+                />
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ul>
       </DataState>
-    </>
+    </Section>
   );
 }

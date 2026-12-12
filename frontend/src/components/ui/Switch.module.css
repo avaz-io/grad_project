@@ -1,0 +1,81 @@
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Track: 44 x 26px. Off = dark with a line; on = burnt orange. */
+.track {
+  --thumb: 18px;
+  --gap: 3px;
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--ember-950);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--duration-base) var(--ease-hover),
+    border-color var(--duration-base) var(--ease-hover);
+}
+
+.track:hover:not(:disabled) {
+  border-color: var(--cream);
+}
+
+.track[aria-checked="true"] {
+  background: var(--ember-500);
+  border-color: var(--ember-300);
+}
+
+.track:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Thumb: slides with a spring; while pressed it stretches wider. */
+.thumb {
+  position: absolute;
+  top: var(--gap);
+  left: var(--gap);
+  width: var(--thumb);
+  height: var(--thumb);
+  border-radius: var(--radius-pill);
+  background: var(--ember-100);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--duration-base) var(--ease-spring),
+    width var(--duration-fast) var(--ease-out),
+    background-color var(--duration-base) var(--ease-hover);
+}
+
+.track[aria-checked="true"] .thumb {
+  /* track width - thumb - both gaps - both borders */
+  transform: translateX(calc(44px - var(--thumb) - 2 * var(--gap) - 2px));
+  background: var(--cream);
+}
+
+.track:active:not(:disabled) .thumb {
+  width: calc(var(--thumb) + 5px);
+}
+
+/* When on, the wider thumb must grow to the left, not past the edge. */
+.track[aria-checked="true"]:active:not(:disabled) .thumb {
+  transform: translateX(calc(44px - var(--thumb) - 5px - 2 * var(--gap) - 2px));
+}
+
+.label {
+  font-size: var(--text-base);
+  color: var(--color-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.track:disabled + .label {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}

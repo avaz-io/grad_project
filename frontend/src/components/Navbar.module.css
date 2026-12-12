@@ -1,137 +1,396 @@
+/* The bar is exactly --navbar-height tall (the home hero relies on that),
+   with one thin line along the bottom. */
 .header {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: var(--color-white);
-  border-bottom: 1px solid var(--color-border);
+  z-index: 20;
+  isolation: isolate; /* keeps the ::before background behind the content */
+  border-bottom: 1px solid var(--color-line);
+  /* Its own name in page transitions (index.css), so the bar stays still
+     while the page under it changes. */
+  view-transition-name: site-header;
+}
+
+/* The see-through background lives on its own layer: a backdrop-filter on
+   the header itself would trap the fixed mobile menu inside the 64px bar. */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(46, 16, 4, 0.8); /* ember-900, so the page glow shows through a little */
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 
 .inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-6);
   max-width: var(--max-width);
+  height: calc(var(--navbar-height) - 1px); /* + the 1px line = 64px */
   margin: 0 auto;
-  padding: 0.75rem 1rem;
+  padding: 0 var(--page-gutter);
 }
 
+/* The wordmark: thin and peach, like the large one in the footer. */
 .logo {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--color-primary);
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: var(--weight-thin);
+  line-height: 1;
+  letter-spacing: var(--tracking-heading);
+  color: var(--color-text-accent);
   text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-hover);
 }
 
-/* Only visible on small screens (see the media query below). */
-.menuButton {
-  display: none;
-  margin-left: auto;
-  padding: 0.4rem 0.8rem;
-  background: none;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  cursor: pointer;
+.logo:hover {
+  color: var(--cream);
 }
 
+/* ---------- Wide screens: one row ---------- */
 .menu {
   display: flex;
   flex: 1;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-5);
+  height: 100%;
 }
 
-.links,
-.actions {
+.links {
+  display: flex;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links li {
+  display: flex;
+}
+
+/* The links are as tall as the bar, so their line sits on the bar's bottom line. */
+.link {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  height: 100%;
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-hover);
 }
 
-.link {
-  padding: 0.4rem 0.7rem;
-  border-radius: var(--radius);
-  color: var(--color-text);
-  text-decoration: none;
+/* Hover: a faint line grows from the left. Active page: a cream line. */
+.link::after {
+  content: "";
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: -1px;
+  height: 1px;
+  background: var(--color-line-strong);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition:
+    transform var(--duration-slow) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-hover);
 }
 
 .link:hover {
-  background: var(--color-background);
+  color: var(--cream);
 }
 
-.active {
-  color: var(--color-primary);
-  font-weight: 600;
+.link:hover::after {
+  transform: scaleX(1);
 }
 
-.registerButton {
-  padding: 0.4rem 0.9rem;
-  border-radius: var(--radius);
-  background: var(--color-primary);
-  color: var(--color-white);
-  text-decoration: none;
+.link:active {
+  color: var(--color-text-accent);
 }
 
-.registerButton:hover {
-  background: var(--color-primary-dark);
+.active,
+.active:hover {
+  color: var(--cream);
 }
 
-.languageSwitch {
+.active::after {
+  background: var(--cream);
+  transform: scaleX(1);
+}
+
+.actions {
   display: flex;
-  margin-left: 0.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  overflow: hidden;
+  align-items: center;
+  gap: var(--space-4);
+  height: 100%;
 }
 
-.languageButton,
-.languageActive {
-  padding: 0.3rem 0.6rem;
-  border: none;
-  cursor: pointer;
-  font-size: 0.85rem;
+.actions .link {
+  padding: 0 var(--space-1);
+}
+
+.actions .link::after {
+  left: var(--space-1);
+  right: var(--space-1);
+}
+
+/* ---------- EN / UZ switch: a cream marker slides to the chosen language ---------- */
+.languageSwitch {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 2.5rem);
+  height: 2.25rem;
+  padding: 3px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+}
+
+.marker {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 2); /* one button wide */
+  border-radius: 1px;
+  background: var(--cream);
+  box-shadow: var(--shadow-sm);
+  /* --active is 0 (EN) or 1 (UZ), set in Navbar.tsx */
+  transform: translateX(calc(var(--active) * 100%));
+  transition: transform var(--duration-slow) var(--ease-out);
 }
 
 .languageButton {
-  background: var(--color-white);
-  color: var(--color-muted);
+  position: relative; /* above the marker */
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-label);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--duration-base) var(--ease-hover),
+    transform var(--duration-base) var(--ease-spring);
 }
 
-.languageActive {
-  background: var(--color-primary);
-  color: var(--color-white);
+.languageButton:hover {
+  color: var(--cream);
 }
 
-/* Phones and small tablets: links go into a drop-down under the logo. */
-@media (max-width: 860px) {
-  .menuButton {
-    display: block;
+/* Dark brown on the cream marker: 13:1 */
+.languageButton[aria-pressed="true"] {
+  color: var(--ember-800);
+  cursor: default;
+}
+
+.languageButton:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-instant);
+}
+
+.languageButton:focus-visible {
+  outline-offset: 1px;
+}
+
+/* ---------- The Menu button (narrow screens only) ---------- */
+.toggle {
+  display: none;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  margin-left: auto;
+  padding: 0 var(--space-2);
+  border: none;
+  background: none;
+  color: var(--cream);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Two lines that turn into a cross when the menu is open. */
+.bars {
+  position: relative;
+  width: 20px;
+  height: 10px;
+}
+
+.bars span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.bars span:first-child {
+  top: 0;
+}
+
+.bars span:last-child {
+  bottom: 0;
+}
+
+.toggle[aria-expanded="true"] .bars span:first-child {
+  transform: translateY(4.25px) rotate(45deg);
+}
+
+.toggle[aria-expanded="true"] .bars span:last-child {
+  transform: translateY(-4.25px) rotate(-45deg);
+}
+
+.toggle:active .bars {
+  transform: scale(0.9);
+}
+
+/* ---------- Narrow screens: the links become a full-screen menu ----------
+   Keep the width the same as MOBILE_QUERY in Navbar.tsx. */
+@media (max-width: 1000px) {
+  .toggle {
+    display: inline-flex;
+  }
+
+  /* While the menu is open the bar turns solid, so bar and menu are one surface. */
+  .header[data-menu-open]::before {
+    background: var(--ember-950);
   }
 
   .menu {
-    display: none;
-    flex-basis: 100%;
+    position: fixed;
+    inset: var(--navbar-height) 0 0;
     flex-direction: column;
     align-items: stretch;
+    justify-content: space-between;
+    gap: var(--space-7);
+    height: auto;
+    padding: var(--space-5) var(--page-gutter) var(--space-6);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background:
+      radial-gradient(ellipse 90% 45% at 85% 100%, rgba(181, 66, 15, 0.5) 0%, transparent 70%),
+      var(--ember-950);
+    /* Closed: faded out and lifted a little, and hidden from the keyboard
+       and screen readers (visibility switches off only after the fade). */
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-12px);
+    transition:
+      opacity var(--duration-fast) var(--ease-in-out),
+      transform var(--duration-fast) var(--ease-in-out),
+      visibility 0s linear var(--duration-fast);
   }
 
-  .menu.open {
-    display: flex;
+  /* Open: the menu drops down from the bar and fades in. */
+  .menu[data-open] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-slow) var(--ease-out),
+      visibility 0s;
   }
 
-  .links,
+  .links {
+    flex-direction: column;
+    height: auto;
+  }
+
+  /* The links rise in one after another (--i is set in Navbar.tsx). */
+  .links li,
   .actions {
-    flex-direction: column;
-    align-items: stretch;
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
   }
 
-  .registerButton {
-    text-align: center;
+  .menu[data-open] .links li,
+  .menu[data-open] .actions {
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--duration-slow);
+    transition-delay: calc(80ms + var(--i, 4) * var(--stagger));
   }
 
+  .links li {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .links li:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .links .link {
+    flex: 1;
+    height: auto;
+    padding: var(--space-4) 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    font-weight: var(--weight-thin);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-text-accent);
+    white-space: normal;
+    transition:
+      color var(--duration-fast) var(--ease-hover),
+      transform var(--duration-slow) var(--ease-out);
+  }
+
+  /* No underline here: the page you are on turns bold and cream instead,
+     like the stressed words in a headline. */
+  .links .link::after {
+    display: none;
+  }
+
+  .links .link:hover {
+    color: var(--cream);
+    transform: translateX(var(--space-2));
+  }
+
+  .links .active {
+    font-weight: var(--weight-bold);
+    color: var(--cream);
+  }
+
+  .actions {
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    height: auto;
+  }
+
+  .actions .link {
+    min-height: 2.75rem;
+    font-size: var(--text-base);
+  }
+
+  .actions .link::after {
+    bottom: var(--space-2);
+  }
+
+  .register {
+    min-height: 2.75rem;
+    font-size: var(--text-base);
+  }
+
+  /* Bigger touch targets for the language switch. */
   .languageSwitch {
-    align-self: flex-start;
-    margin: 0.5rem 0 0;
+    grid-template-columns: repeat(2, 3rem);
+    height: 2.75rem;
+    margin-left: auto;
   }
 }

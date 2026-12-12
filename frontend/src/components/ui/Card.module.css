@@ -1,0 +1,77 @@
+/* At rest: a dark panel with a thin line, no shadow (editorial, flat).
+   Interactive hover: lifts, gains a shadow, the line warms up and an ember
+   glow follows the pointer. Press: sinks back slightly.
+   The shadow and the glow are two extra layers (::after and ::before) that
+   fade in, so a hover only animates transform and opacity: smooth even on a
+   slow laptop. */
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.interactive {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--duration-slow) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-hover);
+}
+
+/* The glow: a soft ember light under the content, centred on the pointer,
+   on top of the slightly lighter hover colour. Before the pointer moves it
+   sits in the top-left corner. */
+.interactive::before,
+.interactive::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.interactive::before {
+  background:
+    radial-gradient(320px circle at var(--glow-x, 20%) var(--glow-y, 0%), rgba(217, 88, 26, 0.32), transparent 70%),
+    var(--color-surface-hover);
+}
+
+/* The lifted shadow. */
+.interactive::after {
+  box-shadow: var(--shadow-lg);
+}
+
+.interactive:hover,
+.interactive:focus-visible {
+  transform: translateY(var(--lift-md));
+  border-color: var(--color-line-strong);
+}
+
+.interactive:hover::before,
+.interactive:focus-visible::before,
+.interactive:hover::after,
+.interactive:focus-visible::after {
+  opacity: 1;
+}
+
+.interactive:active {
+  transform: translateY(0) scale(0.985);
+  transition-duration: var(--duration-instant);
+}
+
+/* Pressed: the card is back down, so its shadow is smaller. */
+.interactive:active::after {
+  opacity: 0.5;
+  transition-duration: var(--duration-instant);
+}

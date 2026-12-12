@@ -1,19 +1,111 @@
-/* Global styles only: colours, fonts and resets used by every page.
+/* Global styles: design tokens, fonts, resets and browser surfaces.
+   The tokens below are documented in docs/design-system.md.
    Everything else lives in the *.module.css file next to its component. */
 
 :root {
-  --color-primary: #2563eb;
-  --color-primary-dark: #1d4ed8;
-  --color-primary-light: #eff6ff;
-  --color-text: #1f2933;
-  --color-muted: #616e7c;
-  --color-border: #e4e7eb;
-  --color-background: #f7f9fc;
-  --color-white: #ffffff;
-  --color-error: #b91c1c;
-  --color-error-light: #fef2f2;
-  --radius: 10px;
-  --max-width: 1100px;
+  /* ---------- Colour: "Ember", one burnt-orange hue in many shades ---------- */
+  --ember-950: #1a0802; /* darkest edges, modal backdrop */
+  --ember-900: #2e1004; /* page background */
+  --ember-800: #4a1a06; /* cards, panels, inputs */
+  --ember-700: #6b2508; /* hover surfaces, outer glow */
+  --ember-600: #8f320b; /* raised / active surfaces */
+  --ember-500: #b5420f; /* core brand orange */
+  --ember-400: #d9581a; /* glow centre: decoration only, never behind text */
+  --ember-300: #f07a3a; /* focus rings, small accents */
+  --ember-200: #f7a877; /* peach: thin headline words, links */
+  --ember-100: #fcd5ba; /* muted text, corner labels */
+  --cream: #fff4ea; /* main text, primary button fill */
+
+  /* Roles: use these in components instead of raw shades. */
+  --color-bg: var(--ember-900);
+  --color-surface: var(--ember-800);
+  --color-surface-hover: var(--ember-700);
+  --color-text: var(--cream);
+  --color-text-muted: var(--ember-100);
+  --color-text-accent: var(--ember-200);
+  --color-placeholder: #d9a07e;
+  --color-line: rgba(255, 244, 234, 0.18);
+  --color-line-strong: rgba(255, 244, 234, 0.4);
+  --color-focus: var(--ember-300);
+  --color-danger: #ffa08c;
+  --color-danger-surface: #3d0e08;
+  --color-success: #a9d9a0;
+
+  /* ---------- Typography ---------- */
+  --font-display: "Host Grotesk", "Instrument Sans", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --weight-thin: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 600;
+
+  /* Fluid sizes grow with the screen between the two limits. */
+  --text-display: clamp(3.25rem, 1.6rem + 6vw, 6rem);
+  --text-h1: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  --text-h2: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --text-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  --text-lg: 1.125rem;
+  --text-base: 1rem;
+  --text-sm: 0.875rem;
+  --text-label: 0.75rem;
+
+  --leading-display: 1;
+  --leading-heading: 1.15;
+  --leading-body: 1.6;
+
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.02em;
+  --tracking-label: 0.08em;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.5rem; /* 24px */
+  --space-6: 2rem; /* 32px */
+  --space-7: 3rem; /* 48px */
+  --space-8: 4rem; /* 64px */
+  --space-9: 6rem; /* 96px */
+  --space-10: 8rem; /* 128px */
+  --space-section: clamp(4rem, 2rem + 6vw, 8rem);
+  --page-gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  --max-width: 1240px;
+  --navbar-height: 4rem; /* 64px: the navbar is exactly this tall; the home hero fills the rest of the screen */
+
+  /* ---------- Radius: nearly square, editorial ---------- */
+  --radius-sm: 2px; /* buttons, inputs, badges */
+  --radius-md: 4px; /* cards, modal */
+  --radius-pill: 999px; /* switch track and thumb only */
+
+  /* ---------- Shadows: dark brown, always offset + blurred ---------- */
+  --shadow-sm: 0 1px 2px rgba(26, 8, 2, 0.45);
+  --shadow-md: 0 10px 24px -8px rgba(26, 8, 2, 0.6);
+  --shadow-lg: 0 28px 64px -20px rgba(26, 8, 2, 0.8);
+
+  /* ---------- Motion ---------- */
+  --duration-instant: 100ms; /* press down */
+  --duration-fast: 200ms; /* hover colour, focus */
+  --duration-base: 280ms; /* switch, small state changes */
+  --duration-slow: 480ms; /* modal, panels */
+  --duration-reveal: 600ms; /* scroll reveal, page and hero entrances (the longest) */
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* expo out: entrances, reveals */
+  --ease-hover: cubic-bezier(0.25, 1, 0.5, 1); /* quart out: hover */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* things that move and stay */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* small overshoot: release, switch thumb */
+
+  --stagger: 70ms; /* delay between items in a group */
+  --stagger-max: 6; /* item 7+ waits no longer than item 6 */
+  --reveal-distance: 28px; /* slide-up distance */
+  --reveal-distance-x: 56px; /* slide-in-from-side distance */
+  --pop-scale: 0.94; /* Reveal from="pop" starts this small */
+  --press-scale: 0.97;
+  --lift-sm: -2px; /* buttons */
+  --lift-md: -4px; /* cards */
+
+  color-scheme: dark;
 }
 
 *,
@@ -22,25 +114,234 @@
   box-sizing: border-box;
 }
 
+html {
+  scrollbar-color: var(--ember-600) var(--ember-950);
+  /* In-page links (like #slots) glide, and stop below the sticky navbar. */
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--navbar-height) + var(--space-5));
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.5;
+  min-height: 100vh;
+  /* Cards sliding in from the right start outside the screen; "clip" hides
+     that overflow without breaking position: sticky like "hidden" would. */
+  overflow-x: clip;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
   color: var(--color-text);
-  background: var(--color-background);
+  background-color: var(--color-bg);
+  caret-color: var(--color-focus);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* The cinematic glow: brighter in the top centre, darker towards the edges.
+   A fixed layer behind everything, so it does not repaint on scroll. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(181, 66, 15, 0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, var(--ember-950) 100%);
 }
 
 h1,
 h2,
-h3 {
-  line-height: 1.25;
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-thin);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+
+/* Mix thin and bold words inside one headline: <h1>Learn at <b>your level</b></h1> */
+h1 b,
+h2 b,
+h3 b,
+h1 strong,
+h2 strong,
+h3 strong {
+  font-weight: var(--weight-bold);
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--color-text-accent);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
 }
 
 button,
-select {
+input,
+select,
+textarea {
   font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--ember-300);
+  color: var(--ember-950);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ember-950);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ember-600);
+  border: 3px solid var(--ember-950);
+  border-radius: var(--radius-pill);
+}
+
+/* Prices, times and counts line up in columns. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hidden visually but still read by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* An underline that grows from the left when its link (or the button around
+   it) is hovered or focused. It is a 1px bar that scales, so only transform
+   changes. Put the class on the link itself or on the text inside it. */
+.grow-line {
+  position: relative;
+}
+
+.grow-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.15em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.grow-line:hover::after,
+.grow-line:focus-visible::after,
+:is(a, button:not(:disabled)):is(:hover, :focus-visible) .grow-line::after {
+  transform: scaleX(1);
+}
+
+/* Sections take turns: in odd sections <Reveal from="side"> slides in from
+   the left, in even sections from the right. */
+main section:nth-of-type(odd) {
+  --reveal-side: -1;
+}
+
+main section:nth-of-type(even) {
+  --reveal-side: 1;
+}
+
+/* ---------- Page transitions ----------
+   usePageTransitions.ts wraps each move to another page in the browser's
+   View Transitions API. The browser takes a picture of the old page, swaps
+   in the new one and animates between them with the pseudo-elements below.
+   The old page fades out quickly; the new one fades in and slides a little:
+   from the right when you go deeper (a list into a detail page), from the
+   left when you go back up, and up otherwise. The navbar has its own
+   view-transition-name (Navbar.module.css), so it stays still. */
+::view-transition-old(root) {
+  animation: page-out var(--duration-fast) var(--ease-in-out) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 420ms var(--ease-out) both;
+}
+
+:root[data-page-direction="forward"]::view-transition-new(root) {
+  animation-name: page-in-forward;
+}
+
+:root[data-page-direction="back"]::view-transition-new(root) {
+  animation-name: page-in-back;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes page-in-forward {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+@keyframes page-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+
+/* Phones: shorter side slides, so they feel the same on a narrow screen. */
+@media (max-width: 640px) {
+  :root {
+    --reveal-distance-x: 32px;
+  }
+}
+
+/* Respect the system "reduce motion" setting everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

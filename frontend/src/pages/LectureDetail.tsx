@@ -1,69 +1,80 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 import { getLecture } from "../api/client";
 import type { Lecture } from "../api/types";
 import { useApi } from "../api/useApi";
 import DataState from "../components/DataState";
-import InfoList, { type Field } from "../components/InfoList";
+import DetailHeader, { type Fact } from "../components/detail/DetailHeader";
+import DetailPage from "../components/detail/DetailPage";
+import DetailSection from "../components/detail/DetailSection";
+import LectureBadge from "../components/LectureBadge";
+import { Badge, Button } from "../components/ui";
 import { useLanguage } from "../context/LanguageContext";
 import { formatDateTime, subjectName } from "../utils/format";
+import { lectureStatus } from "../utils/lectures";
 import styles from "./Detail.module.css";
 
-// /lectures/:id: a free lecture. Live lectures also show their start date.
+// /lectures/:id: a free lecture. Live lectures also show their start time,
+// and the ones still to come get a (not yet working) register button.
 export default function LectureDetail() {
   const { id = "" } = useParams();
   const { language, t } = useLanguage();
   const lecture = useApi(() => getLecture(id), [id]);
+  const data = lecture.data;
 
-  function fields(item: Lecture): Field[] {
-    const result: Field[] = [
-      { label: t("fields.type"), value: t(`lectures.${item.lecture_type}`) },
-      { label: t("fields.subject"), value: subjectName(item.subject, language) },
-      { label: t("fields.language"), value: t(`languageNames.${item.language}`) },
-    ];
+  // Start time and length are only shown when the lecture has them.
+  function facts(item: Lecture): Fact[] {
+    const result: Fact[] = [];
     if (item.starts_at) {
       result.push({ label: t("fields.startsAt"), value: formatDateTime(item.starts_at, language) });
     }
     if (item.duration_minutes) {
       result.push({ label: t("fields.duration"), value: t("common.minutes", { count: item.duration_minutes }) });
     }
-    if (item.speaker_name) {
-      result.push({ label: t("fields.speaker"), value: item.speaker_name });
-    }
+    result.push(
+      { label: t("fields.language"), value: t(`languageNames.${item.language}`) },
+      { label: t("fields.price"), value: t("common.free") }
+    );
     return result;
   }
 
+  const upcoming = data !== null && lectureStatus(data) === "upcoming";
+
   return (
-    <>
-      <Link to="/lectures" className={styles.back}>
-        {t("common.back")}
-      </Link>
-
-      <DataState
-        loading={lecture.loading}
-        error={lecture.error}
-        notFound={lecture.notFound}
-        onRetry={lecture.retry}
-      >
-        {lecture.data && (
+    <DetailPage backTo="/lectures" backLabel={t("lectures.backToList")} kind={t("lectures.kind")}>
+      <DataState loading={lecture.loading} error={lecture.error} notFound={lecture.notFound} onRetry={lecture.retry}>
+        {data && (
           <>
-            <section className={styles.panel}>
-              <div className={styles.titleRow}>
-                <h1>{lecture.data.title}</h1>
-                <span className={styles.tag}>{t(`lectures.${lecture.data.lecture_type}`)}</span>
-              </div>
-              <InfoList fields={fields(lecture.data)} />
-            </section>
+            <DetailHeader
+              badges={
+                <>
+                  <LectureBadge lecture={data} />
+                  <Badge>{subjectName(data.subject, language)}</Badge>
+                </>
+              }
+              title={data.title}
+              summary={data.speaker_name && t("lectures.by", { name: data.speaker_name })}
+              actions={
+                upcoming && (
+                  <>
+                    <Button size="lg" disabled>
+                      {t("lectures.register")}
+                    </Button>
+                    <span className={styles.soon}>{t("common.comingSoon")}</span>
+                  </>
+                )
+              }
+              facts={facts(data)}
+            />
 
-            {lecture.data.description && (
-              <section className={styles.panel}>
-                <h2>{t("lectures.about")}</h2>
-                <p className={styles.text}>{lecture.data.description}</p>
-              </section>
+            {data.description && (
+              <DetailSection title={t("lectures.about")}>
+                <p className={styles.lead}>{data.description}</p>
+              </DetailSection>
             )}
           </>
         )}
       </DataState>
-    </>
+    </DetailPage>
   );
 }

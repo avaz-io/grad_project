@@ -1,63 +1,66 @@
+import { useState } from "react";
+
 import { getLectures } from "../api/client";
 import type { Lecture } from "../api/types";
 import { useApi } from "../api/useApi";
-import Card from "../components/Card";
 import DataState from "../components/DataState";
-import type { Field } from "../components/InfoList";
+import LectureCard from "../components/LectureCard";
+import { FilterTabs, Reveal, Section } from "../components/ui";
 import { useLanguage } from "../context/LanguageContext";
-import { formatDateTime, subjectName } from "../utils/format";
+import { countText } from "../utils/format";
+import { withBold } from "../utils/richText";
 import page from "./Page.module.css";
 
-export default function Lectures() {
-  const { language, t } = useLanguage();
-  const lectures = useApi(getLectures);
+type Show = "all" | Lecture["lecture_type"];
 
-  // Start time and speaker are only shown when the lecture has them.
-  function fields(lecture: Lecture): Field[] {
-    const result: Field[] = [
-      { label: t("fields.subject"), value: subjectName(lecture.subject, language) },
-      { label: t("fields.language"), value: t(`languageNames.${lecture.language}`) },
-    ];
-    if (lecture.starts_at) {
-      result.push({ label: t("fields.startsAt"), value: formatDateTime(lecture.starts_at, language) });
-    }
-    if (lecture.speaker_name) {
-      result.push({ label: t("fields.speaker"), value: lecture.speaker_name });
-    }
-    return result;
-  }
+export default function Lectures() {
+  const { t } = useLanguage();
+  const lectures = useApi(getLectures);
+  const [show, setShow] = useState<Show>("all");
+
+  // The list is short, so the tabs filter it here instead of asking the API again.
+  const shown = lectures.data?.filter((lecture) => show === "all" || lecture.lecture_type === show);
 
   return (
-    <>
-      <div className={page.header}>
-        <h1>{t("lectures.title")}</h1>
-        <p>{t("lectures.subtitle")}</p>
+    <Section
+      first
+      titleAs="h1"
+      cornerLeft={t("lectures.corner")}
+      cornerRight={shown && countText(t, "lectures.count", shown.length)}
+      title={withBold(t("lectures.title"))}
+      intro={t("lectures.subtitle")}
+    >
+      <div className={page.tabsBar}>
+        <FilterTabs
+          label={t("lectures.show")}
+          options={[
+            { value: "all", label: t("lectures.all") },
+            { value: "recorded", label: t("lectures.recorded") },
+            { value: "live", label: t("lectures.live") },
+          ]}
+          value={show}
+          onChange={setShow}
+        />
       </div>
 
       <DataState
         loading={lectures.loading}
         error={lectures.error}
-        empty={lectures.data?.length === 0}
+        empty={shown?.length === 0}
+        emptyContent={show !== "all" && <p className={page.empty}>{t("lectures.noneOfKind")}</p>}
         onRetry={lectures.retry}
       >
-        <div className={page.grid}>
-          {lectures.data?.map((lecture) => (
-            <Card
-              key={lecture.id}
-              to={`/lectures/${lecture.id}`}
-              title={lecture.title}
-              tag={t(`lectures.${lecture.lecture_type}`)}
-              fields={fields(lecture)}
-              footerLeft={t("common.free")}
-              footerRight={
-                lecture.duration_minutes
-                  ? t("common.minutes", { count: lecture.duration_minutes })
-                  : undefined
-              }
-            />
+        {/* key: a new choice gives a new list, so its cards slide in again. */}
+        <ul key={show} className={page.grid}>
+          {shown?.map((lecture, index) => (
+            <li key={lecture.id}>
+              <Reveal index={index % 3} from="side" className={page.fill}>
+                <LectureCard lecture={lecture} />
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ul>
       </DataState>
-    </>
+    </Section>
   );
 }

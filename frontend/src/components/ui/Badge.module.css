@@ -1,0 +1,63 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.outline {
+  border-color: var(--color-line-strong);
+  color: var(--color-text-muted);
+}
+
+.solid {
+  background: var(--cream);
+  color: var(--ember-800);
+}
+
+/* Cream on ember-600: 7.4:1 */
+.accent {
+  background: var(--ember-600);
+  color: var(--cream);
+}
+
+/* The "live" dot sends out a ring every 2 seconds. */
+.dot {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--ember-300);
+}
+
+.solid .dot {
+  background: var(--ember-500);
+}
+
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: pulse 2s var(--ease-out) infinite;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}

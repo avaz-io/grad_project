@@ -1,0 +1,80 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* One row: when | title | speaker */
+.row {
+  display: grid;
+  grid-template-columns: 3fr 6fr 3fr;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-thin);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-heading);
+  /* Hover: an underline grows (.grow-line in index.css) and the title steps right. */
+  justify-self: start;
+  transition:
+    color var(--duration-fast) var(--ease-hover),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.row:hover .title,
+.row:focus-visible .title {
+  color: var(--ember-200);
+  transform: translateX(var(--space-2));
+}
+
+.speaker {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.speaker span {
+  font-weight: var(--weight-regular);
+  color: var(--color-text-muted);
+}
+
+.more {
+  margin-top: var(--space-6);
+}
+
+@media (max-width: 820px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .when {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .speaker {
+    text-align: left;
+  }
+}

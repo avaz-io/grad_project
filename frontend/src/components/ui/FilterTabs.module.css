@@ -1,0 +1,52 @@
+/* A row of text buttons on a thin line; the chosen one is cream with a
+   cream line under it that slides along when the choice changes. */
+.tabs {
+  position: relative;
+  display: flex; /* one row: the line is placed by left edge only */
+  gap: var(--space-5);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.tab {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--duration-fast) var(--ease-hover),
+    transform var(--duration-base) var(--ease-spring);
+}
+
+.tab:hover {
+  color: var(--cream);
+}
+
+.tab:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-instant);
+}
+
+.tab[aria-pressed="true"] {
+  color: var(--cream);
+}
+
+/* 1px wide, then stretched to the chosen button's width (FilterTabs.tsx). */
+.line {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 1px;
+  height: 2px;
+  background: var(--cream);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.tabs[data-ready] .line {
+  transition: transform var(--duration-slow) var(--ease-out);
+}

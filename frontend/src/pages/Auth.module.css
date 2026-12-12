@@ -1,0 +1,33 @@
+/* The login and registration forms. */
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* First and last name side by side. */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.submit {
+  margin-top: var(--space-2);
+}
+
+/* Shown after a correct submit, while the forms are not connected yet. */
+.notice {
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+@media (max-width: 420px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

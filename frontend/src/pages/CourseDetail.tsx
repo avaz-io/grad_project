@@ -1,9 +1,13 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 import { getCourse } from "../api/client";
 import { useApi } from "../api/useApi";
 import DataState from "../components/DataState";
-import InfoList from "../components/InfoList";
+import DetailHeader from "../components/detail/DetailHeader";
+import DetailPage from "../components/detail/DetailPage";
+import DetailSection from "../components/detail/DetailSection";
+import LessonList from "../components/detail/LessonList";
+import { Badge, Button } from "../components/ui";
 import { useLanguage } from "../context/LanguageContext";
 import { formatPrice, subjectName } from "../utils/format";
 import styles from "./Detail.module.css";
@@ -13,63 +17,59 @@ export default function CourseDetail() {
   const { id = "" } = useParams();
   const { language, t } = useLanguage();
   const course = useApi(() => getCourse(id), [id]);
+  const data = course.data;
+
+  // Total length of the lessons that have one (PDF lessons have no length).
+  const totalMinutes = (data?.lessons ?? []).reduce((sum, lesson) => sum + (lesson.duration_minutes ?? 0), 0);
+  const lessonCount = data ? t("common.lessons", { count: data.lessons.length }) : "";
 
   return (
-    <>
-      <Link to="/courses" className={styles.back}>
-        {t("common.back")}
-      </Link>
-
-      <DataState
-        loading={course.loading}
-        error={course.error}
-        notFound={course.notFound}
-        onRetry={course.retry}
-      >
-        {course.data && (
+    <DetailPage backTo="/courses" backLabel={t("courses.backToList")} kind={t("courses.kind")}>
+      <DataState loading={course.loading} error={course.error} notFound={course.notFound} onRetry={course.retry}>
+        {data && (
           <>
-            <section className={styles.panel}>
-              <div className={styles.titleRow}>
-                <h1>{course.data.title}</h1>
-              </div>
-              <InfoList
-                fields={[
-                  { label: t("fields.subject"), value: subjectName(course.data.subject, language) },
-                  { label: t("fields.level"), value: t(`levels.${course.data.level}`) },
-                  {
-                    label: t("fields.teachingLanguage"),
-                    value: t(`languageNames.${course.data.language}`),
-                  },
-                  { label: t("fields.educator"), value: course.data.educator_name },
-                  { label: t("fields.price"), value: formatPrice(course.data.price, t) },
-                ]}
-              />
-              <div className={styles.actions}>
-                <button type="button" className={styles.actionButton} disabled>
-                  {t("courses.enrol")}
-                </button>
-                <span className={styles.note}>{t("common.comingSoon")}</span>
-              </div>
-            </section>
+            <DetailHeader
+              badges={
+                <>
+                  <Badge variant="accent">{t(`levels.${data.level}`)}</Badge>
+                  <Badge>{subjectName(data.subject, language)}</Badge>
+                </>
+              }
+              title={data.title}
+              summary={t("common.by", { name: data.educator_name })}
+              actions={
+                <>
+                  <Button size="lg" disabled>
+                    {t("courses.enrol")}
+                  </Button>
+                  <span className={styles.soon}>{t("common.comingSoon")}</span>
+                </>
+              }
+              facts={[
+                { label: t("fields.teachingLanguage"), value: t(`languageNames.${data.language}`) },
+                { label: t("courses.lessonsTitle"), value: lessonCount },
+                ...(totalMinutes > 0
+                  ? [{ label: t("fields.duration"), value: t("common.minutes", { count: totalMinutes }) }]
+                  : []),
+                { label: t("fields.price"), value: formatPrice(data.price, t) },
+              ]}
+            />
 
-            {course.data.description && (
-              <section className={styles.panel}>
-                <h2>{t("courses.about")}</h2>
-                <p className={styles.text}>{course.data.description}</p>
-              </section>
+            {data.description && (
+              <DetailSection title={t("courses.about")}>
+                <p className={styles.lead}>{data.description}</p>
+              </DetailSection>
             )}
 
-            <section className={styles.panel}>
-              <h2>{t("courses.lessonsTitle")}</h2>
-              <ol className={styles.lessons}>
-                {course.data.lessons.map((lesson) => (
-                  <li key={lesson.id}>{lesson.title}</li>
-                ))}
-              </ol>
-            </section>
+            <DetailSection
+              title={t("courses.lessonsTitle")}
+              note={totalMinutes > 0 ? `${lessonCount} · ${t("common.minutes", { count: totalMinutes })}` : lessonCount}
+            >
+              <LessonList lessons={data.lessons} />
+            </DetailSection>
           </>
         )}
       </DataState>
-    </>
+    </DetailPage>
   );
 }

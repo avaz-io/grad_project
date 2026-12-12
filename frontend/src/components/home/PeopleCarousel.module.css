@@ -1,0 +1,216 @@
+.carousel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* The track: a row that scrolls sideways and snaps to each card.
+   Card width: about four and a half cards on a laptop, so the next one peeks in. */
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(200px, 21%, 270px);
+  column-gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+/* While the mouse drags: follow it exactly, no snapping, no text selection. */
+.track[data-dragging] {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.item {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-3);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.photo > span:first-child {
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+/* Name label on the tile, like a caption on a portrait photo. */
+.name {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  max-width: calc(100% - var(--space-2));
+  padding: var(--space-1) var(--space-3);
+  background: var(--ember-950);
+  color: var(--cream);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  border-top-right-radius: var(--radius-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Hover: the initials tile zooms in a little. Press: the tile dips. */
+.card:hover .photo > span:first-child,
+.card:focus-visible .photo > span:first-child {
+  transform: scale(1.06);
+}
+
+.card:active .photo {
+  transform: scale(0.98);
+  transition-duration: var(--duration-instant);
+}
+
+.role {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.detail,
+.rating {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Under the row: progress line and the Next button ---------- */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.progress {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: var(--color-line);
+  overflow: hidden;
+}
+
+/* Width and position are set from PeopleCarousel.tsx as you scroll. */
+.bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  background: var(--cream);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+/* Previous / Next: square buttons; the arrow nudges its way on hover,
+   the button dips on press, and it fades out at the end of the row. */
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-hover),
+    background-color var(--duration-fast) var(--ease-hover),
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-spring);
+}
+
+.arrows {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.arrow svg {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.previous svg {
+  rotate: 180deg; /* the same arrow, turned round (separate from the hover nudge) */
+}
+
+.arrow:hover:not(:disabled) {
+  border-color: var(--cream);
+  background: rgba(255, 244, 234, 0.08);
+}
+
+.arrow:hover:not(:disabled) svg {
+  transform: translateX(3px);
+}
+
+.arrow:active:not(:disabled) {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-instant);
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- Entrance: the cards slide in one after another ----------
+   --i is the card's number (PeopleCarousel.tsx); the side comes from the
+   section (--reveal-side, index.css). One observer for the whole row, so
+   cards still hidden to the right are ready when you swipe to them. */
+.item {
+  opacity: 0;
+  transform: translateX(calc(var(--reveal-distance-x) * var(--reveal-side, 1)));
+  transition:
+    opacity var(--duration-reveal) var(--ease-out),
+    transform var(--duration-reveal) var(--ease-out);
+  transition-delay: calc(min(var(--i), var(--stagger-max)) * var(--stagger));
+}
+
+.track[data-visible="true"] .item {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .track {
+    grid-auto-columns: 62%;
+    column-gap: var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    scroll-behavior: auto;
+  }
+
+  .item {
+    opacity: 1;
+    transform: none;
+  }
+}
