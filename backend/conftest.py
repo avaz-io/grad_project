@@ -3,10 +3,19 @@ from datetime import timedelta
 
 import pytest
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.utils import timezone
 
 from apps.bookings.models import AvailabilitySlot, Booking
 from apps.courses.models import Course, Subject
+
+
+@pytest.fixture(autouse=True)
+def clear_throttle_counts():
+    """Throttling counts requests in the cache; start every test from zero."""
+    cache.clear()
+    yield
+    cache.clear()
 
 
 def make_user(username, role):

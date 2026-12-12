@@ -105,6 +105,15 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
     ],
+    # Rate limits. ScopedRateThrottle only acts on views that set `throttle_scope`
+    # (login and register), counting requests per IP address for anonymous users.
+    "DEFAULT_THROTTLE_CLASSES": [
+        "rest_framework.throttling.ScopedRateThrottle",
+    ],
+    "DEFAULT_THROTTLE_RATES": {
+        "login": env("THROTTLE_LOGIN", default="10/minute"),
+        "register": env("THROTTLE_REGISTER", default="20/hour"),
+    },
 }
 
 SIMPLE_JWT = {
