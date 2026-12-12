@@ -1,23 +1,130 @@
 .carousel {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  min-width: 0; /* lets the track shrink inside a grid column */
+  gap: var(--space-5);
+  min-width: 0;
 }
 
-.header {
+/* The track: a row that scrolls sideways and snaps to each card.
+   Card width: about four and a half cards on a laptop, so the next one peeks in. */
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(200px, 21%, 270px);
+  column-gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+/* While the mouse drags: follow it exactly, no snapping, no text selection. */
+.track[data-dragging] {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.item {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-3);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.photo > span:first-child {
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+/* Name label on the tile, like a caption on a portrait photo. */
+.name {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  max-width: calc(100% - var(--space-2));
+  padding: var(--space-1) var(--space-3);
+  background: var(--ember-950);
+  color: var(--cream);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  border-top-right-radius: var(--radius-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Hover: the initials tile zooms in a little. Press: the tile dips. */
+.card:hover .photo > span:first-child,
+.card:focus-visible .photo > span:first-child {
+  transform: scale(1.06);
+}
+
+.card:active .photo {
+  transform: scale(0.98);
+  transition-duration: var(--duration-instant);
+}
+
+.role {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.detail,
+.rating {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Under the row: progress line and the Next button ---------- */
+.controls {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-5);
 }
 
-.label {
-  font-size: var(--text-label);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+.progress {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: var(--color-line);
+  overflow: hidden;
+}
+
+/* Width and position are set from PeopleCarousel.tsx as you scroll. */
+.bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  background: var(--cream);
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 /* "Next →": the arrow slides right on hover, the button dips on press. */
@@ -25,13 +132,12 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: 2.25rem;
-  padding: 0 var(--space-3);
+  min-height: 2.75rem;
+  padding: 0 var(--space-5);
   border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--color-text);
-  font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   cursor: pointer;
   transition:
@@ -58,91 +164,11 @@
   transition-duration: var(--duration-instant);
 }
 
-/* The track: a row that scrolls sideways and snaps to each card.
-   Each card is 72% wide, so the next one peeks in from the right. */
-.track {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 72%;
-  column-gap: var(--space-3);
-  margin: 0;
-  padding: 0 0 var(--space-2);
-  list-style: none;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-}
-
-.track::-webkit-scrollbar {
-  display: none;
-}
-
-.item {
-  scroll-snap-align: start;
-  min-width: 0;
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  color: var(--color-text);
-  text-decoration: none;
-  border-radius: var(--radius-md);
-}
-
-.photo {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  margin-bottom: var(--space-2);
-}
-
-.photo > span:first-child {
-  transition: transform var(--duration-slow) var(--ease-out);
-}
-
-/* Name label on the tile, like a caption on a portrait photo. */
-.name {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  max-width: calc(100% - var(--space-2));
-  padding: var(--space-1) var(--space-3);
-  background: var(--ember-950);
-  color: var(--cream);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  border-top-right-radius: var(--radius-sm);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.card:hover .photo > span:first-child,
-.card:focus-visible .photo > span:first-child {
-  transform: scale(1.05);
-}
-
-.card:active .photo {
-  transform: scale(0.98);
-  transition: transform var(--duration-instant) var(--ease-out);
-}
-
-.role {
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-}
-
-.detail,
-.rating {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+@media (max-width: 640px) {
+  .track {
+    grid-auto-columns: 62%;
+    column-gap: var(--space-3);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

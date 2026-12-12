@@ -6,50 +6,53 @@
     "mentors": "Mentorlar",
     "lectures": "Bepul ma'ruzalar",
     "login": "Kirish",
-    "register": "Ro'yxatdan o'tish",
+    "register": "Roʻyxatdan oʻtish",
     "menu": "Menyu",
     "language": "Til"
   },
   "footer": {
-    "about": "O'zbekiston uchun darajaga asoslangan ta'lim.",
-    "project": "Bitiruv loyihasi, Yangi O'zbekiston Universiteti",
-    "explore": "Bo'limlar",
+    "about": "Oʻzbekiston uchun darajaga asoslangan ta'lim.",
+    "project": "Bitiruv loyihasi, Yangi Oʻzbekiston Universiteti",
+    "explore": "Boʻlimlar",
     "account": "Hisob",
     "madeIn": "Toshkentda yaratilgan"
   },
   "home": {
     "hero": {
       "intro": "Kurslar, tutorlar, mentorlar va bepul ma'ruzalar bir joyda, darajangizga mos.",
-      "title": "<b>O'z darajangizda</b> o'rganing, <b>haqiqiy mentorlar</b> bilan o'sing",
-      "ctaCourses": "Kurslarni ko'rish",
+      "title": "<b>Oʻz darajangizda</b> oʻrganing, <b>haqiqiy mentorlar</b> bilan oʻsing",
+      "ctaCourses": "Kurslarni koʻrish",
       "ctaTutors": "Tutor topish",
-      "asideTitle": "Tasdiqlangan tutor va mentorlardan o'rganing",
-      "carouselLabel": "Eng yaxshi tutor va mentorlar",
+      "location": "Toshkent, Oʻzbekiston",
+      "timeLabel": "Toshkent vaqti",
+      "sectionsLabel": "Boʻlimlar",
+      "floatTutor": "{subject} tutori",
+      "floatLecture": "Bepul ma'ruza"
+    },
+    "people": {
+      "corner": "Tutor va mentorlar",
+      "count": "{count} ta profil",
+      "title": "<b>Tasdiqlangan tutor va mentorlardan</b> oʻrganing",
+      "label": "Eng yaxshi tutor va mentorlar",
       "next": "Keyingi",
       "tutor": "Tutor",
-      "mentor": "Mentor",
-      "location": "Toshkent, O'zbekiston",
-      "timeLabel": "Toshkent vaqti",
-      "sectionsLabel": "Bo'limlar",
-      "floatTutor": "{subject} tutori",
-      "floatLecture": "Bepul ma'ruza",
-      "floatCourse": "Yangi kurs"
+      "mentor": "Mentor"
     },
     "features": {
       "corner": "Imkoniyatlar",
-      "cornerRight": "O'rganishning 4 yo'li",
-      "title": "O'rganish va o'sish uchun <b>hamma narsa</b>",
+      "cornerRight": "Oʻrganishning 4 yoʻli",
+      "title": "Oʻrganish va oʻsish uchun <b>hamma narsa</b>",
       "open": "Ochish",
       "courses": {
-        "text": "O'qituvchilarning video, PDF va test darslaridan iborat kurslari, o'z tempingizda.",
-        "meta": "O'z tempingizda"
+        "text": "Oʻqituvchilarning video, PDF va test darslaridan iborat kurslari, oʻz tempingizda.",
+        "meta": "Oʻz tempingizda"
       },
       "tutors": {
         "text": "Darajangiz, byudjetingiz va jadvalingizga mos tutor toping va dars band qiling.",
         "meta": "Yakkama-yakka darslar"
       },
       "mentors": {
-        "text": "Karyera, o'qish rejasi va universitetga hujjat topshirish bo'yicha yakkama-yakka maslahat.",
+        "text": "Karyera, oʻqish rejasi va universitetga hujjat topshirish boʻyicha yakkama-yakka maslahat.",
         "meta": "Bepul yoki pullik"
       },
       "lectures": {
@@ -60,18 +63,18 @@
     "steps": {
       "corner": "Qanday ishlaydi",
       "cornerRight": "3 qadam",
-      "title": "To'g'ri o'qituvchigacha <b>uch qadam</b>",
+      "title": "Toʻgʻri oʻqituvchigacha <b>uch qadam</b>",
       "one": {
         "title": "Darajangizni aniqlang",
-        "text": "Qisqa darajani aniqlash testini topshiring. Savollar javoblaringizga moslashadi, natija esa darajaga aylanadi: boshlang'ichdan yuqorigacha, ingliz tili uchun A1–C2."
+        "text": "Qisqa darajani aniqlash testini topshiring. Savollar javoblaringizga moslashadi, natija esa darajaga aylanadi: boshlangʻichdan yuqorigacha, ingliz tili uchun A1–C2."
       },
       "two": {
         "title": "Mos variantlarni oling",
-        "text": "Darajangizga mos kurslarni taklif qilamiz va tutorlarni daraja, byudjet, jadval, til va reyting bo'yicha saralaymiz."
+        "text": "Darajangizga mos kurslarni taklif qilamiz va tutorlarni daraja, byudjet, jadval, til va reyting boʻyicha saralaymiz."
       },
       "three": {
-        "title": "O'rganing va o'sing",
-        "text": "O'z tempingizda o'qing yoki dars band qilib, biz yuborgan Zoom havolasi orqali qo'shiling."
+        "title": "Oʻrganing va oʻsing",
+        "text": "Oʻz tempingizda oʻqing yoki dars band qilib, biz yuborgan Zoom havolasi orqali qoʻshiling."
       }
     },
     "courses": {
@@ -84,7 +87,7 @@
       "corner": "Bepul ma'ruzalar",
       "cornerRight": "Hamma uchun ochiq",
       "title": "<b>Hamma uchun</b> bepul",
-      "intro": "Istalgan vaqtda ko'rish mumkin bo'lgan yozib olingan ma'ruzalar va ro'yxatdan o'tib qatnashish mumkin bo'lgan jonli ma'ruzalar. To'lov kerak emas.",
+      "intro": "Istalgan vaqtda koʻrish mumkin boʻlgan yozib olingan ma'ruzalar va roʻyxatdan oʻtib qatnashish mumkin boʻlgan jonli ma'ruzalar. Toʻlov kerak emas.",
       "all": "Barcha bepul ma'ruzalar",
       "liveNow": "Hozir jonli efirda"
     },
@@ -100,14 +103,14 @@
     "reviews": {
       "corner": "Fikrlar",
       "cornerRight": "Namuna fikrlar",
-      "title": "O'quvchilar <b>fikri</b>",
+      "title": "Oʻquvchilar <b>fikri</b>",
       "r1": {
         "quote": "Darajani aniqlash testi meni B1 deb baholadi va taklif qilingan har bir kurs aynan mos keldi. Endi qayerdan boshlashni taxmin qilmayman.",
-        "author": "Ingliz tili o'quvchisi, B1"
+        "author": "Ingliz tili oʻquvchisi, B1"
       },
       "r2": {
-        "quote": "Darslardan keyin kechqurunga matematika tutorini band qildim. Zoom havolasi e-pochtaga keldi va o'z vaqtida boshladik.",
-        "author": "11-sinf o'quvchisi"
+        "quote": "Darslardan keyin kechqurunga matematika tutorini band qildim. Zoom havolasi e-pochtaga keldi va oʻz vaqtida boshladik.",
+        "author": "11-sinf oʻquvchisi"
       },
       "r3": {
         "quote": "Mentor bilan bepul suhbat universitetga hujjat topshirishni qadamma-qadam rejalashtirishga yordam berdi.",
@@ -115,17 +118,17 @@
       }
     },
     "cta": {
-      "corner": "Mentoria'ga qo'shiling",
-      "title": "Bugunoq <b>o'z darajangizdan</b> boshlang",
+      "corner": "Mentoria'ga qoʻshiling",
+      "title": "Bugunoq <b>oʻz darajangizdan</b> boshlang",
       "text": "Kurslarga yozilish, tutor va mentorlarni band qilish va natijalaringizni kuzatish uchun bepul hisob yarating.",
       "register": "Bepul hisob yaratish",
-      "lectures": "Bepul ma'ruzani ko'rish"
+      "lectures": "Bepul ma'ruzani koʻrish"
     }
   },
   "common": {
     "loading": "Yuklanmoqda...",
-    "error": "Ma'lumotlarni yuklab bo'lmadi. Server ishlayotganini tekshiring.",
-    "notFound": "Bu ma'lumot topilmadi. U o'chirilgan bo'lishi mumkin.",
+    "error": "Ma'lumotlarni yuklab boʻlmadi. Server ishlayotganini tekshiring.",
+    "notFound": "Bu ma'lumot topilmadi. U oʻchirilgan boʻlishi mumkin.",
     "retry": "Qayta urinish",
     "close": "Yopish",
     "empty": "Hech narsa topilmadi.",
@@ -134,9 +137,9 @@
     "comingSoon": "Tez orada",
     "free": "Bepul",
     "pricePerHour": "{price} / soat",
-    "pricePerSession": "{price} / mashg'ulot",
+    "pricePerSession": "{price} / mashgʻulot",
     "rating": "★ {rating} ({count} ta sharh)",
-    "noReviews": "Hali sharh yo'q",
+    "noReviews": "Hali sharh yoʻq",
     "lessons": "{count} ta dars",
     "minutes": "{count} daqiqa"
   },
@@ -144,15 +147,15 @@
     "subject": "Fan",
     "level": "Daraja",
     "language": "Til",
-    "teachingLanguage": "O'qitish tili",
+    "teachingLanguage": "Oʻqitish tili",
     "languages": "Tillar",
-    "educator": "O'qituvchi",
+    "educator": "Oʻqituvchi",
     "speaker": "Ma'ruzachi",
-    "teaches": "O'qitadi",
+    "teaches": "Oʻqitadi",
     "topics": "Mavzular",
     "price": "Narxi",
     "hourlyRate": "Soatlik narx",
-    "sessionPrice": "Mashg'ulot narxi",
+    "sessionPrice": "Mashgʻulot narxi",
     "rating": "Reyting",
     "type": "Turi",
     "startsAt": "Boshlanishi",
@@ -160,7 +163,7 @@
   },
   "courses": {
     "title": "Kurslar",
-    "subtitle": "O'qituvchilarimizning mustaqil o'rganish uchun kurslari.",
+    "subtitle": "Oʻqituvchilarimizning mustaqil oʻrganish uchun kurslari.",
     "about": "Kurs haqida",
     "lessonsTitle": "Darslar",
     "enrol": "Kursga yozilish"
@@ -174,9 +177,9 @@
     "subtitle": "Yakkama-yakka maslahat uchun tasdiqlangan mentorlar."
   },
   "booking": {
-    "about": "O'zim haqimda",
-    "freeSlots": "Bo'sh vaqtlar",
-    "noSlots": "Hozircha bo'sh vaqt yo'q.",
+    "about": "Oʻzim haqimda",
+    "freeSlots": "Boʻsh vaqtlar",
+    "noSlots": "Hozircha boʻsh vaqt yoʻq.",
     "book": "Band qilish"
   },
   "lectures": {
@@ -187,8 +190,8 @@
     "recorded": "Yozib olingan"
   },
   "levels": {
-    "beginner": "Boshlang'ich",
-    "intermediate": "O'rta",
+    "beginner": "Boshlangʻich",
+    "intermediate": "Oʻrta",
     "advanced": "Yuqori",
     "a1": "A1",
     "a2": "A2",
@@ -199,14 +202,14 @@
   },
   "languageNames": {
     "en": "Ingliz tili",
-    "uz": "O'zbek tili",
+    "uz": "Oʻzbek tili",
     "ru": "Rus tili"
   },
   "auth": {
     "loginTitle": "Kirish",
     "registerTitle": "Hisob yaratish",
-    "comingSoon": "Bu sahifa tez orada tayyor bo'ladi. Kirish va ro'yxatdan o'tish keyingi haftalarda API'ga ulanadi.",
-    "toRegister": "Hisobingiz yo'qmi? Ro'yxatdan o'ting",
+    "comingSoon": "Bu sahifa tez orada tayyor boʻladi. Kirish va roʻyxatdan oʻtish keyingi haftalarda API'ga ulanadi.",
+    "toRegister": "Hisobingiz yoʻqmi? Roʻyxatdan oʻting",
     "toLogin": "Hisobingiz bormi? Kiring"
   },
   "notFound": {

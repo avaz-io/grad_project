@@ -1,0 +1,192 @@
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Inside the SVG, transforms turn around the drawing's centre (0, 0). */
+.glow,
+.nucleus,
+.spin,
+.electron {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+.orbit {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+/* ---------- Nucleus: a soft glow that breathes ---------- */
+.glow {
+  animation: breathe 5s ease-in-out infinite alternate;
+}
+
+.nucleus {
+  filter: drop-shadow(0 18px 30px rgba(26, 8, 2, 0.55));
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.75;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* ---------- Electrons ----------
+   An ellipse is a squashed circle. The parent <g> squashes everything by
+   0.344 vertically, so .spin only has to go round in a plain circle and
+   the electron follows the ellipse.
+   The electron then undoes the turn and the squash on itself
+   (rotate back by the same angle, stretch by 1 / 0.344 = --unsquash), so it
+   stays a round dot. Both animations use the same duration so they stay in step.
+   --start, --duration, --direction, --rx and --unsquash come from each orbit
+   in Atom.tsx. */
+.spin {
+  transform: rotate(var(--start));
+  animation: spin var(--duration) linear infinite var(--direction);
+}
+
+.electron {
+  transform: translateX(var(--rx)) rotate(calc(var(--start) * -1)) scale(1, var(--unsquash));
+  animation: counter-spin var(--duration) linear infinite var(--direction);
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(var(--start));
+  }
+  to {
+    transform: rotate(calc(var(--start) + 360deg));
+  }
+}
+
+@keyframes counter-spin {
+  from {
+    transform: translateX(var(--rx)) rotate(calc(var(--start) * -1)) scale(1, var(--unsquash));
+  }
+  to {
+    transform: translateX(var(--rx)) rotate(calc(var(--start) * -1 - 360deg)) scale(1, var(--unsquash));
+  }
+}
+
+/* ---------- Subject icons: faint, drifting slowly on wide loops ---------- */
+.subject {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  translate: -50% -50%; /* x / y in Atom.tsx is the icon's centre */
+  color: var(--ember-100);
+  opacity: 0.5;
+  pointer-events: none;
+  animation: var(--duration) ease-in-out infinite;
+}
+
+.subject svg {
+  width: 100%;
+  height: 100%;
+}
+
+.formula {
+  width: max-content;
+  font-family: var(--font-display);
+  font-weight: var(--weight-thin);
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.pathA {
+  animation-name: wander-a;
+}
+
+.pathB {
+  animation-name: wander-b;
+}
+
+.pathC {
+  animation-name: wander-c;
+}
+
+@keyframes wander-a {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.45;
+  }
+  25% {
+    transform: translate(34px, -22px) rotate(6deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(52px, 14px) rotate(-4deg);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translate(16px, 30px) rotate(3deg);
+    opacity: 0.55;
+  }
+}
+
+@keyframes wander-b {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translate(-30px, 26px) rotate(-7deg);
+    opacity: 0.35;
+  }
+  60% {
+    transform: translate(-46px, -10px) rotate(4deg);
+    opacity: 0.6;
+  }
+  80% {
+    transform: translate(-14px, -28px) rotate(-2deg);
+    opacity: 0.45;
+  }
+}
+
+@keyframes wander-c {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.4;
+  }
+  35% {
+    transform: translate(-24px, -36px) rotate(8deg);
+    opacity: 0.6;
+  }
+  70% {
+    transform: translate(-40px, 18px) rotate(-5deg);
+    opacity: 0.45;
+  }
+}
+
+/* Reduce motion: everything stops where its base style puts it. The
+   electrons keep their different start positions, so the atom still reads. */
+@media (prefers-reduced-motion: reduce) {
+  .glow,
+  .spin,
+  .electron,
+  .subject {
+    animation: none;
+  }
+}

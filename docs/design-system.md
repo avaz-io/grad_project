@@ -206,6 +206,7 @@ The site should feel **alive**: content arrives as you scroll, and everything cl
 6. **Exits are faster than entrances** (modal: opens in 480ms, closes in 280ms).
 7. **Reduced motion.** If the system setting "reduce motion" is on, every transition and animation finishes instantly: content simply appears and nothing slides. This is handled once in `index.css` plus a fallback in `Reveal.module.css`. Never remove it.
 8. **Nothing waits for an animation.** Clicks work immediately; an animation never blocks input or hides content that is needed.
+9. **Ambient motion only in the hero.** Endless loops (the atom's electrons, the drifting subject icons, the two floating cards) live only in the home hero's visual. They are slow, use only `transform` and `opacity`, never sit behind text, and stop completely, keeping a still picture, when "reduce motion" is on.
 
 ---
 

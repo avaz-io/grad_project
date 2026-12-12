@@ -23,17 +23,20 @@
       "title": "Learn at <b>Your Level,</b> Grow with <b>Real Mentors</b>",
       "ctaCourses": "Browse courses",
       "ctaTutors": "Find a tutor",
-      "asideTitle": "Learn from verified tutors and mentors",
-      "carouselLabel": "Top tutors and mentors",
-      "next": "Next",
-      "tutor": "Tutor",
-      "mentor": "Mentor",
       "location": "Tashkent, Uzbekistan",
       "timeLabel": "Local time in Tashkent",
       "sectionsLabel": "Sections",
       "floatTutor": "{subject} tutor",
-      "floatLecture": "Free lecture",
-      "floatCourse": "New course"
+      "floatLecture": "Free lecture"
+    },
+    "people": {
+      "corner": "Tutors and mentors",
+      "count": "{count} profiles",
+      "title": "Learn from <b>verified tutors and mentors</b>",
+      "label": "Top tutors and mentors",
+      "next": "Next",
+      "tutor": "Tutor",
+      "mentor": "Mentor"
     },
     "features": {
       "corner": "What you can do",

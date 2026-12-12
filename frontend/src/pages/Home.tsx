@@ -5,6 +5,7 @@ import FeaturedCourses from "../components/home/FeaturedCourses";
 import FeatureList from "../components/home/FeatureList";
 import FreeLectures from "../components/home/FreeLectures";
 import Hero from "../components/home/Hero";
+import PeopleCarousel from "../components/home/PeopleCarousel";
 import Reviews from "../components/home/Reviews";
 import Stats from "../components/home/Stats";
 import Steps from "../components/home/Steps";
@@ -21,7 +22,8 @@ export default function Home() {
 
   return (
     <>
-      <Hero tutors={tutors.data} mentors={mentors.data} courses={courses.data} lectures={lectures.data} />
+      <Hero tutors={tutors.data} lectures={lectures.data} />
+      {tutors.data && mentors.data && <PeopleCarousel tutors={tutors.data} mentors={mentors.data} />}
       <FeatureList />
       <Steps />
       <FeaturedCourses
