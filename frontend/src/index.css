@@ -72,6 +72,7 @@
   --space-section: clamp(4rem, 2rem + 6vw, 8rem);
   --page-gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
   --max-width: 1240px;
+  --navbar-height: 4rem; /* 64px: the navbar is exactly this tall; the home hero fills the rest of the screen */
 
   /* ---------- Radius: nearly square, editorial ---------- */
   --radius-sm: 2px; /* buttons, inputs, badges */

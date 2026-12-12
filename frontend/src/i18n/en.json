@@ -25,9 +25,7 @@
       "ctaTutors": "Find a tutor",
       "location": "Tashkent, Uzbekistan",
       "timeLabel": "Local time in Tashkent",
-      "sectionsLabel": "Sections",
-      "floatTutor": "{subject} tutor",
-      "floatLecture": "Free lecture"
+      "sectionsLabel": "Sections"
     },
     "people": {
       "corner": "Tutors and mentors",

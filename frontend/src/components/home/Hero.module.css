@@ -1,9 +1,10 @@
 /* ---------- The panel: dark edges, glowing centre behind the atom ----------
-   --glow-x / --glow-y move the glow to wherever the atom is. Text only sits where the
-   panel is ember-700 or darker, so the peach headline keeps 3:1+ contrast. */
+   --glow-x / --glow-y move the glow to wherever the atom is. Text only sits
+   where the panel is ember-700 or darker, so the peach headline keeps 3:1+. */
 .hero {
   --glow-x: 74%;
   --glow-y: 46%;
+  --screen: calc(100svh - var(--navbar-height)); /* the screen height under the navbar */
   position: relative;
   overflow-x: clip; /* nothing inside may widen the page */
   background:
@@ -12,63 +13,53 @@
   border-bottom: 1px solid var(--color-line);
 }
 
+/* Two rows: the content (takes all the free height) and the bottom row.
+   The hero is one screen tall: never shorter than 560px (very small
+   windows scroll instead of squashing), never taller than 1000px. */
 .grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: 1fr auto;
   column-gap: var(--space-5);
   max-width: 1440px;
-  /* Fill the screen under the 64px navbar, but stay between 640 and 1000px. */
-  min-height: clamp(640px, calc(100svh - 64px), 1000px);
+  min-height: clamp(560px, var(--screen), 1000px);
   margin-inline: auto;
-  padding: var(--space-6) var(--page-gutter) 0;
+  padding: var(--space-5) var(--page-gutter) 0;
 }
 
-/* ---------- Top-left: intro and buttons ---------- */
-.intro {
-  grid-column: 1 / 6;
+/* ---------- Left: headline, intro, buttons (in reading order) ---------- */
+.copy {
+  grid-column: 1 / 7;
   grid-row: 1;
-}
-
-.intro p {
-  margin: 0;
-  max-width: 24rem;
-  font-family: var(--font-display);
-  font-weight: var(--weight-thin);
-  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
-  line-height: 1.35;
-  color: var(--ember-100);
-}
-
-.actions {
+  align-self: center;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-6);
+  flex-direction: column;
+  padding-block: var(--space-5);
 }
 
-/* ---------- Left: the big headline ----------
-   The wrapper is a size container, so 1cqi = 1% of the column's width.
-   The font size is the smallest of:
+/* The wrapper is a size container, so 1cqi = 1% of the column's width.
+   The headline's font size is the smallest of:
    - 6rem (the design system's display maximum),
    - a size that shrinks as the headline gets longer (--title-chars):
-     longer translations get a smaller font, so the whole headline stays on screen,
-   - a size at which the longest word (--title-longest) still fits on one line
-     (a bold letter is about 0.64em wide, and 100 / 0.64 = 156),
+     the longer Uzbek headline gets a smaller font,
+   - a size at which the longest word (--title-longest) still fits on one
+     line (a bold letter is about 0.64em wide, and 100 / 0.64 = 156),
+   - 11% of the screen height, so on short screens the headline, intro and
+     buttons still fit in one screen,
    and never smaller than 2rem. Both numbers are set in Hero.tsx. */
 .titleWrap {
-  grid-column: 1 / 7;
-  grid-row: 2;
-  align-self: end;
   container-type: inline-size;
-  margin: var(--space-7) 0;
 }
 
 .title {
   margin: 0;
   font-size: clamp(
     2rem,
-    min(calc(640cqi / var(--title-chars)), calc(156cqi / var(--title-longest))),
+    min(
+      calc(640cqi / var(--title-chars)),
+      calc(156cqi / var(--title-longest)),
+      calc(var(--screen) * 0.11)
+    ),
     6rem
   );
   line-height: var(--leading-display);
@@ -82,24 +73,44 @@
   color: var(--cream);
 }
 
-/* ---------- Centre-right: the atom and two floating cards ---------- */
+.intro {
+  max-width: 26rem;
+  margin: var(--space-5) 0 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-thin);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.375rem);
+  line-height: 1.35;
+  color: var(--ember-100);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+/* ---------- Right: the atom ----------
+   A size container: the atom fills the largest square that fits in it
+   (see Atom.module.css), so it shrinks with the screen instead of pushing
+   the hero taller. */
 .visual {
   grid-column: 7 / 13;
-  grid-row: 1 / 3;
+  grid-row: 1;
   position: relative;
-  align-self: center;
-  padding-block: var(--space-5);
+  container-type: size;
+  min-height: 0;
 }
 
 /* ---------- Bottom row: thin divider, place and clock, section links ---------- */
 .bottom {
   grid-column: 1 / -1;
-  grid-row: 3;
+  grid-row: 2;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: var(--space-3) var(--space-5);
+  gap: var(--space-2) var(--space-5);
   padding: var(--space-4) 0 var(--space-5);
   border-top: 1px solid var(--color-line);
   font-size: var(--text-sm);
@@ -141,129 +152,58 @@
   color: var(--color-text-muted);
 }
 
-/* ---------- Floating cards ----------
-   Only two, in the top-left and bottom-right corners of the atom's box:
-   clear of the nucleus in the middle and of the headline column. */
-.float {
-  position: absolute;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  max-width: 17rem;
-  padding: var(--space-3) var(--space-4);
-  background: var(--ember-900);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
-  color: var(--color-text);
-  text-decoration: none;
-  /* Appear once, then drift gently up and down forever. */
-  animation:
-    float-in var(--duration-reveal) var(--ease-out) backwards,
-    drift 6s ease-in-out var(--duration-reveal) infinite alternate;
-  transition:
-    border-color var(--duration-fast) var(--ease-hover),
-    background-color var(--duration-fast) var(--ease-hover);
-}
-
-.float:hover,
-.float:focus-visible {
-  border-color: var(--color-line-strong);
-  background: var(--ember-800);
-}
-
-.floatTop {
-  top: 4%;
-  left: 0;
-}
-
-.floatBottom {
-  right: 0;
-  bottom: 6%;
-  animation-delay: 200ms, calc(var(--duration-reveal) + 1.5s);
-}
-
-.floatText {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  min-width: 0;
-  font-size: var(--text-sm);
-  line-height: 1.35;
-}
-
-.floatText strong {
-  font-weight: var(--weight-bold);
-}
-
-.floatText > span:last-child {
-  color: var(--color-text-muted);
-}
-
-.floatText > :first-child:not(:last-child) {
-  margin-bottom: 2px;
-}
-
-@keyframes float-in {
-  from {
-    opacity: 0;
-    transform: translateY(16px) scale(0.96);
-    filter: blur(4px);
-  }
-}
-
-@keyframes drift {
-  to {
-    transform: translateY(-10px);
-  }
-}
-
-/* Small screens: the cards would crowd the atom, so they are hidden. */
-@media (max-width: 1023px) {
-  .float {
-    display: none;
-  }
-}
-
-/* ---------- Narrow screens: everything stacked ---------- */
+/* ---------- Narrow screens: everything stacked ----------
+   Text on top, the atom in the middle taking the height that is left
+   (at least 180px), the bottom row last. Still one screen tall. */
 @media (max-width: 899px) {
   .hero {
     --glow-x: 50%;
-    --glow-y: 70%;
+    --glow-y: 66%;
   }
 
   .grid {
-    grid-template-rows: auto;
-    min-height: 0;
+    grid-template-rows: auto minmax(180px, 1fr) auto;
+    min-height: max(560px, var(--screen));
   }
 
-  .titleWrap,
-  .intro,
+  .copy,
   .visual,
   .bottom {
     grid-column: 1 / -1;
   }
 
-  .titleWrap {
+  .copy {
     grid-row: 1;
-    margin: var(--space-6) 0 var(--space-5);
-  }
-
-  .intro {
-    grid-row: 2;
+    padding-block: var(--space-4) 0;
   }
 
   .visual {
-    grid-row: 3;
-    width: 100%;
-    max-width: 440px;
-    justify-self: center;
-    padding-block: var(--space-6);
+    grid-row: 2;
+    margin-block: var(--space-3);
   }
 
   .bottom {
-    grid-row: 4;
+    grid-row: 3;
+  }
+}
+
+/* Phones: slightly smaller buttons, so both fit side by side. */
+@media (max-width: 640px) {
+  .intro {
+    margin-top: var(--space-4);
+  }
+
+  .actions {
+    margin-top: var(--space-5);
+  }
+
+  .actions a {
+    min-height: 3rem;
+    padding: 0 var(--space-4);
+    font-size: var(--text-base);
+  }
+
+  .bottom {
+    padding-block: var(--space-3) var(--space-4);
   }
 }

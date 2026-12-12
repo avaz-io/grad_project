@@ -11,8 +11,8 @@ import Stats from "../components/home/Stats";
 import Steps from "../components/home/Steps";
 
 // The landing page. It loads each list once and hands it to the sections
-// that need it (the hero, featured courses, free lectures and the stats all
-// share the same data). Each list loads on its own, so one failing request
+// that need it (the people carousel, featured courses, free lectures and the
+// stats share the same data). Each list loads on its own, so one failing request
 // only affects the sections that use it.
 export default function Home() {
   const tutors = useApi(getTutors);
@@ -22,7 +22,7 @@ export default function Home() {
 
   return (
     <>
-      <Hero tutors={tutors.data} lectures={lectures.data} />
+      <Hero />
       {tutors.data && mentors.data && <PeopleCarousel tutors={tutors.data} mentors={mentors.data} />}
       <FeatureList />
       <Steps />

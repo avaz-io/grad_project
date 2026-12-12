@@ -1,9 +1,14 @@
+/* The atom fills the largest square that fits in its parent, which must be a
+   size container (Hero.module.css .visual). The stage is itself a container,
+   so the icons below can size and move in cqi: 1cqi = 1% of the atom's width.
+   That way the icons and their paths shrink with the atom and never leave it. */
 .stage {
-  position: relative;
-  width: 100%;
-  max-width: 640px;
-  aspect-ratio: 1;
-  margin-inline: auto;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100cqw, 100cqh, 640px);
+  height: min(100cqw, 100cqh, 640px);
+  container-type: inline-size;
 }
 
 .svg {
@@ -84,13 +89,16 @@
   }
 }
 
-/* ---------- Subject icons: faint, drifting slowly on wide loops ---------- */
+/* ---------- Subject icons: faint, drifting slowly on wide loops ----------
+   Each path moves at most about 8cqi from the icon's place, and the places in
+   Atom.tsx keep that much room (plus half the icon) from every edge, so no
+   icon is ever cut off. */
 .subject {
   position: absolute;
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: clamp(1.5rem, 7cqi, 2.75rem);
+  height: clamp(1.5rem, 7cqi, 2.75rem);
   translate: -50% -50%; /* x / y in Atom.tsx is the icon's centre */
   color: var(--ember-100);
   opacity: 0.5;
@@ -107,7 +115,7 @@
   width: max-content;
   font-family: var(--font-display);
   font-weight: var(--weight-thin);
-  font-size: 1.125rem;
+  font-size: clamp(0.75rem, 2.8cqi, 1.125rem);
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
@@ -131,15 +139,15 @@
     opacity: 0.45;
   }
   25% {
-    transform: translate(34px, -22px) rotate(6deg);
+    transform: translate(5.3cqi, -3.4cqi) rotate(6deg);
     opacity: 0.6;
   }
   50% {
-    transform: translate(52px, 14px) rotate(-4deg);
+    transform: translate(8.1cqi, 2.2cqi) rotate(-4deg);
     opacity: 0.4;
   }
   75% {
-    transform: translate(16px, 30px) rotate(3deg);
+    transform: translate(2.5cqi, 4.7cqi) rotate(3deg);
     opacity: 0.55;
   }
 }
@@ -151,15 +159,15 @@
     opacity: 0.5;
   }
   30% {
-    transform: translate(-30px, 26px) rotate(-7deg);
+    transform: translate(-4.7cqi, 4.1cqi) rotate(-7deg);
     opacity: 0.35;
   }
   60% {
-    transform: translate(-46px, -10px) rotate(4deg);
+    transform: translate(-7.2cqi, -1.6cqi) rotate(4deg);
     opacity: 0.6;
   }
   80% {
-    transform: translate(-14px, -28px) rotate(-2deg);
+    transform: translate(-2.2cqi, -4.4cqi) rotate(-2deg);
     opacity: 0.45;
   }
 }
@@ -171,11 +179,11 @@
     opacity: 0.4;
   }
   35% {
-    transform: translate(-24px, -36px) rotate(8deg);
+    transform: translate(-3.8cqi, -5.6cqi) rotate(8deg);
     opacity: 0.6;
   }
   70% {
-    transform: translate(-40px, 18px) rotate(-5deg);
+    transform: translate(-6.3cqi, 2.8cqi) rotate(-5deg);
     opacity: 0.45;
   }
 }

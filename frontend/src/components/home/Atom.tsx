@@ -19,7 +19,9 @@ const RY = 86; // half the short side
 const SQUASH = RY / RX; // 0.344: a circle squashed by this becomes the orbit
 
 // ---------- The floating subject icons ----------
-// x / y: where the icon sits inside the atom's square, in percent.
+// x / y: where the icon's centre sits inside the atom's square, in percent.
+//        Each one keeps half its size plus its drift path away from every
+//        edge (see Atom.module.css), so the drifting icons stay fully inside.
 // path:  which slow wandering path it follows (keyframes in the CSS file).
 type SubjectIcon = { id: string; x: number; y: number; path: "a" | "b" | "c"; duration: number; icon: ReactNode };
 
@@ -36,7 +38,7 @@ const SUBJECTS: SubjectIcon[] = [
   {
     id: "books", // books with a graduation cap: courses
     x: 62,
-    y: 4,
+    y: 12,
     path: "a",
     duration: 26,
     icon: (
@@ -51,8 +53,8 @@ const SUBJECTS: SubjectIcon[] = [
   },
   {
     id: "globe", // languages
-    x: 88,
-    y: 16,
+    x: 86,
+    y: 18,
     path: "b",
     duration: 31,
     icon: (
@@ -65,7 +67,7 @@ const SUBJECTS: SubjectIcon[] = [
   },
   {
     id: "code", // programming
-    x: 95,
+    x: 90,
     y: 58,
     path: "c",
     duration: 24,
@@ -77,7 +79,7 @@ const SUBJECTS: SubjectIcon[] = [
   },
   {
     id: "dna", // science
-    x: 10,
+    x: 14,
     y: 52,
     path: "b",
     duration: 29,
@@ -90,9 +92,11 @@ const SUBJECTS: SubjectIcon[] = [
   },
   {
     id: "math", // mathematics: a real formula, set in the display font
-    x: 44,
-    y: 92,
-    path: "a",
+    // Lower-left, in the empty space between orbits. Path "b" drifts left and
+    // up, away from the vertical orbit, so no orbit line ever crosses it.
+    x: 22,
+    y: 88,
+    path: "b",
     duration: 34,
     icon: (
       <span className={styles.formula}>

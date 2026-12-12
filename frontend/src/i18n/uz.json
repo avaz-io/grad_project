@@ -25,9 +25,7 @@
       "ctaTutors": "Tutor topish",
       "location": "Toshkent, Oʻzbekiston",
       "timeLabel": "Toshkent vaqti",
-      "sectionsLabel": "Boʻlimlar",
-      "floatTutor": "{subject} tutori",
-      "floatLecture": "Bepul ma'ruza"
+      "sectionsLabel": "Boʻlimlar"
     },
     "people": {
       "corner": "Tutor va mentorlar",
