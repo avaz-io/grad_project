@@ -9,6 +9,17 @@
   width: min(100cqw, 100cqh, 640px);
   height: min(100cqw, 100cqh, 640px);
   container-type: inline-size;
+  /* The whole atom floats gently up and down. */
+  animation: float 6s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(-8px);
+  }
+  to {
+    transform: translateY(8px);
+  }
 }
 
 .svg {
@@ -191,6 +202,7 @@
 /* Reduce motion: everything stops where its base style puts it. The
    electrons keep their different start positions, so the atom still reads. */
 @media (prefers-reduced-motion: reduce) {
+  .stage,
   .glow,
   .spin,
   .electron,

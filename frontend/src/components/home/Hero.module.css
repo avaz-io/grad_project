@@ -137,19 +137,68 @@
 .sections a {
   color: var(--cream);
   text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
-  transition:
-    background-size var(--duration-slow) var(--ease-out),
-    color var(--duration-fast) var(--ease-hover);
+  transition: color var(--duration-fast) var(--ease-hover);
 }
 
 .sections a:hover {
   color: var(--ember-200);
-  background-size: 100% 1px;
 }
 
 .dot {
   color: var(--color-text-muted);
+}
+
+/* ---------- Entrance: the page's one memorable moment ----------
+   On load the headline's words rise in one after another (--word is set in
+   Hero.tsx), then the intro and the buttons follow, while the atom fades and
+   grows in. Only opacity and transform; "backwards" keeps each part hidden
+   until its turn. With reduced motion, index.css ends all of it at once. */
+.word {
+  display: inline-block; /* a transform needs a box */
+  animation: rise var(--duration-reveal) var(--ease-out) backwards;
+  animation-delay: calc(var(--word) * var(--stagger) + 100ms);
+}
+
+/* --title-words (Hero.tsx) = how many words the headline has, so these
+   start right as the last word lands, in either language. */
+.intro {
+  animation: rise var(--duration-reveal) var(--ease-out) backwards;
+  animation-delay: calc(var(--title-words) * var(--stagger) + 150ms);
+}
+
+.actions {
+  animation: rise var(--duration-reveal) var(--ease-out) backwards;
+  animation-delay: calc(var(--title-words) * var(--stagger) + 250ms);
+}
+
+.bottom {
+  animation: fade var(--duration-reveal) var(--ease-out) backwards 700ms;
+}
+
+/* The atom's box. Its parallax offset uses the separate "translate"
+   property (set in Hero.tsx), so it never fights this animation's transform. */
+.visual {
+  animation: atom-in var(--duration-reveal) var(--ease-out) backwards 150ms;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes atom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
 }
 
 /* ---------- Narrow screens: everything stacked ----------

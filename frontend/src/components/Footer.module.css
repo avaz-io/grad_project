@@ -45,19 +45,15 @@
   color: var(--color-text-muted);
 }
 
-/* Links: an underline grows from the left on hover. */
+/* Links: an underline grows from the left on hover (.grow-line in index.css). */
 .column a {
   color: var(--cream);
   text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
-  transition:
-    background-size var(--duration-slow) var(--ease-out),
-    color var(--duration-fast) var(--ease-hover);
+  transition: color var(--duration-fast) var(--ease-hover);
 }
 
 .column a:hover {
   color: var(--ember-200);
-  background-size: 100% 1px;
 }
 
 .bottom {

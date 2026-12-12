@@ -34,7 +34,9 @@
       "count": "{count} ta profil",
       "title": "<b>Tasdiqlangan tutor va mentorlardan</b> oʻrganing",
       "label": "Eng yaxshi tutor va mentorlar",
+      "previous": "Oldingi",
       "next": "Keyingi",
+      "keyboardHint": "Profillar orasida oʻtish uchun strelka tugmalaridan foydalaning.",
       "tutor": "Tutor",
       "mentor": "Mentor"
     },
@@ -227,7 +229,10 @@
     "liveNow": "Hozir jonli efirda",
     "ended": "Tugagan",
     "anyTime": "Istalgan vaqtda koʻring",
-    "register": "Bepul roʻyxatdan oʻtish"
+    "register": "Bepul roʻyxatdan oʻtish",
+    "show": "Koʻrsatish",
+    "all": "Barchasi",
+    "noneOfKind": "Bu turdagi ma'ruzalar hozircha yoʻq."
   },
   "levels": {
     "beginner": "Boshlangʻich",

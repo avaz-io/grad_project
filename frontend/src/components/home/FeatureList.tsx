@@ -27,7 +27,7 @@ export default function FeatureList() {
       <ul className={styles.list}>
         {FEATURES.map((feature, index) => (
           <li key={feature.id}>
-            <Reveal index={index} from="left">
+            <Reveal index={index} from="side">
               <Link to={feature.to} className={styles.row}>
                 <span className={styles.name}>{t(feature.name)}</span>
                 <span className={styles.text}>{t(`home.features.${feature.id}.text`)}</span>

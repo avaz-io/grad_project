@@ -3,7 +3,12 @@ import type { CSSProperties, ReactNode } from "react";
 import styles from "./Reveal.module.css";
 import { useInView } from "./useInView";
 
-export type RevealFrom = "up" | "left" | "right" | "fade";
+// up:    a single block slides up
+// side:  slides in from the left or the right, depending on the section (see Reveal.module.css)
+// left / right: always from that side
+// pop:   grows in from slightly smaller (numbers, quotes)
+// fade:  only fades
+export type RevealFrom = "up" | "side" | "left" | "right" | "pop" | "fade";
 
 type RevealProps = {
   children: ReactNode;
@@ -16,7 +21,7 @@ type RevealProps = {
 //
 // For a staggered list, give each item its index:
 //   {courses.map((course, i) => (
-//     <Reveal key={course.id} index={i} from={i % 2 ? "right" : "left"}>
+//     <Reveal key={course.id} index={i} from="side">
 //       <Card ... />
 //     </Reveal>
 //   ))}

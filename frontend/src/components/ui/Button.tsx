@@ -47,7 +47,8 @@ export default function Button({
       data-loading={loading || undefined}
       {...rest}
     >
-      <span className={styles.label}>{children}</span>
+      {/* Ghost buttons underline their label on hover (.grow-line in index.css). */}
+      <span className={variant === "ghost" ? `${styles.label} grow-line` : styles.label}>{children}</span>
       {loading && <span className={styles.spinner} aria-hidden="true" />}
     </button>
   );

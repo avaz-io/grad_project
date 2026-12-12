@@ -15,7 +15,6 @@
   border-top: 1px solid var(--color-line);
   color: var(--color-text);
   text-decoration: none;
-  transition: padding var(--duration-slow) var(--ease-out);
 }
 
 .when {
@@ -33,19 +32,17 @@
   font-weight: var(--weight-thin);
   line-height: 1.2;
   letter-spacing: var(--tracking-heading);
-  /* Underline grows from the left on hover. */
-  background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
-  padding-bottom: 0.1em;
+  /* Hover: an underline grows (.grow-line in index.css) and the title steps right. */
   justify-self: start;
   transition:
-    background-size var(--duration-slow) var(--ease-out),
-    color var(--duration-fast) var(--ease-hover);
+    color var(--duration-fast) var(--ease-hover),
+    transform var(--duration-slow) var(--ease-out);
 }
 
 .row:hover .title,
 .row:focus-visible .title {
-  background-size: 100% 1px;
   color: var(--ember-200);
+  transform: translateX(var(--space-2));
 }
 
 .speaker {

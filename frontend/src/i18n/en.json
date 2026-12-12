@@ -34,7 +34,9 @@
       "count": "{count} profiles",
       "title": "Learn from <b>verified tutors and mentors</b>",
       "label": "Top tutors and mentors",
+      "previous": "Previous",
       "next": "Next",
+      "keyboardHint": "Use the arrow keys to move between profiles.",
       "tutor": "Tutor",
       "mentor": "Mentor"
     },
@@ -227,7 +229,10 @@
     "liveNow": "Live now",
     "ended": "Ended",
     "anyTime": "Watch any time",
-    "register": "Register for free"
+    "register": "Register for free",
+    "show": "Show",
+    "all": "All",
+    "noneOfKind": "No lectures of this kind yet."
   },
   "levels": {
     "beginner": "Beginner",

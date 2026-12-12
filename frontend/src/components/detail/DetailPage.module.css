@@ -28,22 +28,12 @@
   transition: transform var(--duration-base) var(--ease-out);
 }
 
-.back span {
-  background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
-  padding-bottom: 0.15em;
-  transition: background-size var(--duration-slow) var(--ease-out);
-}
-
 .back:hover {
   color: var(--color-text-accent);
 }
 
 .back:hover svg {
   transform: translateX(-4px);
-}
-
-.back:hover span {
-  background-size: 100% 1px;
 }
 
 .kind {

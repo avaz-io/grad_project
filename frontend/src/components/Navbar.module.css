@@ -6,6 +6,9 @@
   z-index: 20;
   isolation: isolate; /* keeps the ::before background behind the content */
   border-bottom: 1px solid var(--color-line);
+  /* Its own name in page transitions (index.css), so the bar stays still
+     while the page under it changes. */
+  view-transition-name: site-header;
 }
 
 /* The see-through background lives on its own layer: a backdrop-filter on
@@ -18,7 +21,6 @@
   background: rgba(46, 16, 4, 0.8); /* ember-900, so the page glow shows through a little */
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  transition: background-color var(--duration-base) var(--ease-hover);
 }
 
 .inner {
@@ -280,21 +282,25 @@
     background:
       radial-gradient(ellipse 90% 45% at 85% 100%, rgba(181, 66, 15, 0.5) 0%, transparent 70%),
       var(--ember-950);
-    /* Closed: wiped up out of sight, and hidden from the keyboard and screen
-       readers (visibility switches off only after the wipe has finished). */
+    /* Closed: faded out and lifted a little, and hidden from the keyboard
+       and screen readers (visibility switches off only after the fade). */
     visibility: hidden;
-    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    transform: translateY(-12px);
     transition:
-      clip-path var(--duration-base) var(--ease-in-out),
-      visibility 0s linear var(--duration-base);
+      opacity var(--duration-fast) var(--ease-in-out),
+      transform var(--duration-fast) var(--ease-in-out),
+      visibility 0s linear var(--duration-fast);
   }
 
-  /* Open: the menu wipes down from the bar. */
+  /* Open: the menu drops down from the bar and fades in. */
   .menu[data-open] {
     visibility: visible;
-    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: none;
     transition:
-      clip-path var(--duration-slow) var(--ease-out),
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-slow) var(--ease-out),
       visibility 0s;
   }
 
@@ -317,7 +323,7 @@
   .menu[data-open] .actions {
     opacity: 1;
     transform: none;
-    transition-duration: var(--duration-reveal);
+    transition-duration: var(--duration-slow);
     transition-delay: calc(80ms + var(--i, 4) * var(--stagger));
   }
 

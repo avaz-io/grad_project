@@ -13,13 +13,15 @@ type DetailSectionProps = {
 
 // One part of a detail page, like a page in a magazine: a thin line on top,
 // the title in the left column and the content on the right.
-// The whole section slides up when it scrolls into view.
+// The content slides in from the side when it scrolls into view; sections
+// take turns coming from the left and the right (index.css).
 export default function DetailSection({ id, title, note, children }: DetailSectionProps) {
   const titleId = useId();
 
   return (
-    <Reveal>
-      <section id={id} className={styles.section} aria-labelledby={titleId}>
+    // The line on top stays put; only what is under it slides in.
+    <section id={id} className={styles.section} aria-labelledby={titleId}>
+      <Reveal from="side" className={styles.grid}>
         <div>
           <h2 id={titleId} className={styles.title}>
             {title}
@@ -27,7 +29,7 @@ export default function DetailSection({ id, title, note, children }: DetailSecti
           {note && <p className={styles.note}>{note}</p>}
         </div>
         <div className={styles.content}>{children}</div>
-      </section>
-    </Reveal>
+      </Reveal>
+    </section>
   );
 }

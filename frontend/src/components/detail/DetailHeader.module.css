@@ -33,7 +33,7 @@
     transparent 100%
   );
   transform-origin: 88% 10%;
-  animation: ignite 1400ms var(--ease-out) both;
+  animation: ignite var(--duration-reveal) var(--ease-out) both;
 }
 
 @keyframes ignite {

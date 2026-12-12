@@ -9,3 +9,17 @@
   flex: 1;
   width: 100%;
 }
+
+/* Fallback page change (see Layout.tsx): the new page fades in and rises a
+   little. "backwards" applies the first frame at once and leaves no
+   transform behind afterwards. */
+.fadeIn {
+  animation: page-in 420ms var(--ease-out) backwards;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

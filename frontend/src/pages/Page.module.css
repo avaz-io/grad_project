@@ -15,6 +15,11 @@
   width: 15rem;
 }
 
+/* Filter tabs (lectures): the tabs draw their own line. */
+.tabsBar {
+  margin-bottom: var(--space-6);
+}
+
 /* The grid of cards: 3 columns on a laptop, 2 on a tablet, 1 on a phone. */
 .grid {
   display: grid;

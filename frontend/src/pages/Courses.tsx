@@ -81,7 +81,7 @@ export default function Courses() {
           {courses.data?.map((course, index) => (
             <li key={course.id}>
               {/* index % 3: the cards of each row of three follow each other */}
-              <Reveal index={index % 3} className={page.fill}>
+              <Reveal index={index % 3} from="side" className={page.fill}>
                 <CourseCard course={course} />
               </Reveal>
             </li>

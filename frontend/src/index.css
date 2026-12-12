@@ -86,10 +86,10 @@
 
   /* ---------- Motion ---------- */
   --duration-instant: 100ms; /* press down */
-  --duration-fast: 180ms; /* hover colour, focus */
+  --duration-fast: 200ms; /* hover colour, focus */
   --duration-base: 280ms; /* switch, small state changes */
   --duration-slow: 480ms; /* modal, panels */
-  --duration-reveal: 800ms; /* scroll reveal */
+  --duration-reveal: 600ms; /* scroll reveal, page and hero entrances (the longest) */
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* expo out: entrances, reveals */
   --ease-hover: cubic-bezier(0.25, 1, 0.5, 1); /* quart out: hover */
@@ -100,6 +100,7 @@
   --stagger-max: 6; /* item 7+ waits no longer than item 6 */
   --reveal-distance: 28px; /* slide-up distance */
   --reveal-distance-x: 56px; /* slide-in-from-side distance */
+  --pop-scale: 0.94; /* Reveal from="pop" starts this small */
   --press-scale: 0.97;
   --lift-sm: -2px; /* buttons */
   --lift-md: -4px; /* cards */
@@ -232,6 +233,93 @@ textarea {
   border: 0;
 }
 
+/* An underline that grows from the left when its link (or the button around
+   it) is hovered or focused. It is a 1px bar that scales, so only transform
+   changes. Put the class on the link itself or on the text inside it. */
+.grow-line {
+  position: relative;
+}
+
+.grow-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.15em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.grow-line:hover::after,
+.grow-line:focus-visible::after,
+:is(a, button:not(:disabled)):is(:hover, :focus-visible) .grow-line::after {
+  transform: scaleX(1);
+}
+
+/* Sections take turns: in odd sections <Reveal from="side"> slides in from
+   the left, in even sections from the right. */
+main section:nth-of-type(odd) {
+  --reveal-side: -1;
+}
+
+main section:nth-of-type(even) {
+  --reveal-side: 1;
+}
+
+/* ---------- Page transitions ----------
+   usePageTransitions.ts wraps each move to another page in the browser's
+   View Transitions API. The browser takes a picture of the old page, swaps
+   in the new one and animates between them with the pseudo-elements below.
+   The old page fades out quickly; the new one fades in and slides a little:
+   from the right when you go deeper (a list into a detail page), from the
+   left when you go back up, and up otherwise. The navbar has its own
+   view-transition-name (Navbar.module.css), so it stays still. */
+::view-transition-old(root) {
+  animation: page-out var(--duration-fast) var(--ease-in-out) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 420ms var(--ease-out) both;
+}
+
+:root[data-page-direction="forward"]::view-transition-new(root) {
+  animation-name: page-in-forward;
+}
+
+:root[data-page-direction="back"]::view-transition-new(root) {
+  animation-name: page-in-back;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes page-in-forward {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+@keyframes page-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+
 /* Phones: shorter side slides, so they feel the same on a narrow screen. */
 @media (max-width: 640px) {
   :root {
@@ -249,5 +337,11 @@ textarea {
     transition-duration: 1ms !important;
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

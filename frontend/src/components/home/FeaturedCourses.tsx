@@ -6,14 +6,9 @@ import { withBold } from "../../utils/richText";
 import CourseCard from "../CourseCard";
 import DataState from "../DataState";
 import { buttonClassName, Reveal, Section } from "../ui";
-import type { RevealFrom } from "../ui/Reveal";
 import styles from "./FeaturedCourses.module.css";
 
 const FEATURED_COUNT = 3;
-
-// Left card from the left, middle card from below, right card from the right:
-// the row looks like it assembles itself.
-const DIRECTIONS: RevealFrom[] = ["left", "up", "right"];
 
 type FeaturedCoursesProps = {
   courses: Course[] | null;
@@ -35,7 +30,7 @@ export default function FeaturedCourses({ courses, loading, error, onRetry }: Fe
       <DataState loading={loading} error={error} empty={featured.length === 0} onRetry={onRetry}>
         <div className={styles.grid}>
           {featured.map((course, index) => (
-            <Reveal key={course.id} index={index} from={DIRECTIONS[index % DIRECTIONS.length]}>
+            <Reveal key={course.id} index={index} from="side">
               <CourseCard course={course} titleAs="h3" />
             </Reveal>
           ))}

@@ -159,17 +159,19 @@ Shadows are dark brown, always with a vertical offset and a soft blur (never a f
 
 ## 6. Motion
 
-The site should feel **alive**: content arrives as you scroll, and everything clickable answers your pointer. Movement is always quick, smooth and purposeful.
+The site should feel **alive**: content arrives as you scroll, pages slide into each other, and everything clickable answers your pointer. Movement is always quick, smooth and purposeful.
+
+Two hard limits keep it smooth on a weak laptop: **only `transform` and `opacity` are animated**, and **every animation lasts 200–600 ms**. The 100 ms press-down is the one exception: it is instant feedback, not an animation. Endless ambient loops in the hero (electrons, floating atom) are slow by design and live only there.
 
 ### Duration tokens
 
 | Variable | Value | Use |
 |---|---|---|
 | `--duration-instant` | 100ms | Press down (feels immediate) |
-| `--duration-fast` | 180ms | Hover colour changes, focus |
+| `--duration-fast` | 200ms | Hover colour changes, focus, page fade-out |
 | `--duration-base` | 280ms | Switch thumb, release spring, small state changes |
 | `--duration-slow` | 480ms | Card lift, outline fill sweep, modal open |
-| `--duration-reveal` | 800ms | Scroll reveal |
+| `--duration-reveal` | 600ms | Scroll reveal, hero entrance, section titles (the longest allowed) |
 
 ### Easing tokens
 
@@ -188,26 +190,32 @@ The site should feel **alive**: content arrives as you scroll, and everything cl
 | `--stagger-max` | 6 | From the 7th item on, no extra delay |
 | `--reveal-distance` | 28px | Slide-up distance |
 | `--reveal-distance-x` | 56px (32px on phones) | Slide-in-from-the-side distance |
+| `--pop-scale` | 0.94 | Where `<Reveal from="pop">` starts |
 | `--press-scale` | 0.97 | Button size while pressed |
 | `--lift-sm` | -2px | Button hover lift |
 | `--lift-md` | -4px | Card hover lift |
 
 ### Rules
 
-1. **Scroll reveal.** Content below the first screen fades in, un-blurs and slides into place when it enters the screen, once. Use `<Reveal>`. Lists stagger: item *n* waits `n × 70ms`, capped at 6 items, so long lists never feel slow.
-2. **Direction has meaning.** Single blocks slide **up**. Items in a grid row can come **from the sides** (left column from the left, right column from the right), which makes a row feel like it is assembling. Don't mix directions inside one card.
+1. **Scroll reveal.** Content below the first screen fades in and slides into place when it enters the screen, once. Use `<Reveal>`. Lists stagger: item *n* waits `n × 70ms`, capped at 6 items, so long lists never feel slow. Section titles further down the page slide in the same way (built into `Section`).
+2. **Direction has meaning.** Single blocks slide **up** (`from="up"`). Cards and rows use `from="side"`: sections take turns, so the content of odd sections comes in from the left and of even sections from the right (`--reveal-side`, set in `index.css`), and the stagger makes each row sweep in. Numbers and quotes **pop** (`from="pop"`: grow from 0.94). Don't mix directions inside one card.
 3. **Don't animate the same way everywhere.** Each page gets one memorable entrance (usually the hero). Other sections reveal more quietly. Not every element needs a reveal: headings in view on page load should just be there.
 4. **Hover = invitation, press = answer.** Every clickable thing has both:
    - Buttons: lift 2px on hover; shrink to 0.97 in 100ms on press; spring back on release. Outline buttons fill with cream from the left; ghost buttons grow an underline from the left.
-   - Cards: lift 4px, gain a shadow, the border warms up and an ember glow follows the pointer. On press they sink back (scale 0.985).
+   - Cards: lift 4px, gain a shadow, the border warms up and an ember glow follows the pointer. On press they sink back (scale 0.985). The shadow and the glow are layers that fade in (`::after`, `::before`), so only opacity and transform change.
+   - Links with text: an underline grows from the left (the global `.grow-line` class: a 1px bar that scales).
    - Switches: the thumb springs across; while pressed it stretches wider.
-   - The EN/UZ switch (and future tabs): the cream marker slides to the new item using `--ease-out`.
-   - Time chips: lift 2px on hover, shrink on press; the picked chip turns cream with dark brown text.
-5. **Only cheap properties.** Animate `transform`, `opacity` and `filter` (and `box-shadow` or `background-color` on hover). Never animate `width`, `height`, `top` or `margin` on large elements: it makes the page stutter. The one exception is the switch thumb's small width stretch.
+   - The EN/UZ switch and `FilterTabs`: the cream marker or line slides to the new item using `--ease-out`.
+   - Time chips: lift 2px on hover, shrink on press; the picked chip turns cream and **pops** (0.92 → 1.05 → 1, on the separate `scale` property so it adds to the hover lift).
+   - Carousel: Previous/Next buttons, arrow keys (move focus to the neighbouring card), swipe, and mouse drag. Let go and the row glides to the nearest card, further after a quick flick.
+5. **Only cheap properties.** Animate `transform` and `opacity`. Colour changes on small controls (a link, a button border) are fine; anything bigger fades a layer in instead. Never animate `width`, `height`, `top`, `margin`, `padding`, `clip-path`, `filter` or `background-size`: the browser has to redraw or re-measure the page and it stutters. The one exception is the switch thumb's small width stretch.
 6. **Exits are faster than entrances** (modal: opens in 480ms, closes in 280ms).
-7. **Reduced motion.** If the system setting "reduce motion" is on, every transition and animation finishes instantly: content simply appears and nothing slides. This is handled once in `index.css` plus a fallback in `Reveal.module.css`. Never remove it.
+7. **Reduced motion.** If the system setting "reduce motion" is on, every transition and animation finishes instantly: content simply appears and nothing slides. CSS handles this once in `index.css` (plus fallbacks in `Reveal`, `Section` and the carousel); the JavaScript motion checks the setting itself: no page transitions, no parallax, and the numbers show their final value at once. Never remove it.
 8. **Nothing waits for an animation.** Clicks work immediately; an animation never blocks input or hides content that is needed.
-9. **Ambient motion only in the hero.** Endless loops (the atom's electrons and the drifting subject icons) live only in the home hero's visual. They are slow, use only `transform` and `opacity`, never sit behind text, and stop completely, keeping a still picture, when "reduce motion" is on.
+9. **Page transitions.** Clicking a link to another page runs through the View Transitions API (`usePageTransitions.ts`): the old page fades out in 200ms and the new one fades in and slides in 420ms, from the right when you go deeper (list → detail), from the left when you go back up, up otherwise. The navbar has its own `view-transition-name` and stays still. Browsers without the API, and the Back/Forward buttons, get a simple fade-in from `Layout`.
+10. **The hero entrance.** The headline's words rise in one by one (70ms apart), then the intro and buttons; the atom fades and grows in. While you scroll, the atom moves up a little faster than the page (parallax, wide screens only, so it never slides over text on a phone).
+11. **Counting numbers.** The stats count up from 0 in 600ms (quart-out) when they scroll into view. Screen readers get the real number at once.
+12. **Ambient motion only in the hero.** Endless loops (the floating atom, its electrons and the drifting subject icons) live only in the home hero's visual. They are slow, use only `transform` and `opacity`, never sit behind text, and stop completely, keeping a still picture, when "reduce motion" is on.
 
 ---
 
@@ -230,7 +238,8 @@ import { Badge, Button, Card, Input, Modal, Reveal, Section, Select, Switch } fr
 | `Modal` | Dialog on the native `<dialog>`: traps focus, closes on Escape, backdrop click or ✕, animates in and out | `open`, `onClose`, `title`, `footer` |
 | `Section` | Full-width page band: thin divider line that draws itself in, corner labels, title and intro. `titleAs="h1"` gives the page-title size; `first` (the first section under the navbar) has less space on top | `title`, `titleAs`, `intro`, `cornerLeft`, `cornerRight`, `divider`, `first` |
 | `Switch` | On/off toggle (`role="switch"`) with spring thumb | `checked`, `onChange`, `label`, `disabled` |
-| `Reveal` | Wrapper that slides/fades its content in when it scrolls into view | `from`: `up` / `left` / `right` / `fade`; `index` (for stagger) |
+| `FilterTabs` | A row of filter buttons on a thin line; a cream line slides under the chosen one (transform only, measured with a ResizeObserver) | `label`, `options`, `value`, `onChange` |
+| `Reveal` | Wrapper that slides/fades its content in when it scrolls into view | `from`: `up` / `side` / `pop` / `left` / `right` / `fade`; `index` (for stagger) |
 | `useInView` | Hook behind Reveal and Section: becomes `true` once the element is on screen | `threshold` |
 
 ### Example: a staggered course grid
@@ -258,7 +267,7 @@ import { Badge, Button, Card, Input, Modal, Reveal, Section, Select, Switch } fr
 | Pattern | Where | What it is |
 |---|---|---|
 | Navbar | `Navbar.tsx` | 64px bar with one bottom line. The active link gets a cream line sitting on that bottom line; hover grows a faint one. EN/UZ switch with a sliding cream marker. Below 1000px the links become a full-screen menu that wipes down and staggers the links in (Escape closes it) |
-| List page | `pages/Courses.tsx` etc. | One `<Section first titleAs="h1">`: corner labels (part of the site / result count), light/bold title, intro, filters between two lines, then a 3-column grid of cards wrapped in `<Reveal index={i % 3}>` |
+| List page | `pages/Courses.tsx` etc. | One `<Section first titleAs="h1">`: corner labels (part of the site / result count), light/bold title, intro, filters between two lines, then a 3-column grid of cards wrapped in `<Reveal index={i % 3} from="side">` |
 | List cards | `CourseCard`, `PersonCard`, `LectureCard` | Built on `Card`, sharing `ListCard.module.css`: top row (badges or avatar), title, details, footer line with price and language |
 | Detail page | `detail/DetailPage`, `DetailHeader`, `DetailSection` | Back link and kind label in a top row; an ember-gradient header panel whose glow lights up once on load, with a facts strip that slides in; then sections with a top line, title on the left and content on the right |
 | Lesson outline | `detail/LessonList` | Numbered list (01, 02...) with type, length and "Free preview" |

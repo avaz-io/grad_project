@@ -1,7 +1,6 @@
 import { useLanguage } from "../../context/LanguageContext";
 import { withBold } from "../../utils/richText";
 import { Card, Reveal, Section } from "../ui";
-import type { RevealFrom } from "../ui/Reveal";
 import styles from "./Reviews.module.css";
 
 // SAMPLE CONTENT. The backend has no reviews endpoint yet (reviews arrive in
@@ -9,7 +8,6 @@ import styles from "./Reviews.module.css";
 // The corner label says "Sample reviews" on the page so nobody mistakes them
 // for real ones. Replace them with real reviews from the API when it exists.
 const REVIEWS = ["r1", "r2", "r3"];
-const DIRECTIONS: RevealFrom[] = ["left", "up", "right"];
 
 export default function Reviews() {
   const { t } = useLanguage();
@@ -22,7 +20,7 @@ export default function Reviews() {
     >
       <div className={styles.grid}>
         {REVIEWS.map((id, index) => (
-          <Reveal key={id} index={index} from={DIRECTIONS[index]}>
+          <Reveal key={id} index={index} from="pop">
             <Card>
               <figure className={styles.review}>
                 {/* An opening quote mark, drawn as a shape (the font's own

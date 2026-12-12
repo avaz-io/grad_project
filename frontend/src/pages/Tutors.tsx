@@ -30,7 +30,7 @@ export default function Tutors() {
         <ul className={page.grid}>
           {tutors.data?.map((tutor, index) => (
             <li key={tutor.id}>
-              <Reveal index={index % 3} className={page.fill}>
+              <Reveal index={index % 3} from="side" className={page.fill}>
                 <PersonCard
                   to={`/tutors/${tutor.id}`}
                   name={tutor.name}

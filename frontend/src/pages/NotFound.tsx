@@ -54,7 +54,9 @@ export default function NotFound() {
                 ·
               </span>
             )}
-            <Link to={link.to}>{t(link.key)}</Link>
+            <Link to={link.to} className="grow-line">
+              {t(link.key)}
+            </Link>
           </Fragment>
         ))}
       </nav>

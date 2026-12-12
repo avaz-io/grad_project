@@ -127,41 +127,74 @@
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
-/* "Next →": the arrow slides right on hover, the button dips on press. */
-.next {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 2.75rem;
-  padding: 0 var(--space-5);
+/* Previous / Next: square buttons; the arrow nudges its way on hover,
+   the button dips on press, and it fades out at the end of the row. */
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
   border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--color-text);
-  font-weight: var(--weight-medium);
   cursor: pointer;
   transition:
     border-color var(--duration-fast) var(--ease-hover),
     background-color var(--duration-fast) var(--ease-hover),
+    opacity var(--duration-base) var(--ease-out),
     transform var(--duration-base) var(--ease-spring);
 }
 
-.next svg {
+.arrows {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.arrow svg {
   transition: transform var(--duration-base) var(--ease-out);
 }
 
-.next:hover {
+.previous svg {
+  rotate: 180deg; /* the same arrow, turned round (separate from the hover nudge) */
+}
+
+.arrow:hover:not(:disabled) {
   border-color: var(--cream);
   background: rgba(255, 244, 234, 0.08);
 }
 
-.next:hover svg {
+.arrow:hover:not(:disabled) svg {
   transform: translateX(3px);
 }
 
-.next:active {
+.arrow:active:not(:disabled) {
   transform: scale(var(--press-scale));
   transition-duration: var(--duration-instant);
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- Entrance: the cards slide in one after another ----------
+   --i is the card's number (PeopleCarousel.tsx); the side comes from the
+   section (--reveal-side, index.css). One observer for the whole row, so
+   cards still hidden to the right are ready when you swipe to them. */
+.item {
+  opacity: 0;
+  transform: translateX(calc(var(--reveal-distance-x) * var(--reveal-side, 1)));
+  transition:
+    opacity var(--duration-reveal) var(--ease-out),
+    transform var(--duration-reveal) var(--ease-out);
+  transition-delay: calc(min(var(--i), var(--stagger-max)) * var(--stagger));
+}
+
+.track[data-visible="true"] .item {
+  opacity: 1;
+  transform: none;
 }
 
 @media (max-width: 640px) {
@@ -174,5 +207,10 @@
 @media (prefers-reduced-motion: reduce) {
   .track {
     scroll-behavior: auto;
+  }
+
+  .item {
+    opacity: 1;
+    transform: none;
   }
 }

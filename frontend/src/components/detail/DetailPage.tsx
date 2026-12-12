@@ -22,7 +22,7 @@ export default function DetailPage({ backTo, backLabel, kind, children }: Detail
           <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
             <path d="M13 8H3M7 4 3 8l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <span>{backLabel}</span>
+          <span className="grow-line">{backLabel}</span>
         </Link>
         <span className={styles.kind}>{kind}</span>
       </div>

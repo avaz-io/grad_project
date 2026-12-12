@@ -34,7 +34,7 @@ export default function Footer() {
         <nav className={styles.column} aria-label={t("footer.explore")}>
           <h2 className={styles.heading}>{t("footer.explore")}</h2>
           {EXPLORE_LINKS.map((link) => (
-            <Link key={link.to} to={link.to}>
+            <Link key={link.to} to={link.to} className="grow-line">
               {t(link.key)}
             </Link>
           ))}
@@ -43,7 +43,7 @@ export default function Footer() {
         <nav className={styles.column} aria-label={t("footer.account")}>
           <h2 className={styles.heading}>{t("footer.account")}</h2>
           {ACCOUNT_LINKS.map((link) => (
-            <Link key={link.to} to={link.to}>
+            <Link key={link.to} to={link.to} className="grow-line">
               {t(link.key)}
             </Link>
           ))}

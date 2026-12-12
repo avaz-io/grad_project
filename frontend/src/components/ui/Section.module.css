@@ -23,7 +23,7 @@
   background: var(--color-line);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 1200ms var(--ease-out);
+  transition: transform var(--duration-reveal) var(--ease-out);
 }
 
 .ruleBottom {
@@ -70,6 +70,22 @@
   max-width: 52rem;
 }
 
+/* Sections further down the page: the title and intro slide in from the
+   section's side (--reveal-side, index.css) when the section scrolls into
+   view. The first section's title is on screen at once, so it just stands there. */
+.section:not(.first) .header {
+  opacity: 0;
+  transform: translateX(calc(var(--reveal-distance-x) * var(--reveal-side, -1)));
+  transition:
+    opacity var(--duration-reveal) var(--ease-out) 100ms,
+    transform var(--duration-reveal) var(--ease-out) 100ms;
+}
+
+.section[data-visible="true"] .header {
+  opacity: 1;
+  transform: none;
+}
+
 /* No corner labels: keep the title clear of the divider line. */
 .rule + .header {
   margin-top: var(--space-8);
@@ -111,7 +127,9 @@
     transform: none;
   }
 
-  .corners {
+  .corners,
+  .section:not(.first) .header {
     opacity: 1;
+    transform: none;
   }
 }

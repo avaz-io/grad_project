@@ -19,7 +19,7 @@ export default function Steps() {
       <ol className={styles.steps}>
         {STEPS.map((step, index) => (
           <li key={step} className={styles.step}>
-            <Reveal index={index} from="up">
+            <Reveal index={index} from="pop">
               <span className={styles.number} aria-hidden="true">
                 {index + 1}
               </span>

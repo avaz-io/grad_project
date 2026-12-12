@@ -1,13 +1,11 @@
 /* Before: hidden and moved a little. After (data-visible="true"): in place.
-   Only opacity, transform and filter change, so the browser can animate
-   them smoothly on the GPU. */
+   Only opacity and transform change, so the browser can animate them on the
+   GPU without redrawing the page, even on a slow laptop. */
 .reveal {
   opacity: 0;
-  filter: blur(6px);
   transition:
     opacity var(--duration-reveal) var(--ease-out),
-    transform var(--duration-reveal) var(--ease-out),
-    filter var(--duration-reveal) var(--ease-out);
+    transform var(--duration-reveal) var(--ease-out);
   transition-delay: calc(min(var(--reveal-index, 0), var(--stagger-max)) * var(--stagger));
 }
 
@@ -28,9 +26,20 @@
   transform: translateX(var(--reveal-distance-x));
 }
 
+/* "side": the section decides. Sections take turns (index.css sets
+   --reveal-side to -1 in odd sections and 1 in even ones), so going down
+   the page the content comes in from the left, then the right, then the left... */
+.reveal[data-from="side"] {
+  transform: translateX(calc(var(--reveal-distance-x) * var(--reveal-side, -1)));
+}
+
+/* "pop": grows from slightly smaller, for numbers and quotes. */
+.reveal[data-from="pop"] {
+  transform: translateY(12px) scale(var(--pop-scale));
+}
+
 .reveal[data-visible="true"] {
   opacity: 1;
-  filter: none;
   transform: none;
 }
 
@@ -39,7 +48,6 @@
   .reveal,
   .reveal[data-from] {
     opacity: 1;
-    filter: none;
     transform: none;
   }
 }

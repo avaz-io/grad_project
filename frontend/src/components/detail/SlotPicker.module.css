@@ -72,6 +72,22 @@
   background: var(--cream);
   color: var(--ember-800);
   box-shadow: var(--shadow-md);
+  animation: chip-pop var(--duration-slow) var(--ease-out);
+}
+
+/* The picked chip pops: a quick squeeze, a little bounce bigger, then back.
+   It animates the separate "scale" property, so it adds to the hover lift
+   (transform) instead of replacing it. */
+@keyframes chip-pop {
+  0% {
+    scale: 0.92;
+  }
+  45% {
+    scale: 1.05;
+  }
+  100% {
+    scale: 1;
+  }
 }
 
 .time {

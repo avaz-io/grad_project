@@ -35,7 +35,7 @@ export default function FreeLectures({ lectures, loading, error, onRetry }: Free
         <ul className={styles.list}>
           {shown.map((lecture, index) => (
             <li key={lecture.id}>
-              <Reveal index={index} from="right">
+              <Reveal index={index} from="side">
                 <Link to={`/lectures/${lecture.id}`} className={styles.row}>
                   <span className={styles.when}>
                     <LectureBadge lecture={lecture} />
@@ -45,7 +45,7 @@ export default function FreeLectures({ lectures, loading, error, onRetry }: Free
                         : lecture.duration_minutes !== null && t("common.minutes", { count: lecture.duration_minutes })}
                     </span>
                   </span>
-                  <span className={styles.title}>{lecture.title}</span>
+                  <span className={`${styles.title} grow-line`}>{lecture.title}</span>
                   <span className={styles.speaker}>
                     {lecture.speaker_name}
                     <span>{subjectName(lecture.subject, language)}</span>
