@@ -31,6 +31,7 @@
     "error": "Could not load data. Please check that the server is running.",
     "notFound": "This item was not found. It may have been removed.",
     "retry": "Try again",
+    "close": "Close",
     "empty": "Nothing found.",
     "all": "All",
     "back": "← Back",

@@ -31,6 +31,7 @@
     "error": "Ma'lumotlarni yuklab bo'lmadi. Server ishlayotganini tekshiring.",
     "notFound": "Bu ma'lumot topilmadi. U o'chirilgan bo'lishi mumkin.",
     "retry": "Qayta urinish",
+    "close": "Yopish",
     "empty": "Hech narsa topilmadi.",
     "all": "Barchasi",
     "back": "← Orqaga",

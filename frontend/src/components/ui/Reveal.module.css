@@ -1,0 +1,45 @@
+/* Before: hidden and moved a little. After (data-visible="true"): in place.
+   Only opacity, transform and filter change, so the browser can animate
+   them smoothly on the GPU. */
+.reveal {
+  opacity: 0;
+  filter: blur(6px);
+  transition:
+    opacity var(--duration-reveal) var(--ease-out),
+    transform var(--duration-reveal) var(--ease-out),
+    filter var(--duration-reveal) var(--ease-out);
+  transition-delay: calc(min(var(--reveal-index, 0), var(--stagger-max)) * var(--stagger));
+}
+
+/* So a Card inside a grid cell still fills the whole cell. */
+.reveal > * {
+  height: 100%;
+}
+
+.reveal[data-from="up"] {
+  transform: translateY(var(--reveal-distance));
+}
+
+.reveal[data-from="left"] {
+  transform: translateX(calc(var(--reveal-distance-x) * -1));
+}
+
+.reveal[data-from="right"] {
+  transform: translateX(var(--reveal-distance-x));
+}
+
+.reveal[data-visible="true"] {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+/* Reduced motion: no sliding, the content is simply there. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal[data-from] {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}

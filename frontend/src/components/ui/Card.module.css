@@ -1,0 +1,62 @@
+/* At rest: a dark panel with a thin line, no shadow (editorial, flat).
+   Interactive hover: lifts, gains a shadow, the line warms up and an ember
+   glow follows the pointer. Press: sinks back slightly. */
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.interactive {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--duration-slow) var(--ease-out),
+    box-shadow var(--duration-slow) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-hover),
+    background-color var(--duration-fast) var(--ease-hover);
+}
+
+/* The glow: a soft ember light under the content, centred on the pointer.
+   Before the pointer moves it sits in the top-left corner. */
+.interactive::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    320px circle at var(--glow-x, 20%) var(--glow-y, 0%),
+    rgba(217, 88, 26, 0.32),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.interactive:hover,
+.interactive:focus-visible {
+  transform: translateY(var(--lift-md));
+  border-color: var(--color-line-strong);
+  background-color: var(--color-surface-hover);
+  box-shadow: var(--shadow-lg);
+}
+
+.interactive:hover::before,
+.interactive:focus-visible::before {
+  opacity: 1;
+}
+
+.interactive:active {
+  transform: translateY(0) scale(0.985);
+  box-shadow: var(--shadow-md);
+  transition-duration: var(--duration-instant);
+}

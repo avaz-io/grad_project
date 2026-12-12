@@ -1,0 +1,103 @@
+/* Shared by Input and Select so all form fields look the same. */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+}
+
+.control {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: var(--text-base);
+  transition:
+    border-color var(--duration-fast) var(--ease-hover),
+    background-color var(--duration-fast) var(--ease-hover),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.control::placeholder {
+  color: var(--color-placeholder);
+}
+
+.control:hover:not(:disabled) {
+  border-color: var(--color-line-strong);
+}
+
+/* Focus: the border lights up and a soft ember ring grows around it. */
+.control:focus-visible {
+  outline: none;
+  border-color: var(--color-focus);
+  background: var(--ember-900);
+  box-shadow: 0 0 0 3px rgba(240, 122, 58, 0.28);
+}
+
+.control:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.control[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.control[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 160, 140, 0.25);
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-danger);
+}
+
+/* ---------- Select: native element with our own chevron ---------- */
+.selectWrap {
+  position: relative;
+}
+
+.select {
+  appearance: none;
+  padding-right: var(--space-7);
+  cursor: pointer;
+}
+
+/* The dropdown list itself is drawn by the browser; give it our colours. */
+.select option {
+  background: var(--ember-900);
+  color: var(--cream);
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: var(--space-4);
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.selectWrap:focus-within .chevron {
+  transform: rotate(180deg);
+  color: var(--color-focus);
+}

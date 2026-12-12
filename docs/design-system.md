@@ -1,0 +1,264 @@
+# Mentoria design system
+
+The look: **premium and cinematic**. A single warm burnt-orange hue in many shades, from deep brown-orange at the edges to a glowing orange centre, with cream text. Large, light headlines mix thin and bold words. The layout is an editorial grid: thin divider lines, small labels in the corners and plenty of empty space.
+
+All values below are CSS variables in `frontend/src/index.css`. In components, always use the variable, never the raw hex code. The reusable components are in `frontend/src/components/ui/` (see [Components](#components)).
+
+The whole site uses the dark ember theme for now. There is no light theme.
+
+---
+
+## 1. Colour: "Ember"
+
+### Palette
+
+| Variable | Hex | Use |
+|---|---|---|
+| `--ember-950` | `#1A0802` | Darkest edges of the page, modal backdrop, switch track (off) |
+| `--ember-900` | `#2E1004` | Page background |
+| `--ember-800` | `#4A1A06` | Cards, panels, inputs; text on cream buttons |
+| `--ember-700` | `#6B2508` | Hover surfaces, outer part of the glow |
+| `--ember-600` | `#8F320B` | Raised or active surfaces, accent badges |
+| `--ember-500` | `#B5420F` | Core brand orange, switch track (on) |
+| `--ember-400` | `#D9581A` | Glowing centre of gradients. **Decoration only: never behind text** |
+| `--ember-300` | `#F07A3A` | Focus rings, small accents, text selection |
+| `--ember-200` | `#F7A877` | Peach: the thin words in headlines, links |
+| `--ember-100` | `#FCD5BA` | Muted text, corner labels, hints |
+| `--cream` | `#FFF4EA` | Main text, primary button fill |
+
+### Roles (use these in components)
+
+| Variable | Value | Meaning |
+|---|---|---|
+| `--color-bg` | ember-900 | Page background |
+| `--color-surface` | ember-800 | Cards, panels, inputs |
+| `--color-surface-hover` | ember-700 | Card on hover |
+| `--color-text` | cream | Main text |
+| `--color-text-muted` | ember-100 | Secondary text |
+| `--color-text-accent` | ember-200 | Thin headline words, links |
+| `--color-placeholder` | `#D9A07E` | Input placeholders |
+| `--color-line` | cream at 18% | Divider lines, card borders |
+| `--color-line-strong` | cream at 40% | Outline buttons, hovered borders |
+| `--color-focus` | ember-300 | Keyboard focus ring |
+| `--color-danger` | `#FFA08C` | Error text and borders |
+| `--color-danger-surface` | `#3D0E08` | Error message background |
+| `--color-success` | `#A9D9A0` | Success text |
+
+A colour is never the only signal: errors always come with a message, and "live" comes with a word next to the dot.
+
+### Readability rules (measured, WCAG AA)
+
+Body text needs a 4.5:1 contrast ratio; large headings (24px+) need 3:1.
+
+| Text | On | Contrast | Allowed for |
+|---|---|---|---|
+| cream | ember-900 / 800 / 700 / 600 / 500 | 16.3 / 13.4 / 10.2 / 7.4 / 5.2 | All text |
+| ember-100 | ember-900 / 800 / 700 | 12.9 / 10.7 / 8.1 | All text |
+| ember-200 | ember-900 / 800 / 700 / 600 | 9.1 / 7.5 / 5.7 / 4.1 | All text on 700 and darker; large text only on 600 |
+| ember-800 | cream / ember-100 | 13.4 / 10.7 | Primary buttons, solid badges |
+| danger `#FFA08C` | ember-800 / danger-surface | 7.4 / 8.4 | Error text |
+| cream | **ember-400** | 3.6 | **Not allowed**: ember-400 is only the glow |
+
+This is why the primary button is **cream with dark brown text**, not orange with white text.
+
+### The glow
+
+The page background is ember-900 with a fixed layer on top (`body::before` in `index.css`): a burnt-orange light at the top centre fading into ember-950 at the edges. It is fixed, so it does not repaint while scrolling.
+
+---
+
+## 2. Typography
+
+Both fonts are loaded with a Google Fonts `<link>` in `frontend/index.html`; there are no npm font packages. Both include the Uzbek letters **oʻ, gʻ** and the ʼ apostrophe.
+
+| Role | Font | Weights | Variable |
+|---|---|---|---|
+| Headlines | **Host Grotesk** | 300 (thin), 600 (bold) | `--font-display` |
+| Body, UI, forms | **Instrument Sans** | 400, 500, 600 | `--font-body` |
+
+### Mixing thin and bold words
+
+Headings are thin (300) and peach by default. Wrap the words to stress in `<b>`: they become bold (600) and cream.
+
+```tsx
+<Section titleAs="h1" title={<>Learn at <b>your level,</b> grow with <b>real mentors</b></>} />
+```
+
+Stress the words that carry the meaning: one or two groups per headline, not every other word.
+
+### Type scale
+
+Sizes marked "fluid" grow smoothly between the two values as the screen widens (CSS `clamp`).
+
+| Variable | Size | Line height | Letter spacing | Use |
+|---|---|---|---|---|
+| `--text-display` | 52 → 96px (fluid) | 1.0 | -0.03em | One hero headline per page |
+| `--text-h1` | 40 → 72px (fluid) | 1.15 | -0.02em | Page titles |
+| `--text-h2` | 32 → 48px (fluid) | 1.15 | -0.02em | Section titles |
+| `--text-h3` | 22 → 28px (fluid) | 1.15 | -0.02em | Card titles, modal titles |
+| `--text-lg` | 18px | 1.6 | 0 | Intros under titles |
+| `--text-base` | 16px | 1.6 | 0 | Body text |
+| `--text-sm` | 14px | 1.6 | 0 | Labels, hints, meta |
+| `--text-label` | 12px, UPPERCASE | 1.4 | +0.08em | Corner labels, badges |
+
+Rules:
+- Paragraphs stay at most about 70 characters wide (`max-width: 38rem` for intros).
+- Letter spacing is never tighter than -0.04em.
+- Headings use `text-wrap: balance`, so lines break evenly.
+- Prices, times and counts use the `.tabular` class, so the digits line up.
+
+---
+
+## 3. Spacing
+
+4px base. Use the variables, never random pixel values.
+
+| Variable | Value | Typical use |
+|---|---|---|
+| `--space-1` | 4px | Inside badges |
+| `--space-2` | 8px | Icon to text, label to field |
+| `--space-3` | 12px | Between buttons |
+| `--space-4` | 16px | Inside small controls, between form fields |
+| `--space-5` | 24px | Card padding, grid gaps |
+| `--space-6` | 32px | Between groups |
+| `--space-7` | 48px | Title to content |
+| `--space-8` | 64px | Corner labels to title |
+| `--space-9` | 96px | Large breaks |
+| `--space-10` | 128px | Hero breathing room |
+| `--space-section` | 64 → 128px (fluid) | Top and bottom padding of every Section |
+| `--page-gutter` | 20 → 48px (fluid) | Left and right page margin |
+| `--max-width` | 1240px | Content width |
+
+Keep related things close and unrelated things far apart. Leave more space above a heading than below it. Empty space is part of the look: don't fill it.
+
+---
+
+## 4. Radius
+
+Nearly square corners, for an editorial feel.
+
+| Variable | Value | Use |
+|---|---|---|
+| `--radius-sm` | 2px | Buttons, inputs, badges |
+| `--radius-md` | 4px | Cards, modal |
+| `--radius-pill` | 999px | Switch track and thumb only |
+
+---
+
+## 5. Shadows
+
+Shadows are dark brown, always with a vertical offset and a soft blur (never a flat coloured halo). Use either a border or a shadow at rest, not both: cards have a thin line at rest and gain a shadow only when lifted on hover.
+
+| Variable | Value | Use |
+|---|---|---|
+| `--shadow-sm` | `0 1px 2px rgba(26,8,2,.45)` | Primary button, switch thumb |
+| `--shadow-md` | `0 10px 24px -8px rgba(26,8,2,.6)` | Primary button hover, pressed card |
+| `--shadow-lg` | `0 28px 64px -20px rgba(26,8,2,.8)` | Card hover, modal |
+
+---
+
+## 6. Motion
+
+The site should feel **alive**: content arrives as you scroll, and everything clickable answers your pointer. Movement is always quick, smooth and purposeful.
+
+### Duration tokens
+
+| Variable | Value | Use |
+|---|---|---|
+| `--duration-instant` | 100ms | Press down (feels immediate) |
+| `--duration-fast` | 180ms | Hover colour changes, focus |
+| `--duration-base` | 280ms | Switch thumb, release spring, small state changes |
+| `--duration-slow` | 480ms | Card lift, outline fill sweep, modal open |
+| `--duration-reveal` | 800ms | Scroll reveal |
+
+### Easing tokens
+
+| Variable | Curve | Use |
+|---|---|---|
+| `--ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` (expo out) | Everything that **enters**: reveals, modal, card lift. Fast start, long soft landing |
+| `--ease-hover` | `cubic-bezier(0.25, 1, 0.5, 1)` (quart out) | Hover colour and border changes |
+| `--ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` | Things that move and stay, and **exits** (modal close) |
+| `--ease-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | A small overshoot: button release, switch thumb, select chevron. **Only on small controls**, never on cards, sections or page content |
+
+### Other motion tokens
+
+| Variable | Value | Meaning |
+|---|---|---|
+| `--stagger` | 70ms | Delay between items in a group |
+| `--stagger-max` | 6 | From the 7th item on, no extra delay |
+| `--reveal-distance` | 28px | Slide-up distance |
+| `--reveal-distance-x` | 56px (32px on phones) | Slide-in-from-the-side distance |
+| `--press-scale` | 0.97 | Button size while pressed |
+| `--lift-sm` | -2px | Button hover lift |
+| `--lift-md` | -4px | Card hover lift |
+
+### Rules
+
+1. **Scroll reveal.** Content below the first screen fades in, un-blurs and slides into place when it enters the screen, once. Use `<Reveal>`. Lists stagger: item *n* waits `n × 70ms`, capped at 6 items, so long lists never feel slow.
+2. **Direction has meaning.** Single blocks slide **up**. Items in a grid row can come **from the sides** (left column from the left, right column from the right), which makes a row feel like it is assembling. Don't mix directions inside one card.
+3. **Don't animate the same way everywhere.** Each page gets one memorable entrance (usually the hero). Other sections reveal more quietly. Not every element needs a reveal: headings in view on page load should just be there.
+4. **Hover = invitation, press = answer.** Every clickable thing has both:
+   - Buttons: lift 2px on hover; shrink to 0.97 in 100ms on press; spring back on release. Outline buttons fill with cream from the left; ghost buttons grow an underline from the left.
+   - Cards: lift 4px, gain a shadow, the border warms up and an ember glow follows the pointer. On press they sink back (scale 0.985).
+   - Switches: the thumb springs across; while pressed it stretches wider.
+   - Tabs and the EN/UZ toggle (to be built): the active marker slides to the new item using `--ease-out`.
+5. **Only cheap properties.** Animate `transform`, `opacity` and `filter` (and `box-shadow` or `background-color` on hover). Never animate `width`, `height`, `top` or `margin` on large elements: it makes the page stutter. The one exception is the switch thumb's small width stretch.
+6. **Exits are faster than entrances** (modal: opens in 480ms, closes in 280ms).
+7. **Reduced motion.** If the system setting "reduce motion" is on, every transition and animation finishes instantly: content simply appears and nothing slides. This is handled once in `index.css` plus a fallback in `Reveal.module.css`. Never remove it.
+8. **Nothing waits for an animation.** Clicks work immediately; an animation never blocks input or hides content that is needed.
+
+---
+
+## 7. Components
+
+All live in `frontend/src/components/ui/` and can be imported together:
+
+```tsx
+import { Badge, Button, Card, Input, Modal, Reveal, Section, Select, Switch } from "../components/ui";
+```
+
+| Component | What it is | Key props |
+|---|---|---|
+| `Button` | Action button with hover, press and loading states | `variant`: `primary` / `outline` / `ghost`; `size`: `sm` / `md` / `lg`; `loading`; `fullWidth` |
+| `buttonClassName()` | Gives a router `<Link>` the same look as a button | `{ variant, size, fullWidth }` |
+| `Input` | Text field with label, hint and error, wired for screen readers | `label`, `hint`, `error`, plus normal `<input>` props |
+| `Select` | Native dropdown in the same style, with a chevron that flips on focus | `label`, `options`, `placeholder`, `hint`, `error` |
+| `Card` | Surface for one item. With `to` it becomes a link with lift, press and pointer glow | `to`, `children` |
+| `Badge` | Short uppercase label | `variant`: `outline` / `solid` / `accent`; `live` (pulsing dot) |
+| `Modal` | Dialog on the native `<dialog>`: traps focus, closes on Escape, backdrop click or ✕, animates in and out | `open`, `onClose`, `title`, `footer` |
+| `Section` | Full-width page band: thin divider line that draws itself in, corner labels, title and intro | `title`, `titleAs`, `intro`, `cornerLeft`, `cornerRight`, `divider` |
+| `Switch` | On/off toggle (`role="switch"`) with spring thumb | `checked`, `onChange`, `label`, `disabled` |
+| `Reveal` | Wrapper that slides/fades its content in when it scrolls into view | `from`: `up` / `left` / `right` / `fade`; `index` (for stagger) |
+| `useInView` | Hook behind Reveal and Section: becomes `true` once the element is on screen | `threshold` |
+
+### Example: a staggered course grid
+
+```tsx
+<Section cornerLeft="Courses" cornerRight={`${courses.length} results`} title={<>Courses <b>for you</b></>}>
+  <div className={styles.grid}>
+    {courses.map((course, i) => (
+      <Reveal key={course.id} index={i} from={i % 3 === 0 ? "left" : i % 3 === 2 ? "right" : "up"}>
+        <Card to={`/courses/${course.id}`}>
+          <Badge variant="accent">{course.level}</Badge>
+          <h3>{course.title}</h3>
+          <p className="tabular">{formatPrice(course.price)}</p>
+        </Card>
+      </Reveal>
+    ))}
+  </div>
+</Section>
+```
+
+---
+
+## 8. Accessibility checklist
+
+- Contrast follows the table in section 1.
+- Every interactive element shows a 2px ember-300 focus ring when reached with the keyboard (`:focus-visible`).
+- Form fields always have a visible label; errors are announced (`role="alert"`) and linked with `aria-describedby`.
+- Text selection, the text cursor and scrollbars use the palette (set in `index.css`).
+- Reduced motion is respected (section 6, rule 7).
+
+## 9. Migration note
+
+The old variable names (`--color-primary`, `--color-white`, `--color-border`, …) still exist at the bottom of the `:root` block and point to the new palette, so the current pages already render in dark ember. When a page moves to the new components, stop using the old names; delete each one once nothing uses it.
