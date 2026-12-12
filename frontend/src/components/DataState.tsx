@@ -1,13 +1,15 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { useLanguage } from "../context/LanguageContext";
 import styles from "./DataState.module.css";
+import { Button } from "./ui";
 
 type DataStateProps = {
   loading: boolean;
   error: boolean;
   notFound?: boolean; // the server said 404, so trying again will not help
   empty?: boolean;
+  emptyContent?: ReactNode; // replaces the default "Nothing found." text
   onRetry: () => void;
   children: ReactNode;
 };
@@ -19,6 +21,7 @@ export default function DataState({
   error,
   notFound = false,
   empty = false,
+  emptyContent,
   onRetry,
   children,
 }: DataStateProps) {
@@ -26,9 +29,10 @@ export default function DataState({
 
   if (loading) {
     return (
-      <p className={styles.message} role="status">
+      <div className={styles.loading} role="status">
+        <span className={styles.line} aria-hidden="true" />
         {t("common.loading")}
-      </p>
+      </div>
     );
   }
 
@@ -40,15 +44,15 @@ export default function DataState({
     return (
       <div className={styles.error} role="alert">
         <p>{t("common.error")}</p>
-        <button type="button" className={styles.retry} onClick={onRetry}>
+        <Button variant="outline" size="sm" onClick={onRetry}>
           {t("common.retry")}
-        </button>
+        </Button>
       </div>
     );
   }
 
   if (empty) {
-    return <p className={styles.message}>{t("common.empty")}</p>;
+    return emptyContent ? <>{emptyContent}</> : <p className={styles.message}>{t("common.empty")}</p>;
   }
 
   return <>{children}</>;

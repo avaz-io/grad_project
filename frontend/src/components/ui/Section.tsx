@@ -11,6 +11,7 @@ type SectionProps = {
   cornerLeft?: ReactNode; // small label in the top-left corner, e.g. "Open lectures"
   cornerRight?: ReactNode; // small label in the top-right corner, e.g. "12 courses"
   divider?: "top" | "bottom" | "both" | "none";
+  first?: boolean; // the first section of a page, right under the navbar: less space on top
   id?: string; // for in-page links like /#lectures
   className?: string;
 };
@@ -27,6 +28,7 @@ export default function Section({
   cornerLeft,
   cornerRight,
   divider = "top",
+  first = false,
   id,
   className,
 }: SectionProps) {
@@ -34,7 +36,7 @@ export default function Section({
   const hasCorners = cornerLeft !== undefined || cornerRight !== undefined;
 
   return (
-    <section ref={ref} id={id} className={[styles.section, className].filter(Boolean).join(" ")} data-visible={inView}>
+    <section ref={ref} id={id} className={[styles.section, first && styles.first, className].filter(Boolean).join(" ")} data-visible={inView}>
       <div className={styles.inner}>
         {(divider === "top" || divider === "both") && <div className={styles.rule} aria-hidden="true" />}
 

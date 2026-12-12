@@ -1,0 +1,185 @@
+/* The panel: dark edges and a burnt-orange glow in the top-right corner.
+   Text stays on the left and along the bottom, where the panel is ember-700
+   or darker, so every text colour keeps its contrast (see design-system.md). */
+.panel {
+  --pad-x: clamp(1.5rem, 0.5rem + 3.5vw, 4rem); /* left and right padding */
+  position: relative;
+  isolation: isolate; /* keeps the ::before glow behind the content */
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: var(--space-8);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: radial-gradient(
+    ellipse 110% 130% at 88% 0%,
+    var(--ember-700) 0%,
+    var(--ember-800) 42%,
+    var(--ember-950) 100%
+  );
+}
+
+/* The glow lights up once when the page opens: the page's one entrance.
+   With reduced motion it is simply there (index.css). */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 38% 75% at 88% 10%,
+    rgba(240, 122, 58, 0.7) 0%,
+    rgba(217, 88, 26, 0.35) 45%,
+    transparent 100%
+  );
+  transform-origin: 88% 10%;
+  animation: ignite 1400ms var(--ease-out) both;
+}
+
+@keyframes ignite {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+.withVisual {
+  grid-template-columns: minmax(0, 1fr) clamp(9rem, 5rem + 10vw, 15rem);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(2rem, 1rem + 3vw, 4rem) var(--pad-x);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+/* Thin and peach by default; <b> words are bold and cream. */
+.title {
+  max-width: 48rem;
+  margin: 0;
+  font-size: var(--text-h1);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-text-accent);
+  overflow-wrap: break-word;
+}
+
+.title b {
+  color: var(--cream);
+}
+
+.summary {
+  max-width: 38rem;
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+}
+
+.summary::first-letter {
+  text-transform: uppercase; /* mentor topics are typed in lower case */
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.visual {
+  padding: clamp(2rem, 1rem + 3vw, 4rem) var(--pad-x) var(--space-5) 0;
+}
+
+/* ---------- The facts strip ---------- */
+.facts {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 0;
+  overflow: hidden; /* facts slide up from under the line */
+  border-top: 1px solid var(--color-line);
+  background: rgba(26, 8, 2, 0.4); /* a darker band, so the text sits on ember-950 */
+}
+
+.fact {
+  padding: var(--space-5);
+}
+
+.fact:first-child {
+  padding-left: var(--pad-x);
+}
+
+.fact + .fact {
+  border-left: 1px solid var(--color-line);
+}
+
+/* Reveal stretches its children to full height (for cards); not here. */
+.fact dt,
+.fact dd {
+  height: auto;
+}
+
+.fact dt {
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.fact dd {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+/* ---------- Narrow screens: one column, the visual on top, facts in pairs ---------- */
+@media (max-width: 760px) {
+  .withVisual {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visual {
+    order: -1;
+    width: 7.5rem;
+    padding: var(--pad-x) 0 0 var(--pad-x);
+  }
+
+  .facts {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fact + .fact {
+    border-left: none;
+  }
+
+  .fact:nth-child(odd) {
+    padding-left: var(--pad-x);
+  }
+
+  .fact:nth-child(even) {
+    border-left: 1px solid var(--color-line);
+  }
+
+  .fact:nth-child(n + 3) {
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* An odd last fact takes the whole row. */
+  .fact:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}

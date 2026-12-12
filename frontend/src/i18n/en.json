@@ -8,7 +8,9 @@
     "login": "Log in",
     "register": "Register",
     "menu": "Menu",
-    "language": "Language"
+    "language": "Language",
+    "label": "Main",
+    "close": "Close"
   },
   "footer": {
     "about": "Level-based learning for Uzbekistan.",
@@ -86,8 +88,7 @@
       "cornerRight": "Open to everyone",
       "title": "Free for <b>everyone</b>",
       "intro": "Recorded lectures you can watch any time, and live lectures you can register for. No payment needed.",
-      "all": "All free lectures",
-      "liveNow": "Live now"
+      "all": "All free lectures"
     },
     "stats": {
       "corner": "Mentoria today",
@@ -130,8 +131,6 @@
     "retry": "Try again",
     "close": "Close",
     "empty": "Nothing found.",
-    "all": "All",
-    "back": "← Back",
     "comingSoon": "Coming soon",
     "free": "Free",
     "pricePerHour": "{price} / hour",
@@ -139,7 +138,8 @@
     "rating": "★ {rating} ({count} reviews)",
     "noReviews": "No reviews yet",
     "lessons": "{count} lessons",
-    "minutes": "{count} min"
+    "minutes": "{count} min",
+    "by": "By {name}"
   },
   "fields": {
     "subject": "Subject",
@@ -160,32 +160,74 @@
     "duration": "Duration"
   },
   "courses": {
-    "title": "Courses",
-    "subtitle": "Self-paced courses from our educators.",
+    "title": "Courses at <b>your level</b>",
+    "subtitle": "Self-paced video, PDF and quiz courses from our educators. Filter by subject and level.",
     "about": "About this course",
     "lessonsTitle": "Lessons",
-    "enrol": "Enrol"
+    "enrol": "Enrol",
+    "corner": "Course marketplace",
+    "count": "{count} courses",
+    "countOne": "{count} course",
+    "filtersLabel": "Filter courses",
+    "allSubjects": "All subjects",
+    "allLevels": "All levels",
+    "clearFilters": "Clear filters",
+    "noMatch": "No courses match these filters yet.",
+    "kind": "Course",
+    "backToList": "All courses",
+    "freePreview": "Free preview",
+    "noLessons": "No lessons yet.",
+    "lessonTypes": {
+      "video": "Video",
+      "pdf": "PDF",
+      "quiz": "Quiz"
+    }
   },
   "tutors": {
-    "title": "Tutors",
-    "subtitle": "Verified tutors, best rated first."
+    "title": "Find <b>your tutor</b>",
+    "subtitle": "Verified tutors, best rated first.",
+    "corner": "Tutor finder",
+    "count": "{count} tutors",
+    "countOne": "{count} tutor",
+    "kind": "Tutor",
+    "backToList": "All tutors"
   },
   "mentors": {
-    "title": "Mentors",
-    "subtitle": "Verified mentors for one-to-one advice."
+    "title": "Advice from <b>real mentors</b>",
+    "subtitle": "Verified mentors for one-to-one advice.",
+    "corner": "Mentorship",
+    "count": "{count} mentors",
+    "countOne": "{count} mentor",
+    "kind": "Mentor",
+    "backToList": "All mentors"
   },
   "booking": {
     "about": "About me",
     "freeSlots": "Free time slots",
     "noSlots": "No free time slots right now.",
-    "book": "Book"
+    "book": "Book",
+    "chooseTime": "Choose a time",
+    "slotCount": "{count} free times",
+    "slotCountOne": "{count} free time",
+    "pickHint": "Pick a time that suits you.",
+    "selected": "Selected: {time}"
   },
   "lectures": {
-    "title": "Free Lectures",
+    "title": "Free lectures, <b>open to everyone</b>",
     "subtitle": "Recorded and live lectures, free for everyone.",
     "about": "About this lecture",
     "live": "Live",
-    "recorded": "Recorded"
+    "recorded": "Recorded",
+    "corner": "Open lectures",
+    "count": "{count} lectures",
+    "countOne": "{count} lecture",
+    "kind": "Free lecture",
+    "backToList": "All free lectures",
+    "by": "With {name}",
+    "liveNow": "Live now",
+    "ended": "Ended",
+    "anyTime": "Watch any time",
+    "register": "Register for free"
   },
   "levels": {
     "beginner": "Beginner",
@@ -206,13 +248,39 @@
   "auth": {
     "loginTitle": "Log in",
     "registerTitle": "Create an account",
-    "comingSoon": "This page is coming soon. Login and registration will be connected to the API in the next weeks.",
-    "toRegister": "No account yet? Register",
-    "toLogin": "Already have an account? Log in"
+    "corner": "Your account",
+    "loginHeading": "Welcome <b>back</b>",
+    "loginIntro": "Log in to continue your courses and see the lessons you have booked.",
+    "registerHeading": "Start at <b>your level</b>",
+    "registerIntro": "Create a free account to enrol in courses, book tutors and mentors, and track your progress.",
+    "email": "E-mail",
+    "password": "Password",
+    "passwordHint": "At least 8 characters.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "role": "I am joining as",
+    "roleHint": "Tutors and mentors appear in the lists after an admin checks their profile.",
+    "roles": {
+      "student": "Student",
+      "educator": "Educator",
+      "tutor": "Tutor",
+      "mentor": "Mentor"
+    },
+    "submitLogin": "Log in",
+    "submitRegister": "Create account",
+    "notConnected": "Your details look fine, but accounts are not connected yet. Login and registration will work in the next weeks.",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "errors": {
+      "required": "Please fill in this field.",
+      "email": "Enter an e-mail like name@example.com.",
+      "passwordShort": "Use at least 8 characters."
+    }
   },
   "notFound": {
-    "title": "Page not found",
-    "text": "The page you are looking for does not exist.",
-    "back": "Back to home"
+    "title": "This page <b>does not exist</b>",
+    "text": "The address may be mistyped, or the page has moved. Try one of the sections below.",
+    "back": "Back to home",
+    "corner": "Error 404"
   }
 }

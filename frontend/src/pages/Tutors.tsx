@@ -1,44 +1,49 @@
 import { getTutors } from "../api/client";
 import { useApi } from "../api/useApi";
-import Card from "../components/Card";
 import DataState from "../components/DataState";
+import PersonCard from "../components/PersonCard";
+import { Reveal, Section } from "../components/ui";
 import { useLanguage } from "../context/LanguageContext";
-import { formatLanguages, formatPrice, formatRating, formatTutorSubjects } from "../utils/format";
+import { countText, formatPrice, formatRating } from "../utils/format";
+import { withBold } from "../utils/richText";
 import page from "./Page.module.css";
 
 export default function Tutors() {
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
   const tutors = useApi(getTutors);
 
   return (
-    <>
-      <div className={page.header}>
-        <h1>{t("tutors.title")}</h1>
-        <p>{t("tutors.subtitle")}</p>
-      </div>
-
+    <Section
+      first
+      titleAs="h1"
+      cornerLeft={t("tutors.corner")}
+      cornerRight={tutors.data && countText(t, "tutors.count", tutors.data.length)}
+      title={withBold(t("tutors.title"))}
+      intro={t("tutors.subtitle")}
+    >
       <DataState
         loading={tutors.loading}
         error={tutors.error}
         empty={tutors.data?.length === 0}
         onRetry={tutors.retry}
       >
-        <div className={page.grid}>
-          {tutors.data?.map((tutor) => (
-            <Card
-              key={tutor.id}
-              to={`/tutors/${tutor.id}`}
-              title={tutor.name}
-              fields={[
-                { label: t("fields.teaches"), value: formatTutorSubjects(tutor.subjects, language, t) },
-                { label: t("fields.languages"), value: formatLanguages(tutor.languages, t) },
-              ]}
-              footerLeft={t("common.pricePerHour", { price: formatPrice(tutor.hourly_rate, t) })}
-              footerRight={formatRating(tutor.rating_avg, tutor.rating_count, t)}
-            />
+        <ul className={page.grid}>
+          {tutors.data?.map((tutor, index) => (
+            <li key={tutor.id}>
+              <Reveal index={index % 3} className={page.fill}>
+                <PersonCard
+                  to={`/tutors/${tutor.id}`}
+                  name={tutor.name}
+                  subjects={tutor.subjects}
+                  languages={tutor.languages}
+                  price={t("common.pricePerHour", { price: formatPrice(tutor.hourly_rate, t) })}
+                  rating={formatRating(tutor.rating_avg, tutor.rating_count, t)}
+                />
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ul>
       </DataState>
-    </>
+    </Section>
   );
 }

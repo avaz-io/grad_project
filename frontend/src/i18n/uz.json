@@ -8,7 +8,9 @@
     "login": "Kirish",
     "register": "Roʻyxatdan oʻtish",
     "menu": "Menyu",
-    "language": "Til"
+    "language": "Til",
+    "label": "Asosiy menyu",
+    "close": "Yopish"
   },
   "footer": {
     "about": "Oʻzbekiston uchun darajaga asoslangan ta'lim.",
@@ -86,8 +88,7 @@
       "cornerRight": "Hamma uchun ochiq",
       "title": "<b>Hamma uchun</b> bepul",
       "intro": "Istalgan vaqtda koʻrish mumkin boʻlgan yozib olingan ma'ruzalar va roʻyxatdan oʻtib qatnashish mumkin boʻlgan jonli ma'ruzalar. Toʻlov kerak emas.",
-      "all": "Barcha bepul ma'ruzalar",
-      "liveNow": "Hozir jonli efirda"
+      "all": "Barcha bepul ma'ruzalar"
     },
     "stats": {
       "corner": "Mentoria bugun",
@@ -130,8 +131,6 @@
     "retry": "Qayta urinish",
     "close": "Yopish",
     "empty": "Hech narsa topilmadi.",
-    "all": "Barchasi",
-    "back": "← Orqaga",
     "comingSoon": "Tez orada",
     "free": "Bepul",
     "pricePerHour": "{price} / soat",
@@ -139,7 +138,8 @@
     "rating": "★ {rating} ({count} ta sharh)",
     "noReviews": "Hali sharh yoʻq",
     "lessons": "{count} ta dars",
-    "minutes": "{count} daqiqa"
+    "minutes": "{count} daqiqa",
+    "by": "Muallif: {name}"
   },
   "fields": {
     "subject": "Fan",
@@ -160,32 +160,74 @@
     "duration": "Davomiyligi"
   },
   "courses": {
-    "title": "Kurslar",
-    "subtitle": "Oʻqituvchilarimizning mustaqil oʻrganish uchun kurslari.",
+    "title": "<b>Darajangizga mos</b> kurslar",
+    "subtitle": "Oʻqituvchilarimizning video, PDF va test darslaridan iborat kurslari. Fan va daraja boʻyicha saralang.",
     "about": "Kurs haqida",
     "lessonsTitle": "Darslar",
-    "enrol": "Kursga yozilish"
+    "enrol": "Kursga yozilish",
+    "corner": "Kurslar katalogi",
+    "count": "{count} ta kurs",
+    "countOne": "{count} ta kurs",
+    "filtersLabel": "Kurslarni saralash",
+    "allSubjects": "Barcha fanlar",
+    "allLevels": "Barcha darajalar",
+    "clearFilters": "Filtrlarni tozalash",
+    "noMatch": "Bu filtrlarga mos kurs hozircha yoʻq.",
+    "kind": "Kurs",
+    "backToList": "Barcha kurslar",
+    "freePreview": "Bepul namuna",
+    "noLessons": "Hozircha darslar yoʻq.",
+    "lessonTypes": {
+      "video": "Video",
+      "pdf": "PDF",
+      "quiz": "Test"
+    }
   },
   "tutors": {
-    "title": "Tutorlar",
-    "subtitle": "Tasdiqlangan tutorlar, eng yuqori baholanganlari birinchi."
+    "title": "<b>Oʻz tutoringizni</b> toping",
+    "subtitle": "Tasdiqlangan tutorlar, eng yuqori baholanganlari birinchi.",
+    "corner": "Tutor topish",
+    "count": "{count} ta tutor",
+    "countOne": "{count} ta tutor",
+    "kind": "Tutor",
+    "backToList": "Barcha tutorlar"
   },
   "mentors": {
-    "title": "Mentorlar",
-    "subtitle": "Yakkama-yakka maslahat uchun tasdiqlangan mentorlar."
+    "title": "<b>Haqiqiy mentorlardan</b> maslahat oling",
+    "subtitle": "Yakkama-yakka maslahat uchun tasdiqlangan mentorlar.",
+    "corner": "Mentorlik",
+    "count": "{count} ta mentor",
+    "countOne": "{count} ta mentor",
+    "kind": "Mentor",
+    "backToList": "Barcha mentorlar"
   },
   "booking": {
     "about": "Oʻzim haqimda",
     "freeSlots": "Boʻsh vaqtlar",
     "noSlots": "Hozircha boʻsh vaqt yoʻq.",
-    "book": "Band qilish"
+    "book": "Band qilish",
+    "chooseTime": "Vaqtni tanlash",
+    "slotCount": "{count} ta boʻsh vaqt",
+    "slotCountOne": "{count} ta boʻsh vaqt",
+    "pickHint": "Oʻzingizga qulay vaqtni tanlang.",
+    "selected": "Tanlandi: {time}"
   },
   "lectures": {
-    "title": "Bepul ma'ruzalar",
+    "title": "Bepul ma'ruzalar, <b>hamma uchun ochiq</b>",
     "subtitle": "Yozib olingan va jonli ma'ruzalar, hamma uchun bepul.",
     "about": "Ma'ruza haqida",
     "live": "Jonli",
-    "recorded": "Yozib olingan"
+    "recorded": "Yozib olingan",
+    "corner": "Ochiq ma'ruzalar",
+    "count": "{count} ta ma'ruza",
+    "countOne": "{count} ta ma'ruza",
+    "kind": "Bepul ma'ruza",
+    "backToList": "Barcha bepul ma'ruzalar",
+    "by": "Ma'ruzachi: {name}",
+    "liveNow": "Hozir jonli efirda",
+    "ended": "Tugagan",
+    "anyTime": "Istalgan vaqtda koʻring",
+    "register": "Bepul roʻyxatdan oʻtish"
   },
   "levels": {
     "beginner": "Boshlangʻich",
@@ -206,13 +248,39 @@
   "auth": {
     "loginTitle": "Kirish",
     "registerTitle": "Hisob yaratish",
-    "comingSoon": "Bu sahifa tez orada tayyor boʻladi. Kirish va roʻyxatdan oʻtish keyingi haftalarda API'ga ulanadi.",
-    "toRegister": "Hisobingiz yoʻqmi? Roʻyxatdan oʻting",
-    "toLogin": "Hisobingiz bormi? Kiring"
+    "corner": "Hisobingiz",
+    "loginHeading": "Yana <b>xush kelibsiz</b>",
+    "loginIntro": "Kurslaringizni davom ettirish va band qilgan darslaringizni koʻrish uchun kiring.",
+    "registerHeading": "<b>Oʻz darajangizdan</b> boshlang",
+    "registerIntro": "Kurslarga yozilish, tutor va mentorlarni band qilish hamda natijalaringizni kuzatish uchun bepul hisob yarating.",
+    "email": "Elektron pochta",
+    "password": "Parol",
+    "passwordHint": "Kamida 8 ta belgi.",
+    "firstName": "Ism",
+    "lastName": "Familiya",
+    "role": "Kim sifatida qoʻshilasiz",
+    "roleHint": "Tutor va mentorlar profili administrator tomonidan tekshirilgach roʻyxatlarda koʻrinadi.",
+    "roles": {
+      "student": "Oʻquvchi",
+      "educator": "Oʻqituvchi",
+      "tutor": "Tutor",
+      "mentor": "Mentor"
+    },
+    "submitLogin": "Kirish",
+    "submitRegister": "Hisob yaratish",
+    "notConnected": "Ma'lumotlaringiz toʻgʻri, lekin hisoblar hali ulanmagan. Kirish va roʻyxatdan oʻtish keyingi haftalarda ishlaydi.",
+    "noAccount": "Hisobingiz yoʻqmi?",
+    "haveAccount": "Hisobingiz bormi?",
+    "errors": {
+      "required": "Iltimos, bu maydonni toʻldiring.",
+      "email": "Elektron pochtani name@example.com koʻrinishida kiriting.",
+      "passwordShort": "Kamida 8 ta belgidan foydalaning."
+    }
   },
   "notFound": {
-    "title": "Sahifa topilmadi",
-    "text": "Siz qidirayotgan sahifa mavjud emas.",
-    "back": "Bosh sahifaga qaytish"
+    "title": "Bu sahifa <b>mavjud emas</b>",
+    "text": "Manzil xato yozilgan yoki sahifa koʻchirilgan boʻlishi mumkin. Quyidagi boʻlimlardan birini tanlang.",
+    "back": "Bosh sahifaga qaytish",
+    "corner": "404-xato"
   }
 }

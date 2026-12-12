@@ -104,20 +104,6 @@
   --lift-sm: -2px; /* buttons */
   --lift-md: -4px; /* cards */
 
-  /* ---------- Legacy names used by the current pages ----------
-     They point at the new palette so old pages turn dark ember now.
-     Remove each one once no *.module.css file uses it any more. */
-  --color-primary: var(--ember-200);
-  --color-primary-dark: var(--ember-100);
-  --color-primary-light: var(--ember-700);
-  --color-muted: var(--color-text-muted);
-  --color-border: var(--color-line);
-  --color-background: var(--color-bg);
-  --color-white: var(--color-surface);
-  --color-error: var(--color-danger);
-  --color-error-light: var(--color-danger-surface);
-  --radius: var(--radius-md);
-
   color-scheme: dark;
 }
 
@@ -129,6 +115,9 @@
 
 html {
   scrollbar-color: var(--ember-600) var(--ember-950);
+  /* In-page links (like #slots) glide, and stop below the sticky navbar. */
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--navbar-height) + var(--space-5));
   -webkit-text-size-adjust: 100%;
 }
 

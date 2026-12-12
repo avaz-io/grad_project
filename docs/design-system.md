@@ -81,7 +81,7 @@ Both fonts are loaded with a Google Fonts `<link>` in `frontend/index.html`; the
 Headings are thin (300) and peach by default. Wrap the words to stress in `<b>`: they become bold (600) and cream.
 
 ```tsx
-<Section titleAs="h1" title={<>Learn at <b>your level,</b> grow with <b>real mentors</b></>} />
+<Section first titleAs="h1" title={<>Courses at <b>your level</b></>} />
 ```
 
 Stress the words that carry the meaning: one or two groups per headline, not every other word.
@@ -93,7 +93,7 @@ Sizes marked "fluid" grow smoothly between the two values as the screen widens (
 | Variable | Size | Line height | Letter spacing | Use |
 |---|---|---|---|---|
 | `--text-display` | 52 → 96px (fluid) | 1.0 | -0.03em | One hero headline per page |
-| `--text-h1` | 40 → 72px (fluid) | 1.15 | -0.02em | Page titles |
+| `--text-h1` | 40 → 72px (fluid) | 1.05–1.15 | -0.02em | Page titles (list pages, detail panels, login, 404) |
 | `--text-h2` | 32 → 48px (fluid) | 1.15 | -0.02em | Section titles |
 | `--text-h3` | 22 → 28px (fluid) | 1.15 | -0.02em | Card titles, modal titles |
 | `--text-lg` | 18px | 1.6 | 0 | Intros under titles |
@@ -201,7 +201,8 @@ The site should feel **alive**: content arrives as you scroll, and everything cl
    - Buttons: lift 2px on hover; shrink to 0.97 in 100ms on press; spring back on release. Outline buttons fill with cream from the left; ghost buttons grow an underline from the left.
    - Cards: lift 4px, gain a shadow, the border warms up and an ember glow follows the pointer. On press they sink back (scale 0.985).
    - Switches: the thumb springs across; while pressed it stretches wider.
-   - Tabs and the EN/UZ toggle (to be built): the active marker slides to the new item using `--ease-out`.
+   - The EN/UZ switch (and future tabs): the cream marker slides to the new item using `--ease-out`.
+   - Time chips: lift 2px on hover, shrink on press; the picked chip turns cream with dark brown text.
 5. **Only cheap properties.** Animate `transform`, `opacity` and `filter` (and `box-shadow` or `background-color` on hover). Never animate `width`, `height`, `top` or `margin` on large elements: it makes the page stutter. The one exception is the switch thumb's small width stretch.
 6. **Exits are faster than entrances** (modal: opens in 480ms, closes in 280ms).
 7. **Reduced motion.** If the system setting "reduce motion" is on, every transition and animation finishes instantly: content simply appears and nothing slides. This is handled once in `index.css` plus a fallback in `Reveal.module.css`. Never remove it.
@@ -227,7 +228,7 @@ import { Badge, Button, Card, Input, Modal, Reveal, Section, Select, Switch } fr
 | `Card` | Surface for one item. With `to` it becomes a link with lift, press and pointer glow | `to`, `children` |
 | `Badge` | Short uppercase label | `variant`: `outline` / `solid` / `accent`; `live` (pulsing dot) |
 | `Modal` | Dialog on the native `<dialog>`: traps focus, closes on Escape, backdrop click or ✕, animates in and out | `open`, `onClose`, `title`, `footer` |
-| `Section` | Full-width page band: thin divider line that draws itself in, corner labels, title and intro | `title`, `titleAs`, `intro`, `cornerLeft`, `cornerRight`, `divider` |
+| `Section` | Full-width page band: thin divider line that draws itself in, corner labels, title and intro. `titleAs="h1"` gives the page-title size; `first` (the first section under the navbar) has less space on top | `title`, `titleAs`, `intro`, `cornerLeft`, `cornerRight`, `divider`, `first` |
 | `Switch` | On/off toggle (`role="switch"`) with spring thumb | `checked`, `onChange`, `label`, `disabled` |
 | `Reveal` | Wrapper that slides/fades its content in when it scrolls into view | `from`: `up` / `left` / `right` / `fade`; `index` (for stagger) |
 | `useInView` | Hook behind Reveal and Section: becomes `true` once the element is on screen | `threshold` |
@@ -252,6 +253,20 @@ import { Badge, Button, Card, Input, Modal, Reveal, Section, Select, Switch } fr
 
 ---
 
+### Page patterns (in `frontend/src/components/`)
+
+| Pattern | Where | What it is |
+|---|---|---|
+| Navbar | `Navbar.tsx` | 64px bar with one bottom line. The active link gets a cream line sitting on that bottom line; hover grows a faint one. EN/UZ switch with a sliding cream marker. Below 1000px the links become a full-screen menu that wipes down and staggers the links in (Escape closes it) |
+| List page | `pages/Courses.tsx` etc. | One `<Section first titleAs="h1">`: corner labels (part of the site / result count), light/bold title, intro, filters between two lines, then a 3-column grid of cards wrapped in `<Reveal index={i % 3}>` |
+| List cards | `CourseCard`, `PersonCard`, `LectureCard` | Built on `Card`, sharing `ListCard.module.css`: top row (badges or avatar), title, details, footer line with price and language |
+| Detail page | `detail/DetailPage`, `DetailHeader`, `DetailSection` | Back link and kind label in a top row; an ember-gradient header panel whose glow lights up once on load, with a facts strip that slides in; then sections with a top line, title on the left and content on the right |
+| Lesson outline | `detail/LessonList` | Numbered list (01, 02...) with type, length and "Free preview" |
+| Time slots | `detail/SlotPicker` | Free times grouped by day as chips; picking one shows it above the Book button |
+| Auth pages | `AuthLayout` | Headline on the left (stays in view while the form scrolls), form in a dark ember panel on the right |
+
+Uzbek dates are built from our own month and weekday names in `utils/format.ts`, because browsers do not all ship Uzbek date names.
+
 ## 8. Accessibility checklist
 
 - Contrast follows the table in section 1.
@@ -262,4 +277,4 @@ import { Badge, Button, Card, Input, Modal, Reveal, Section, Select, Switch } fr
 
 ## 9. Migration note
 
-The old variable names (`--color-primary`, `--color-white`, `--color-border`, …) still exist at the bottom of the `:root` block and point to the new palette, so the current pages already render in dark ember. When a page moves to the new components, stop using the old names; delete each one once nothing uses it.
+Done: every page now uses the ember components and role variables, and the old variable names (`--color-primary`, `--color-white`, `--color-border`, …) have been removed from `index.css`. Do not bring them back; use the role variables in section 1.

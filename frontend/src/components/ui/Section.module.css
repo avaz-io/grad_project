@@ -5,6 +5,12 @@
   overflow-x: clip;
 }
 
+/* The first section of a page already sits under the navbar's line,
+   so it needs less space above it. */
+.first {
+  padding-top: var(--space-7);
+}
+
 .inner {
   max-width: var(--max-width);
   margin-inline: auto;
@@ -48,6 +54,10 @@
   text-align: right;
 }
 
+.first .corners {
+  margin-bottom: var(--space-7);
+}
+
 .section[data-visible="true"] .corners {
   opacity: 1;
 }
@@ -82,9 +92,10 @@
   font-size: var(--text-h2);
 }
 
+/* An h1 is a page title (--text-h1); the display size is kept for the home hero. */
 .titleLarge {
-  font-size: var(--text-display);
-  line-height: var(--leading-display);
+  font-size: var(--text-h1);
+  line-height: 1.05;
   letter-spacing: var(--tracking-display);
 }
 

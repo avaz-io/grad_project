@@ -5,19 +5,11 @@ import { useLanguage } from "../../context/LanguageContext";
 import { formatDateTime, subjectName } from "../../utils/format";
 import { withBold } from "../../utils/richText";
 import DataState from "../DataState";
-import { Badge, buttonClassName, Reveal, Section } from "../ui";
+import LectureBadge from "../LectureBadge";
+import { buttonClassName, Reveal, Section } from "../ui";
 import styles from "./FreeLectures.module.css";
 
 const SHOWN_COUNT = 4;
-
-// True only while a live lecture is actually running, so the pulsing
-// "Live now" dot never shows on a lecture that has ended.
-function isLiveNow(lecture: Lecture): boolean {
-  if (lecture.lecture_type !== "live" || !lecture.starts_at) return false;
-  const start = Date.parse(lecture.starts_at);
-  const end = start + (lecture.duration_minutes ?? 60) * 60_000;
-  return Date.now() >= start && Date.now() < end;
-}
 
 type FreeLecturesProps = {
   lectures: Lecture[] | null;
@@ -46,15 +38,7 @@ export default function FreeLectures({ lectures, loading, error, onRetry }: Free
               <Reveal index={index} from="right">
                 <Link to={`/lectures/${lecture.id}`} className={styles.row}>
                   <span className={styles.when}>
-                    {isLiveNow(lecture) ? (
-                      <Badge variant="solid" live>
-                        {t("home.lectures.liveNow")}
-                      </Badge>
-                    ) : (
-                      <Badge variant={lecture.lecture_type === "live" ? "accent" : "outline"}>
-                        {t(`lectures.${lecture.lecture_type}`)}
-                      </Badge>
-                    )}
+                    <LectureBadge lecture={lecture} />
                     <span className="tabular">
                       {lecture.lecture_type === "live" && lecture.starts_at
                         ? formatDateTime(lecture.starts_at, language)

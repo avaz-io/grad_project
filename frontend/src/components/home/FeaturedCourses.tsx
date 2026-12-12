@@ -2,10 +2,10 @@ import { Link } from "react-router-dom";
 
 import type { Course } from "../../api/types";
 import { useLanguage } from "../../context/LanguageContext";
-import { formatPrice, subjectName } from "../../utils/format";
 import { withBold } from "../../utils/richText";
+import CourseCard from "../CourseCard";
 import DataState from "../DataState";
-import { Badge, buttonClassName, Card, Reveal, Section } from "../ui";
+import { buttonClassName, Reveal, Section } from "../ui";
 import type { RevealFrom } from "../ui/Reveal";
 import styles from "./FeaturedCourses.module.css";
 
@@ -23,7 +23,7 @@ type FeaturedCoursesProps = {
 };
 
 export default function FeaturedCourses({ courses, loading, error, onRetry }: FeaturedCoursesProps) {
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
   const featured = (courses ?? []).slice(0, FEATURED_COUNT);
 
   return (
@@ -36,17 +36,7 @@ export default function FeaturedCourses({ courses, loading, error, onRetry }: Fe
         <div className={styles.grid}>
           {featured.map((course, index) => (
             <Reveal key={course.id} index={index} from={DIRECTIONS[index % DIRECTIONS.length]}>
-              <Card to={`/courses/${course.id}`}>
-                <div className={styles.badges}>
-                  <Badge variant="accent">{t(`levels.${course.level}`)}</Badge>
-                  <Badge>{subjectName(course.subject, language)}</Badge>
-                </div>
-                <h3 className={styles.title}>{course.title}</h3>
-                <p className={styles.meta}>
-                  {course.educator_name} · {t("common.lessons", { count: course.lesson_count })}
-                </p>
-                <p className={`${styles.price} tabular`}>{formatPrice(course.price, t)}</p>
-              </Card>
+              <CourseCard course={course} titleAs="h3" />
             </Reveal>
           ))}
         </div>
