@@ -84,7 +84,7 @@ Allowed small libraries: `djangorestframework-simplejwt` (JWT auth), `django-cor
 - Every new backend feature gets PyTest tests in `apps/<app>/tests/`. Keep tests passing before committing.
 - Bookings must never double-book a slot: use a database transaction plus a uniqueness/overlap check.
 - Code style: PEP 8 for Python, clear names, short functions, comments where logic is not obvious. **The team must understand and defend every line at the evaluation**, so prefer simple, readable code over clever code. Explain what you changed and why after each task.
-- Git: small commits with clear messages (`feat:`, `fix:`, `test:`, `docs:`, `chore:`). Work on feature branches and merge through pull requests.
+- Git: small commits with clear messages (`feat:`, `fix:`, `test:`, `docs:`, `chore:`). Work directly on main for now, no pull requests unless the user asks (see Git rules below).
 - Development OS is **Windows** (PowerShell). Give Windows-friendly commands; use Docker for PostgreSQL.
 
 ## Team roles
