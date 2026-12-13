@@ -115,9 +115,10 @@ Allowed small libraries: `djangorestframework-simplejwt` (JWT auth), `django-cor
 Task completion ≥ 90%; SUS ≥ 70; pages load < 3 s, API < 500 ms; ≥ 70% backend test coverage; no critical OWASP Top 10 issues; role-based access on every endpoint.
 
 ## Git rules
-- Work on feature branches; never commit directly to main. Merging happens through pull requests on GitHub.
+- Work directly on main for now (no pull requests unless the user asks). Always git pull before starting.
+- Commit small, clear commits (feat:, fix:, docs:, test:, chore:). Run the relevant tests and npm run build before every commit; never commit broken code.
 - Never commit .env or any secrets.
-- Never delete files or run destructive commands (rm -rf, git reset --hard, force-push) without asking first.
+- Never force-push, rewrite history, or run destructive commands (rm -rf, git reset --hard) without asking first.
 
 ## Testing workflow
 - Keep containers running (docker compose up -d) and use `docker compose exec backend ...` instead of `docker compose run --rm`.
