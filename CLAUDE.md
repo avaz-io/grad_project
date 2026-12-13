@@ -113,3 +113,14 @@ Allowed small libraries: `djangorestframework-simplejwt` (JWT auth), `django-cor
 ## Evaluation targets (keep in mind)
 
 Task completion ≥ 90%; SUS ≥ 70; pages load < 3 s, API < 500 ms; ≥ 70% backend test coverage; no critical OWASP Top 10 issues; role-based access on every endpoint.
+
+## Git rules
+- Work on feature branches; never commit directly to main. Merging happens through pull requests on GitHub.
+- Never commit .env or any secrets.
+- Never delete files or run destructive commands (rm -rf, git reset --hard, force-push) without asking first.
+
+## Testing workflow
+- Keep containers running (docker compose up -d) and use `docker compose exec backend ...` instead of `docker compose run --rm`.
+- While developing, run only the relevant app's tests: `docker compose exec backend pytest apps/<app> --reuse-db -q`.
+- Run the full suite with coverage once before committing: `docker compose exec backend pytest --cov=apps -q`.
+- Don't use --build unless requirements.txt, package.json or a Dockerfile changed.
