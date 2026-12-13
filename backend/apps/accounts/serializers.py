@@ -95,9 +95,15 @@ class LoginSerializer(TokenObtainPairSerializer):
 class MeSerializer(serializers.ModelSerializer):
     """The logged-in user's own data (GET/PATCH /api/v1/me/)."""
 
+    # A method field is always read-only: only an admin can verify someone.
+    verification_status = serializers.SerializerMethodField()
+
     class Meta:
         model = User
-        fields = ["id", "email", "first_name", "last_name", "role", "preferred_language"]
+        fields = [
+            "id", "email", "first_name", "last_name", "role", "preferred_language",
+            "verification_status",
+        ]
         # Changing the role would let anyone make themselves a tutor or admin,
         # and the e-mail is the login name, so both are read-only here.
         read_only_fields = ["id", "email", "role"]
@@ -105,3 +111,14 @@ class MeSerializer(serializers.ModelSerializer):
             "first_name": {"allow_blank": False},
             "last_name": {"allow_blank": False},
         }
+
+    def get_verification_status(self, user):
+        """Return "pending" or "verified" for tutors and mentors, None for other roles.
+
+        Also None if a tutor or mentor has no profile yet (e.g. a user created
+        in the Django admin instead of through the register API).
+        """
+        profile_names = {User.Role.TUTOR: "tutor_profile", User.Role.MENTOR: "mentor_profile"}
+        name = profile_names.get(user.role)
+        profile = getattr(user, name, None) if name else None
+        return profile.verification_status if profile else None

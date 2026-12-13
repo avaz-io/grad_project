@@ -2,9 +2,8 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
 
-import { ADMIN_URL, getMentor, getTutor } from "../api/client";
-import type { InterfaceLanguage, MentorDetail, TutorDetail, User } from "../api/types";
-import { useApi } from "../api/useApi";
+import { ADMIN_URL } from "../api/client";
+import type { InterfaceLanguage, User, VerificationStatusValue } from "../api/types";
 import FormMessage from "../components/FormMessage";
 import { Avatar, Badge, Button, buttonClassName, Input, Reveal, Section, Select } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
@@ -124,11 +123,12 @@ function ProfilePanel({ user }: { user: User }) {
             <Badge variant="outline">{t(`auth.roles.${user.role}`)}</Badge>
           </dd>
         </div>
-        {(user.role === "tutor" || user.role === "mentor") && (
+        {/* Only tutors and mentors have a status; for everyone else it is null. */}
+        {user.verification_status && (
           <div>
             <dt>{t("dashboard.verification")}</dt>
             <dd>
-              <VerificationStatus user={user} />
+              <VerificationStatus status={user.verification_status} />
             </dd>
           </div>
         )}
@@ -176,36 +176,17 @@ function ProfilePanel({ user }: { user: User }) {
 
 // ---------- Verification (tutors and mentors) ----------
 
-// /me/ does not include the verification status, but the public profile
-// pages (/tutors/<id>/, /mentors/<id>/) only show verified people, and a
-// tutor's profile id is their user id. So: the page opens = verified,
-// "not found" (404) = still pending.
-function VerificationStatus({ user }: { user: User }) {
+// The status comes with the user from /me/: "verified" or "pending".
+function VerificationStatus({ status }: { status: VerificationStatusValue }) {
   const { t } = useLanguage();
-  const id = String(user.id);
-  const { data, loading, notFound } = useApi<TutorDetail | MentorDetail>(
-    () => (user.role === "tutor" ? getTutor(id) : getMentor(id)),
-    [id, user.role]
-  );
+  const verified = status === "verified";
 
-  if (loading) return <span className={styles.muted}>{t("dashboard.checking")}</span>;
-  if (data) {
-    return (
-      <span className={styles.status}>
-        <Badge variant="solid">{t("dashboard.verified")}</Badge>
-        <span className={styles.muted}>{t("dashboard.verifiedText")}</span>
-      </span>
-    );
-  }
-  if (notFound) {
-    return (
-      <span className={styles.status}>
-        <Badge variant="accent">{t("dashboard.pending")}</Badge>
-        <span className={styles.muted}>{t("dashboard.pendingText")}</span>
-      </span>
-    );
-  }
-  return <span className={styles.muted}>{t("dashboard.statusUnknown")}</span>;
+  return (
+    <span className={styles.status}>
+      <Badge variant={verified ? "solid" : "accent"}>{t(`dashboard.${status}`)}</Badge>
+      <span className={styles.muted}>{t(verified ? "dashboard.verifiedText" : "dashboard.pendingText")}</span>
+    </span>
+  );
 }
 
 // ---------- The role part ----------

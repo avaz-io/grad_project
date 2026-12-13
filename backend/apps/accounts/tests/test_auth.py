@@ -255,6 +255,68 @@ def test_me_put_not_allowed(logged_in_client):
     assert logged_in_client.put(ME_URL, {}, format="json").status_code == 405
 
 
+# ---------- /me/ verification_status ----------
+
+def log_in_as(client, role):
+    """Register a user with this role and send their access token from now on."""
+    register(client, role=role)
+    token = login(client).json()["access"]
+    client.credentials(HTTP_AUTHORIZATION=f"Bearer {token}")
+    return User.objects.get(email="aziza@example.com")
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("role", ["tutor", "mentor"])
+def test_me_shows_pending_for_new_tutor_and_mentor(client, role):
+    log_in_as(client, role)
+
+    assert client.get(ME_URL).json()["verification_status"] == "pending"
+
+
+@pytest.mark.django_db
+def test_me_shows_verified_after_admin_verifies_tutor(client):
+    user = log_in_as(client, "tutor")
+    TutorProfile.objects.filter(user=user).update(verification_status=VerificationStatus.VERIFIED)
+
+    assert client.get(ME_URL).json()["verification_status"] == "verified"
+
+
+@pytest.mark.django_db
+def test_me_shows_verified_after_admin_verifies_mentor(client):
+    user = log_in_as(client, "mentor")
+    MentorProfile.objects.filter(user=user).update(verification_status=VerificationStatus.VERIFIED)
+
+    assert client.get(ME_URL).json()["verification_status"] == "verified"
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("role", ["student", "educator"])
+def test_me_verification_status_is_null_for_other_roles(client, role):
+    log_in_as(client, role)
+
+    assert client.get(ME_URL).json()["verification_status"] is None
+
+
+@pytest.mark.django_db
+def test_me_verification_status_is_null_for_tutor_without_profile(client):
+    # A tutor created outside the register API (e.g. in the Django admin) has no profile yet.
+    user = log_in_as(client, "tutor")
+    TutorProfile.objects.filter(user=user).delete()
+
+    assert client.get(ME_URL).json()["verification_status"] is None
+
+
+@pytest.mark.django_db
+def test_me_cannot_verify_yourself(client):
+    user = log_in_as(client, "tutor")
+
+    response = client.patch(ME_URL, {"verification_status": "verified"}, format="json")
+
+    assert response.status_code == 200  # read-only fields are ignored, not saved
+    assert response.json()["verification_status"] == "pending"
+    assert TutorProfile.objects.get(user=user).verification_status == "pending"
+
+
 # ---------- Throttling ----------
 
 @pytest.mark.django_db
