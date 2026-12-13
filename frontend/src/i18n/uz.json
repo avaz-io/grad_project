@@ -10,7 +10,9 @@
     "menu": "Menyu",
     "language": "Til",
     "label": "Asosiy menyu",
-    "close": "Yopish"
+    "close": "Yopish",
+    "dashboard": "Shaxsiy kabinet",
+    "logout": "Chiqish"
   },
   "footer": {
     "about": "Oʻzbekiston uchun darajaga asoslangan ta'lim.",
@@ -269,17 +271,28 @@
       "student": "Oʻquvchi",
       "educator": "Oʻqituvchi",
       "tutor": "Tutor",
-      "mentor": "Mentor"
+      "mentor": "Mentor",
+      "admin": "Administrator"
     },
     "submitLogin": "Kirish",
     "submitRegister": "Hisob yaratish",
-    "notConnected": "Ma'lumotlaringiz toʻgʻri, lekin hisoblar hali ulanmagan. Kirish va roʻyxatdan oʻtish keyingi haftalarda ishlaydi.",
     "noAccount": "Hisobingiz yoʻqmi?",
     "haveAccount": "Hisobingiz bormi?",
     "errors": {
       "required": "Iltimos, bu maydonni toʻldiring.",
       "email": "Elektron pochtani name@example.com koʻrinishida kiriting.",
-      "passwordShort": "Kamida 8 ta belgidan foydalaning."
+      "passwordShort": "Kamida 8 ta belgidan foydalaning.",
+      "emailTaken": "Bu elektron pochta bilan hisob allaqachon mavjud. Kiring yoki boshqa pochtadan foydalaning.",
+      "passwordCommon": "Bu parol juda oddiy. Topish qiyinroq boʻlgan parol tanlang.",
+      "passwordNumeric": "Parol faqat raqamlardan iborat boʻlmasligi kerak. Harflar qoʻshing.",
+      "passwordSimilar": "Parol ismingiz yoki pochtangizga juda oʻxshash. Boshqa parol tanlang."
+    },
+    "formErrors": {
+      "wrongCredentials": "Elektron pochta yoki parol notoʻgʻri. Qaytadan urinib koʻring.",
+      "tooManyAttempts": "Urinishlar juda koʻp. Bir necha daqiqa kutib, qaytadan urinib koʻring.",
+      "invalid": "Ba'zi ma'lumotlar qabul qilinmadi. Formani tekshirib, qaytadan urinib koʻring.",
+      "server": "Bizda xatolik yuz berdi. Keyinroq qaytadan urinib koʻring.",
+      "network": "Serverga ulanib boʻlmadi. Internetni tekshirib, qaytadan urinib koʻring."
     }
   },
   "notFound": {
@@ -287,5 +300,43 @@
     "text": "Manzil xato yozilgan yoki sahifa koʻchirilgan boʻlishi mumkin. Quyidagi boʻlimlardan birini tanlang.",
     "back": "Bosh sahifaga qaytish",
     "corner": "404-xato"
+  },
+  "dashboard": {
+    "corner": "Shaxsiy kabinet",
+    "hello": "Salom,",
+    "intro": {
+      "student": "Profilingiz va kurslaringiz bir joyda.",
+      "educator": "Profilingiz va siz oʻqitadigan kurslar.",
+      "tutor": "Tutor profilingiz va dars berishga boʻsh vaqtlaringiz.",
+      "mentor": "Mentor profilingiz va suhbatlar uchun boʻsh vaqtlaringiz.",
+      "admin": "Profilingiz va administrator paneliga kirish."
+    },
+    "role": "Rol",
+    "verification": "Tekshiruv",
+    "checking": "Tekshirilmoqda...",
+    "verified": "Tasdiqlangan",
+    "verifiedText": "Profilingiz roʻyxatlarda koʻrinadi.",
+    "pending": "Kutilmoqda",
+    "pendingText": "Administrator profilingizni tekshirmoqda. Tasdiqlangach, u roʻyxatlarda koʻrinadi.",
+    "statusUnknown": "Hozir holatni tekshirib boʻlmadi.",
+    "editProfile": "Profilni tahrirlash",
+    "language": "Sayt tili",
+    "languageHint": "Saqlaganingizda va har safar kirganingizda sayt shu tilga oʻtadi.",
+    "save": "Oʻzgarishlarni saqlash",
+    "saved": "Profilingiz saqlandi.",
+    "saveFailed": "Profilni saqlab boʻlmadi. Qaytadan urinib koʻring.",
+    "spring": "Bahorda",
+    "myCourses": "Mening kurslarim",
+    "mySlots": "Mening vaqtlarim",
+    "studentEmpty": "Siz yozilgan kurslar va natijalaringiz shu yerda koʻrinadi. Kurslarga yozilish 2027-yil bahorida ochiladi.",
+    "educatorEmpty": "Siz yaratgan kurslar shu yerda koʻrinadi. Kurs yaratish 2027-yil bahorida ochiladi.",
+    "slotsEmpty": "Boʻsh vaqtlaringizni shu yerda e'lon qilasiz, oʻquvchilar esa ularni band qiladi. Band qilish 2027-yil bahorida ochiladi.",
+    "seeMarketplace": "Kurslar katalogi",
+    "seeTutors": "Tutorlarni koʻrish",
+    "seeMentors": "Mentorlarni koʻrish",
+    "adminTitle": "Boshqaruv",
+    "adminText": "Kurslarni tasdiqlash, tutor va mentorlarni tekshirish hamda shikoyatlarni koʻrib chiqish Django admin panelida.",
+    "openAdmin": "Django admin panelini ochish",
+    "adminHint": "Yangi oynada ochiladi. U yerda shu pochta va parol bilan kiring; hisobingizda xodim (staff) huquqi boʻlishi kerak."
   }
 }

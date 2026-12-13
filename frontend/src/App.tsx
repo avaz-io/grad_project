@@ -1,8 +1,10 @@
 import { Route, Routes } from "react-router-dom";
 
 import Layout from "./components/Layout";
+import RequireAuth from "./components/RequireAuth";
 import CourseDetail from "./pages/CourseDetail";
 import Courses from "./pages/Courses";
+import Dashboard from "./pages/Dashboard";
 import Home from "./pages/Home";
 import LectureDetail from "./pages/LectureDetail";
 import Lectures from "./pages/Lectures";
@@ -16,6 +18,7 @@ import Tutors from "./pages/Tutors";
 
 // Every page is shown inside <Layout> (navigation bar on top, footer at the bottom).
 // ":id" is read by the detail page with useParams().
+// Pages wrapped in <RequireAuth> need a logged-in user.
 export default function App() {
   return (
     <Routes>
@@ -31,6 +34,14 @@ export default function App() {
         <Route path="/lectures/:id" element={<LectureDetail />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route
+          path="/dashboard"
+          element={
+            <RequireAuth>
+              <Dashboard />
+            </RequireAuth>
+          }
+        />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
