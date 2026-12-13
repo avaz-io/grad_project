@@ -1,0 +1,29 @@
+/* Slides in a little when it appears, so the eye notices it. */
+.message {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  animation: appear var(--duration-base) var(--ease-out);
+}
+
+/* Danger text on the danger surface: 8.4:1 */
+.error {
+  border-color: var(--color-danger);
+  background: var(--color-danger-surface);
+  color: var(--color-danger);
+}
+
+.success {
+  border-color: var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-success);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}

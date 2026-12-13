@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
+import { useAuth } from "../context/AuthContext";
 import { Language, useLanguage } from "../context/LanguageContext";
 import styles from "./Navbar.module.css";
 import { buttonClassName } from "./ui";
+import UserMenu from "./UserMenu";
 
 const SECTION_LINKS = [
   { to: "/courses", key: "nav.courses" },
@@ -63,6 +65,7 @@ function LanguageSwitch() {
 
 export default function Navbar() {
   const { t } = useLanguage();
+  const { user } = useAuth();
   const { pathname } = useLocation();
   // On narrow screens the links are behind the "Menu" button.
   const [menuOpen, setMenuOpen] = useState(false);
@@ -136,16 +139,23 @@ export default function Navbar() {
           </ul>
 
           <div className={styles.actions}>
-            <NavLink to="/login" className={linkClass} onClick={closeMenu}>
-              {t("nav.login")}
-            </NavLink>
-            <Link
-              to="/register"
-              className={`${buttonClassName({ variant: "outline", size: "sm" })} ${styles.register}`}
-              onClick={closeMenu}
-            >
-              {t("nav.register")}
-            </Link>
+            {/* Logged in: the first name with a small menu. Otherwise: Log in / Register. */}
+            {user ? (
+              <UserMenu onNavigate={closeMenu} />
+            ) : (
+              <>
+                <NavLink to="/login" className={linkClass} onClick={closeMenu}>
+                  {t("nav.login")}
+                </NavLink>
+                <Link
+                  to="/register"
+                  className={`${buttonClassName({ variant: "outline", size: "sm" })} ${styles.register}`}
+                  onClick={closeMenu}
+                >
+                  {t("nav.register")}
+                </Link>
+              </>
+            )}
             <LanguageSwitch />
           </div>
         </div>

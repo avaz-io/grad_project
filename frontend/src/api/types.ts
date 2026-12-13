@@ -102,3 +102,31 @@ export type Lecture = {
 export const LEVELS = [
   "beginner", "intermediate", "advanced", "a1", "a2", "b1", "b2", "c1", "c2",
 ];
+
+// ---------- Accounts ----------
+
+export type Role = "student" | "educator" | "tutor" | "mentor" | "admin";
+export type InterfaceLanguage = "en" | "uz";
+
+// GET /me/ (MeSerializer in backend/apps/accounts/serializers.py).
+export type User = {
+  id: number;
+  email: string;
+  first_name: string;
+  last_name: string;
+  role: Role;
+  preferred_language: InterfaceLanguage;
+};
+
+// PATCH /me/: id, email and role are read-only on the server.
+export type ProfileChanges = Partial<Pick<User, "first_name" | "last_name" | "preferred_language">>;
+
+// POST /auth/register/ (admins can not sign up themselves).
+export type RegisterData = {
+  email: string;
+  password: string;
+  first_name: string;
+  last_name: string;
+  role: Exclude<Role, "admin">;
+  preferred_language: InterfaceLanguage;
+};

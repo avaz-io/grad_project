@@ -10,7 +10,9 @@
     "menu": "Menu",
     "language": "Language",
     "label": "Main",
-    "close": "Close"
+    "close": "Close",
+    "dashboard": "Dashboard",
+    "logout": "Log out"
   },
   "footer": {
     "about": "Level-based learning for Uzbekistan.",
@@ -269,17 +271,28 @@
       "student": "Student",
       "educator": "Educator",
       "tutor": "Tutor",
-      "mentor": "Mentor"
+      "mentor": "Mentor",
+      "admin": "Admin"
     },
     "submitLogin": "Log in",
     "submitRegister": "Create account",
-    "notConnected": "Your details look fine, but accounts are not connected yet. Login and registration will work in the next weeks.",
     "noAccount": "No account yet?",
     "haveAccount": "Already have an account?",
     "errors": {
       "required": "Please fill in this field.",
       "email": "Enter an e-mail like name@example.com.",
-      "passwordShort": "Use at least 8 characters."
+      "passwordShort": "Use at least 8 characters.",
+      "emailTaken": "An account with this e-mail already exists. Log in instead, or use another e-mail.",
+      "passwordCommon": "This password is too common. Choose one that is harder to guess.",
+      "passwordNumeric": "The password cannot be only numbers. Add some letters.",
+      "passwordSimilar": "The password is too close to your name or e-mail. Choose a different one."
+    },
+    "formErrors": {
+      "wrongCredentials": "Wrong e-mail or password. Please try again.",
+      "tooManyAttempts": "Too many attempts. Please wait a few minutes and try again.",
+      "invalid": "Some details were not accepted. Please check the form and try again.",
+      "server": "Something went wrong on our side. Please try again later.",
+      "network": "Could not reach the server. Check your connection and try again."
     }
   },
   "notFound": {
@@ -287,5 +300,43 @@
     "text": "The address may be mistyped, or the page has moved. Try one of the sections below.",
     "back": "Back to home",
     "corner": "Error 404"
+  },
+  "dashboard": {
+    "corner": "Dashboard",
+    "hello": "Hello,",
+    "intro": {
+      "student": "Your profile and your courses, all in one place.",
+      "educator": "Your profile and the courses you teach.",
+      "tutor": "Your tutor profile and the times you are free to teach.",
+      "mentor": "Your mentor profile and the times you are free for sessions.",
+      "admin": "Your profile, and a way into the admin panel."
+    },
+    "role": "Role",
+    "verification": "Verification",
+    "checking": "Checking...",
+    "verified": "Verified",
+    "verifiedText": "Your profile is listed publicly.",
+    "pending": "Pending",
+    "pendingText": "An admin is checking your profile. It appears in the lists once verified.",
+    "statusUnknown": "Could not check the status right now.",
+    "editProfile": "Edit your profile",
+    "language": "Site language",
+    "languageHint": "The site switches to this language when you save and every time you log in.",
+    "save": "Save changes",
+    "saved": "Your profile is saved.",
+    "saveFailed": "Could not save your profile. Please try again.",
+    "spring": "Coming in spring",
+    "myCourses": "My courses",
+    "mySlots": "My time slots",
+    "studentEmpty": "The courses you enrol in will appear here, with your progress. Enrolment opens in spring 2027.",
+    "educatorEmpty": "The courses you create will appear here. Course creation opens in spring 2027.",
+    "slotsEmpty": "You will publish your free times here, and students will book them. Booking opens in spring 2027.",
+    "seeMarketplace": "See the marketplace",
+    "seeTutors": "See the tutors",
+    "seeMentors": "See the mentors",
+    "adminTitle": "Administration",
+    "adminText": "Approve courses, verify tutors and mentors, and handle reports in the Django admin.",
+    "openAdmin": "Open the Django admin",
+    "adminHint": "Opens in a new tab. Log in there with the same e-mail and password; your account needs staff access."
   }
 }

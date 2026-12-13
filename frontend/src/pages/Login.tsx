@@ -1,46 +1,75 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 
 import AuthLayout from "../components/AuthLayout";
+import FormMessage from "../components/FormMessage";
 import { Button, Input } from "../components/ui";
+import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
-import { checkEmail, checkRequired, FieldError, invalidFields } from "../utils/validation";
+import { fieldErrorText, FormError, formErrorFor } from "../utils/apiErrors";
+import { checkEmail, checkRequired, invalidFields } from "../utils/validation";
 import styles from "./Auth.module.css";
 
 type LoginErrors = {
-  email?: FieldError;
-  password?: FieldError;
+  email?: string;
+  password?: string;
 };
 
-// Placeholder: the form checks its fields, but is not connected to the JWT
-// login API yet (Iteration 1, Week 14). A correct submit shows a note instead.
+// RequireAuth puts the page the user wanted in the router state ({ from: "/dashboard" }).
+function pageToReturnTo(state: unknown): string {
+  const from = (state as { from?: unknown } | null)?.from;
+  return typeof from === "string" ? from : "/dashboard";
+}
+
 export default function Login() {
   const { t } = useLanguage();
+  const { user, login } = useAuth();
+  const location = useLocation();
   const [errors, setErrors] = useState<LoginErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [formError, setFormError] = useState<FormError | null>(null);
+  const [sending, setSending] = useState(false);
+
+  // Logged in (just now, or already before opening this page): go on to the
+  // page the user wanted, or to the dashboard.
+  if (user) {
+    return <Navigate to={pageToReturnTo(location.state)} replace />;
+  }
 
   // Typing in a field removes its error message.
   function clearError(name: keyof LoginErrors) {
     setErrors((previous) => ({ ...previous, [name]: undefined }));
-    setSubmitted(false);
+    setFormError(null);
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+    const email = String(data.get("email")).trim();
+    const password = String(data.get("password"));
+
     const found: LoginErrors = {
-      email: checkEmail(String(data.get("email"))),
-      password: checkRequired(String(data.get("password"))),
+      email: checkEmail(email),
+      password: checkRequired(password),
     };
     setErrors(found);
+    setFormError(null);
 
-    const invalid = invalidFields(found);
-    setSubmitted(invalid.length === 0);
     // Move the cursor to the first field that needs fixing.
+    const invalid = invalidFields(found);
     if (invalid.length > 0) {
       (form.elements.namedItem(invalid[0]) as HTMLInputElement).focus();
+      return;
+    }
+
+    setSending(true);
+    try {
+      await login(email, password);
+      // Success: `user` is set, so the next render redirects (see above).
+    } catch (error) {
+      setFormError(formErrorFor(error));
+      setSending(false);
     }
   }
 
@@ -63,7 +92,7 @@ export default function Login() {
           name="email"
           type="email"
           autoComplete="email"
-          error={errors.email && t(`auth.errors.${errors.email}`)}
+          error={fieldErrorText(t, errors.email)}
           onChange={() => clearError("email")}
         />
         <Input
@@ -71,17 +100,13 @@ export default function Login() {
           name="password"
           type="password"
           autoComplete="current-password"
-          error={errors.password && t(`auth.errors.${errors.password}`)}
+          error={fieldErrorText(t, errors.password)}
           onChange={() => clearError("password")}
         />
-        <Button type="submit" size="lg" fullWidth className={styles.submit}>
+        {formError && <FormMessage tone="error">{t(`auth.formErrors.${formError}`)}</FormMessage>}
+        <Button type="submit" size="lg" fullWidth loading={sending} className={styles.submit}>
           {t("auth.submitLogin")}
         </Button>
-        {submitted && (
-          <p className={styles.notice} role="status">
-            {t("auth.notConnected")}
-          </p>
-        )}
       </form>
     </AuthLayout>
   );

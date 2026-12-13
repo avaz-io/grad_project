@@ -1,9 +1,25 @@
-// Small checks for the login and registration forms. They only catch obvious
-// mistakes before anything is sent; the server checks everything again.
+// Small checks for the login, registration and profile forms. They only catch
+// obvious mistakes before anything is sent; the server checks everything again.
 // Each check returns an error key (its text is in auth.errors in the
 // translation files), or undefined when the value is fine.
 
-export type FieldError = "required" | "email" | "passwordShort";
+// Every error key a form field can show. The first three come from the checks
+// below; the others are messages from the API (see utils/apiErrors.ts).
+export const FIELD_ERRORS = [
+  "required",
+  "email",
+  "passwordShort",
+  "emailTaken",
+  "passwordCommon",
+  "passwordNumeric",
+  "passwordSimilar",
+] as const;
+
+export type FieldError = (typeof FIELD_ERRORS)[number];
+
+export function isFieldError(value: string): value is FieldError {
+  return (FIELD_ERRORS as readonly string[]).includes(value);
+}
 
 // Something@something.something: enough to catch a typo.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -26,6 +42,6 @@ export function checkNewPassword(value: string): FieldError | undefined {
 }
 
 // The names of the fields that have an error, in form order.
-export function invalidFields(errors: Record<string, FieldError | undefined>): string[] {
+export function invalidFields(errors: Record<string, string | undefined>): string[] {
   return Object.keys(errors).filter((name) => errors[name] !== undefined);
 }
