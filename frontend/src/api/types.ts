@@ -107,6 +107,8 @@ export const LEVELS = [
 
 export type Role = "student" | "educator" | "tutor" | "mentor" | "admin";
 export type InterfaceLanguage = "en" | "uz";
+// Tutors and mentors are checked by an admin before they are listed publicly.
+export type VerificationStatusValue = "pending" | "verified";
 
 // GET /me/ (MeSerializer in backend/apps/accounts/serializers.py).
 export type User = {
@@ -116,6 +118,7 @@ export type User = {
   last_name: string;
   role: Role;
   preferred_language: InterfaceLanguage;
+  verification_status: VerificationStatusValue | null; // null for students, educators and admins
 };
 
 // PATCH /me/: id, email and role are read-only on the server.
