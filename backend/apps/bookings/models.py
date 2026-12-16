@@ -1,5 +1,6 @@
 from django.conf import settings
-from django.contrib.postgres.fields import ArrayField
+from django.contrib.postgres.constraints import ExclusionConstraint
+from django.contrib.postgres.fields import ArrayField, DateTimeRangeField, RangeBoundary, RangeOperators
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import F, Q
@@ -88,6 +89,17 @@ class MentorProfile(models.Model):
         return f"Mentor {self.user}"
 
 
+class TsTzRange(models.Func):
+    """SQL `tstzrange(starts_at, ends_at)`: a slot's time as one range value.
+
+    The default bounds "[)" include the start and exclude the end, so a slot
+    ending at 11:00 and the next one starting at 11:00 do not overlap.
+    """
+
+    function = "TSTZRANGE"
+    output_field = DateTimeRangeField()
+
+
 class AvailabilitySlot(models.Model):
     """One bookable time block offered by a tutor or a mentor."""
 
@@ -107,6 +119,19 @@ class AvailabilitySlot(models.Model):
         constraints = [
             models.CheckConstraint(condition=Q(ends_at__gt=F("starts_at")), name="slot_ends_after_start"),
             models.CheckConstraint(condition=Q(price__gte=0), name="slot_price_not_negative"),
+            # No overlapping slots for the same host, checked by PostgreSQL itself:
+            # no two active rows may have the same host AND overlapping time ranges.
+            # Withdrawn slots (is_active=False) don't count. Needs the btree_gist
+            # extension (see migration 0002) so "host =" can share one index with
+            # the range overlap "&&".
+            ExclusionConstraint(
+                name="no_overlapping_slots_per_host",
+                expressions=[
+                    ("host", RangeOperators.EQUAL),
+                    (TsTzRange("starts_at", "ends_at", RangeBoundary()), RangeOperators.OVERLAPS),
+                ],
+                condition=Q(is_active=True),
+            ),
         ]
 
     def __str__(self):
