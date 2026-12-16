@@ -6,6 +6,13 @@
   gap: var(--space-5);
 }
 
+/* The left column: the account panel, then the role profile under it. */
+.column {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
 /* The same dark ember panel as the login form (AuthLayout), so the
    account pages feel like one place. */
 .panel {

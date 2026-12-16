@@ -3,7 +3,10 @@ import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
 
 import { ADMIN_URL } from "../api/client";
-import type { InterfaceLanguage, User, VerificationStatusValue } from "../api/types";
+import type { ProfileRole } from "../api/client";
+import type { InterfaceLanguage, Role, User, VerificationStatusValue } from "../api/types";
+import RoleProfilePanel from "../components/dashboard/RoleProfilePanel";
+import SlotsPanel from "../components/dashboard/SlotsPanel";
 import FormMessage from "../components/FormMessage";
 import { Avatar, Badge, Button, buttonClassName, Input, Reveal, Section, Select } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
@@ -12,8 +15,13 @@ import { fieldErrorsFrom, fieldErrorText } from "../utils/apiErrors";
 import { checkRequired, invalidFields } from "../utils/validation";
 import styles from "./Dashboard.module.css";
 
-// The user's own page: their profile on the left, and on the right the part
-// that depends on their role (courses, time slots, or the admin link).
+// Educators, tutors and mentors also have a role profile (bio, prices, subjects...).
+function hasRoleProfile(role: Role): role is ProfileRole {
+  return role === "educator" || role === "tutor" || role === "mentor";
+}
+
+// The user's own page: their account and role profile on the left, and on the
+// right the part that depends on their role (courses, time slots, or the admin link).
 // Only reachable when logged in (RequireAuth in App.tsx).
 export default function Dashboard() {
   const { t } = useLanguage();
@@ -35,9 +43,18 @@ export default function Dashboard() {
       intro={t(`dashboard.intro.${user.role}`)}
     >
       <div className={styles.grid}>
-        <Reveal from="side" index={0}>
-          <ProfilePanel user={user} />
-        </Reveal>
+        <div className={styles.column}>
+          <Reveal from="side" index={0}>
+            <ProfilePanel user={user} />
+          </Reveal>
+          {hasRoleProfile(user.role) && (
+            <Reveal from="side" index={1}>
+              <div className={styles.panel}>
+                <RoleProfilePanel role={user.role} />
+              </div>
+            </Reveal>
+          )}
+        </div>
         <Reveal from="side" index={1}>
           <RolePanel user={user} />
         </Reveal>
@@ -191,13 +208,11 @@ function VerificationStatus({ status }: { status: VerificationStatusValue }) {
 
 // ---------- The role part ----------
 
-// What each role sees on the right. The placeholders are filled in spring
-// (Iteration 2: courses, Iteration 3: time slots).
+// What students and educators see on the right. The placeholders are filled in
+// spring (Iteration 2: courses).
 const ROLE_PANELS = {
   student: { title: "dashboard.myCourses", text: "dashboard.studentEmpty", link: "/courses", linkText: "home.hero.ctaCourses" },
   educator: { title: "dashboard.myCourses", text: "dashboard.educatorEmpty", link: "/courses", linkText: "dashboard.seeMarketplace" },
-  tutor: { title: "dashboard.mySlots", text: "dashboard.slotsEmpty", link: "/tutors", linkText: "dashboard.seeTutors" },
-  mentor: { title: "dashboard.mySlots", text: "dashboard.slotsEmpty", link: "/mentors", linkText: "dashboard.seeMentors" },
 };
 
 function RolePanel({ user }: { user: User }) {
@@ -213,6 +228,15 @@ function RolePanel({ user }: { user: User }) {
           {t("dashboard.openAdmin")}
         </a>
         <p className={styles.hint}>{t("dashboard.adminHint")}</p>
+      </div>
+    );
+  }
+
+  // Tutors and mentors manage their time slots here.
+  if (user.role === "tutor" || user.role === "mentor") {
+    return (
+      <div className={styles.panel}>
+        <SlotsPanel user={user} />
       </div>
     );
   }

@@ -1,0 +1,90 @@
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Same look as the Input label. */
+.label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* A toggle chip, built like the time chips: lifts on hover, shrinks on press,
+   and when switched on turns cream and pops (on the separate `scale` property). */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--duration-base) var(--ease-spring),
+    background-color var(--duration-fast) var(--ease-hover),
+    border-color var(--duration-fast) var(--ease-hover),
+    color var(--duration-fast) var(--ease-hover);
+}
+
+.chip:hover {
+  border-color: var(--cream);
+  transform: translateY(var(--lift-sm));
+}
+
+.chip:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-instant);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--ember-800);
+  animation: chip-pop var(--duration-slow) var(--ease-out);
+}
+
+/* The tick slides in when the chip is switched on. */
+.check {
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-base) var(--ease-spring);
+}
+
+.chip[aria-pressed="true"] .check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes chip-pop {
+  0% {
+    scale: 0.92;
+  }
+  45% {
+    scale: 1.05;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+.error {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-danger);
+}

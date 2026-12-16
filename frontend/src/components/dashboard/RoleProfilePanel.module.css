@@ -1,0 +1,106 @@
+.wrap {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* Same as the other panel titles on the dashboard: thin and peach. */
+.title {
+  margin: 0;
+  font-size: var(--text-h3);
+  font-weight: var(--weight-thin);
+  color: var(--color-text-accent);
+}
+
+.intro {
+  max-width: 34rem;
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* A price field doesn't need the whole width. */
+.price {
+  max-width: 14rem;
+}
+
+/* ---------- Subjects ---------- */
+.subjects {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-5) 0 0;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.legend {
+  float: left; /* puts the legend inside the grid instead of on the border */
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+}
+
+.hint,
+.empty {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Subject, from-level, to-level and the remove button side by side. */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-line);
+  animation: row-in var(--duration-slow) var(--ease-out);
+}
+
+/* A new subject row slides down into place. */
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--reveal-distance) * -0.5));
+  }
+}
+
+.remove {
+  margin-bottom: var(--space-3);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-danger);
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .row > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .remove {
+    justify-self: start;
+    margin-bottom: 0;
+  }
+}
