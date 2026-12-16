@@ -5,6 +5,11 @@ import type {
   Lecture,
   Mentor,
   MentorDetail,
+  MyEducatorProfile,
+  MyMentorProfile,
+  MySlot,
+  MyTutorProfile,
+  NewSlot,
   ProfileChanges,
   RegisterData,
   Subject,
@@ -84,7 +89,7 @@ function refreshOnce(): Promise<boolean> {
 // ---------- Sending requests ----------
 
 type RequestOptions = {
-  method?: "GET" | "POST" | "PATCH";
+  method?: "GET" | "POST" | "PATCH" | "DELETE";
   body?: unknown; // sent as JSON
   auth?: boolean; // false: never send the token (login, register)
 };
@@ -160,6 +165,39 @@ export function getMe(): Promise<User> {
 
 export function updateMe(changes: ProfileChanges): Promise<User> {
   return request<User>("/me/", { method: "PATCH", body: changes });
+}
+
+// ---------- Dashboard: own role profile and time slots ----------
+
+// The address of each role's own profile. Only that role may use it (403 otherwise).
+const PROFILE_PATHS = {
+  tutor: "/me/tutor-profile/",
+  mentor: "/me/mentor-profile/",
+  educator: "/me/educator-profile/",
+} as const;
+
+export type ProfileRole = keyof typeof PROFILE_PATHS;
+type MyProfiles = { tutor: MyTutorProfile; mentor: MyMentorProfile; educator: MyEducatorProfile };
+
+export function getMyProfile<R extends ProfileRole>(role: R): Promise<MyProfiles[R]> {
+  return request<MyProfiles[R]>(PROFILE_PATHS[role]);
+}
+
+export function updateMyProfile<R extends ProfileRole>(role: R, changes: Partial<MyProfiles[R]>): Promise<MyProfiles[R]> {
+  return request<MyProfiles[R]>(PROFILE_PATHS[role], { method: "PATCH", body: changes });
+}
+
+export function getMySlots(): Promise<MySlot[]> {
+  return request<MySlot[]>("/me/slots/");
+}
+
+// Returns every slot created: one, or one per week when repeating.
+export function createSlots(slot: NewSlot): Promise<MySlot[]> {
+  return request<MySlot[]>("/me/slots/", { method: "POST", body: slot });
+}
+
+export function deleteSlot(id: number): Promise<void> {
+  return request<void>(`/me/slots/${id}/`, { method: "DELETE" });
 }
 
 // ---------- Public catalogue ----------

@@ -13,6 +13,19 @@ const KNOWN_MESSAGES: { contains: string; key: FieldError }[] = [
   { contains: "entirely numeric", key: "passwordNumeric" },
   { contains: "too similar", key: "passwordSimilar" },
   { contains: "may not be blank", key: "required" },
+  // Dashboard (backend/apps/bookings/serializers.py)
+  { contains: "must be in the future", key: "slotPast" },
+  { contains: "at least 30 minutes", key: "slotTooShort" },
+  { contains: "at most 120 minutes", key: "slotTooLong" },
+  { contains: "overlaps", key: "slotOverlap" },
+  { contains: "is booked", key: "slotBooked" },
+  { contains: "at most 8 weeks", key: "repeatMax" },
+  { contains: "cannot be negative", key: "priceNegative" },
+  { contains: "greater than or equal to 0", key: "priceNegative" },
+  { contains: "use one of these levels", key: "levelScale" },
+  { contains: "must not be below", key: "levelRange" },
+  { contains: "only once", key: "subjectTwice" },
+  { contains: "valid number", key: "number" },
 ];
 
 // One API message -> an error key, or the message itself if we don't know it.
@@ -36,6 +49,40 @@ export function fieldErrorsFrom<F extends string>(error: unknown, fields: readon
     }
   }
   return found;
+}
+
+// The first message anywhere inside an error value, however deeply nested.
+// Nested lists come back on PATCH as {"subjects": {"0": {"max_level": ["..."]}}}.
+function firstMessage(value: unknown): string | undefined {
+  if (typeof value === "string") return value;
+  const items = Array.isArray(value) ? value : value && typeof value === "object" ? Object.values(value) : [];
+  for (const item of items) {
+    const found = firstMessage(item);
+    if (found) return found;
+  }
+  return undefined;
+}
+
+// Like fieldErrorsFrom, but also finds messages inside nested lists (a tutor's subjects).
+export function nestedFieldErrorsFrom<F extends string>(error: unknown, fields: readonly F[]): Partial<Record<F, string>> {
+  const found: Partial<Record<F, string>> = {};
+  if (!(error instanceof ApiError) || error.status !== 400) return found;
+  if (typeof error.data !== "object" || error.data === null) return found;
+
+  const data = error.data as Record<string, unknown>;
+  for (const field of fields) {
+    const message = firstMessage(data[field]);
+    if (message) found[field] = messageKey(message);
+  }
+  return found;
+}
+
+// The message of an answer like {"detail": "This slot is booked, so it can't be deleted."},
+// translated when we know it.
+export function detailErrorFrom(error: unknown): string | undefined {
+  if (!(error instanceof ApiError) || typeof error.data !== "object" || error.data === null) return undefined;
+  const detail = (error.data as Record<string, unknown>).detail;
+  return typeof detail === "string" ? messageKey(detail) : undefined;
 }
 
 // Errors that belong to the whole form, shown above the submit button.

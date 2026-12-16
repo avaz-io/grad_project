@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import type { FreeSlot } from "../../api/types";
 import { useLanguage } from "../../context/LanguageContext";
-import { formatDay, formatPrice, formatTime } from "../../utils/format";
+import { formatDay, formatPrice, formatTime, tashkentDate } from "../../utils/format";
 import { Button } from "../ui";
 import styles from "./SlotPicker.module.css";
 
@@ -16,7 +16,7 @@ type Day = {
 function groupByDay(slots: FreeSlot[]): Day[] {
   const days: Day[] = [];
   for (const slot of slots) {
-    const key = new Date(slot.starts_at).toDateString();
+    const key = tashkentDate(slot.starts_at); // the day in Tashkent, not on this computer
     const lastDay = days[days.length - 1];
     if (lastDay && lastDay.key === key) {
       lastDay.slots.push(slot);

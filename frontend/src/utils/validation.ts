@@ -13,6 +13,18 @@ export const FIELD_ERRORS = [
   "passwordCommon",
   "passwordNumeric",
   "passwordSimilar",
+  // Dashboard: profile and time slots
+  "slotPast",
+  "slotTooShort",
+  "slotTooLong",
+  "slotOverlap",
+  "slotBooked",
+  "repeatMax",
+  "priceNegative",
+  "levelScale",
+  "levelRange",
+  "subjectTwice",
+  "number",
 ] as const;
 
 export type FieldError = (typeof FIELD_ERRORS)[number];

@@ -11,4 +11,5 @@ export { default as Reveal } from "./Reveal";
 export { default as Section } from "./Section";
 export { default as Select } from "./Select";
 export { default as Switch } from "./Switch";
+export { default as Textarea } from "./Textarea";
 export { useInView } from "./useInView";
