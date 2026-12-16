@@ -1,0 +1,240 @@
+.wrap {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-h3);
+  font-weight: var(--weight-thin);
+  color: var(--color-text-accent);
+}
+
+/* "Pending" note: a thin line on the left, like a margin note. */
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 2px solid var(--ember-300);
+  background: rgba(255, 244, 234, 0.04);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-5);
+  border: 1px dashed var(--color-line-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Days and time chips (same look as the public SlotPicker) ---------- */
+.days {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* The panel is narrow, so the day name sits above its chips. */
+.day {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.dayName {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Chips just added pop in one after another (70ms apart, see --i). */
+.added {
+  animation: chip-in var(--duration-slow) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+@keyframes chip-in {
+  0% {
+    opacity: 0;
+    transform: scale(var(--pop-scale));
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* A free slot: a button that opens "Delete this slot?". Hover lifts it and
+   shows the ✕; press shrinks it. */
+.chip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 9.5rem;
+  padding: var(--space-3) var(--space-7) var(--space-3) var(--space-4);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--duration-base) var(--ease-spring),
+    background-color var(--duration-fast) var(--ease-hover),
+    border-color var(--duration-fast) var(--ease-hover);
+}
+
+button.chip:hover {
+  border-color: var(--color-danger);
+  background: rgba(255, 160, 140, 0.06);
+  transform: translateY(var(--lift-sm));
+}
+
+button.chip:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-instant);
+}
+
+.time {
+  font-weight: var(--weight-medium);
+}
+
+.price {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* The ✕ in the corner: faint at rest, clear on hover or keyboard focus. */
+.cross {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  color: var(--color-text-muted);
+  opacity: 0.45;
+  transition:
+    opacity var(--duration-fast) var(--ease-hover),
+    transform var(--duration-base) var(--ease-spring);
+}
+
+button.chip:hover .cross,
+button.chip:focus-visible .cross {
+  color: var(--color-danger);
+  opacity: 1;
+  transform: rotate(90deg);
+}
+
+/* A booked slot: solid cream, not clickable. */
+.booked {
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--ember-800);
+  cursor: default;
+}
+
+.bookedLabel {
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ember-700); /* 10:1 on cream */
+}
+
+/* ---------- Add a slot ---------- */
+.form {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-line);
+}
+
+.formTitle {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-family: var(--font-body);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0;
+  color: var(--cream);
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.repeat {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* The weeks picker slides in when "Repeat weekly" is switched on. */
+.weeks {
+  max-width: 14rem;
+  animation: weeks-in var(--duration-slow) var(--ease-out);
+}
+
+@keyframes weeks-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--reveal-distance) * -0.4));
+  }
+}
+
+.modalText {
+  margin: 0 0 var(--space-4);
+}
+
+@media (max-width: 420px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chips li {
+    flex: 1 1 calc(50% - var(--space-3));
+  }
+
+  .chip {
+    width: 100%;
+    min-width: 0;
+  }
+}

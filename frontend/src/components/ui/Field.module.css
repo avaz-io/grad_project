@@ -68,6 +68,14 @@
   color: var(--color-danger);
 }
 
+/* ---------- Textarea: grows downwards only ---------- */
+.textarea {
+  min-height: 7rem;
+  padding: var(--space-3) var(--space-4);
+  line-height: 1.6;
+  resize: vertical;
+}
+
 /* ---------- Select: native element with our own chevron ---------- */
 .selectWrap {
   position: relative;

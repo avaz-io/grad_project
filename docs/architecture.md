@@ -68,10 +68,10 @@ A Django 5 project (`config/`) with Django REST Framework. All endpoints live un
 
 | App | Responsibility | Status |
 |---|---|---|
-| `accounts` | Custom `User` model (log in with e-mail, `role` field: student, educator, tutor, mentor, admin). Register, login, token refresh, `/me/`. Creates the matching tutor/mentor profile on sign-up. | Working |
+| `accounts` | Custom `User` model (log in with e-mail, `role` field: student, educator, tutor, mentor, admin). Register, login, token refresh, `/me/`, `/me/educator-profile/`. Creates the matching tutor/mentor profile on sign-up. | Working |
 | `courses` | Subjects, courses, lessons (video / PDF / quiz), enrolments, progress. Public list with filters (subject, level, language, price). | Models + public read API |
 | `lectures` | Free open lectures: recorded library and scheduled live lectures with registration. | Models + public read API |
-| `bookings` | Tutor and mentor profiles, weekly availability, bookings (no double-booking: transaction + overlap check), ratings and reviews. Tutors and mentors share one booking engine. | Models + public listing API |
+| `bookings` | Tutor and mentor profiles, weekly availability, bookings (no double-booking: transaction + overlap check), ratings and reviews. Tutors and mentors share one booking engine. | Models, public listing API, own profile (`/me/tutor-profile/`, `/me/mentor-profile/`) and own time slots (`/me/slots/`) |
 | `placement` | Rule-based adaptive placement tests, levels (Beginner/Intermediate/Advanced, CEFR for English), and the weighted tutor-matching score. | Models |
 | `payments` | Payment records and a payment service with one interface: Stripe test mode, or a fake service if Stripe can't be used from Uzbekistan. | Models |
 | `integrations` | Zoom Meeting API client: creates a meeting and returns the join link. | Planned |

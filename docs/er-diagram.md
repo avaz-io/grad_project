@@ -310,7 +310,7 @@ Tutor and mentor profiles live here (not in `accounts`), as CLAUDE.md says.
 | Rule | How it is enforced |
 |---|---|
 | A slot is never double-booked | Partial unique index on `Booking(slot_id)` where status is `awaiting_payment`, `pending`, `confirmed` or `completed`, plus `select_for_update()` inside a transaction. Declined or cancelled bookings free the slot again. |
-| A host's slots don't overlap | Overlap check in a transaction when a slot is created (`new.starts_at < old.ends_at AND new.ends_at > old.starts_at`). |
+| A host's slots don't overlap | PostgreSQL exclusion constraint `no_overlapping_slots_per_host`: no two active slots may have the same `host_id` and overlapping `tstzrange(starts_at, ends_at)` (needs the `btree_gist` extension). The API checks first (`new.starts_at < old.ends_at AND new.ends_at > old.starts_at`) to give a clear message. |
 | One enrolment per student per course | Unique `(student_id, course_id)` on Enrollment |
 | One progress row per lesson | Unique `(enrollment_id, lesson_id)` on LessonProgress |
 | One registration per live lecture | Unique `(lecture_id, user_id)` on LectureRegistration |

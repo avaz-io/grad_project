@@ -122,3 +122,11 @@ class MeSerializer(serializers.ModelSerializer):
         name = profile_names.get(user.role)
         profile = getattr(user, name, None) if name else None
         return profile.verification_status if profile else None
+
+
+class EducatorProfileSerializer(serializers.ModelSerializer):
+    """GET/PATCH /api/v1/me/educator-profile/."""
+
+    class Meta:
+        model = EducatorProfile
+        fields = ["bio", "expertise"]

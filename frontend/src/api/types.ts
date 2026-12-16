@@ -124,6 +124,58 @@ export type User = {
 // PATCH /me/: id, email and role are read-only on the server.
 export type ProfileChanges = Partial<Pick<User, "first_name" | "last_name" | "preferred_language">>;
 
+// ---------- The dashboard: the user's own role profile and time slots ----------
+
+export type ContentLanguage = "en" | "uz" | "ru";
+export const CONTENT_LANGUAGES: ContentLanguage[] = ["uz", "en", "ru"];
+
+// One subject a tutor teaches. `subject` is the subject's slug.
+export type MyTutorSubject = {
+  subject: string;
+  name_en?: string; // sent by the server, not needed when saving
+  name_uz?: string;
+  min_level: string;
+  max_level: string;
+};
+
+// GET/PATCH /me/tutor-profile/ (verification_status is read-only)
+export type MyTutorProfile = {
+  bio: string;
+  hourly_rate: string;
+  languages: ContentLanguage[];
+  subjects: MyTutorSubject[];
+  verification_status: VerificationStatusValue;
+};
+
+// GET/PATCH /me/mentor-profile/ (default_price "0.00" = free sessions)
+export type MyMentorProfile = {
+  bio: string;
+  topics: string;
+  default_price: string;
+  languages: ContentLanguage[];
+  verification_status: VerificationStatusValue;
+};
+
+// GET/PATCH /me/educator-profile/
+export type MyEducatorProfile = {
+  bio: string;
+  expertise: string;
+};
+
+// GET /me/slots/: the host's own slots, upcoming first.
+export type MySlot = FreeSlot & {
+  duration_minutes: number;
+  is_booked: boolean; // has an active booking, so it can't be deleted
+};
+
+// POST /me/slots/. Without a price the server uses the profile's price.
+export type NewSlot = {
+  starts_at: string; // e.g. "2026-12-20T10:00:00+05:00"
+  duration_minutes: number;
+  price?: string;
+  repeat_weeks: number; // 1 = only this week, at most 8
+};
+
 // POST /auth/register/ (admins can not sign up themselves).
 export type RegisterData = {
   email: string;
